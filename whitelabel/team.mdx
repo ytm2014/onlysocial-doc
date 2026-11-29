@@ -1,0 +1,49 @@
+---
+title: "Your team"
+description: "Invite people to help run your Agency Dashboard, and use roles to decide what each of them can do."
+icon: "user-group"
+---
+
+You, the agency's owner, can do everything in the Agency Dashboard. To let staff help, invite them in **Agency Dashboard > Team** and give each of them a role.
+
+## Create roles
+
+A role is a set of permissions. Under **Roles**, click **New role**, give it a name and a description, tick what it **Can do**, and click **Save role**.
+
+| Area | Permissions |
+| --- | --- |
+| Sub-accounts | View sub-accounts · Create sub-accounts · Change a sub-account's plan · Grant and revoke add-ons · Suspend and restore sub-accounts · Sign in to a sub-account |
+| Plans | View plans · Create, edit and delete plans |
+| Domain | View custom domains · Connect and remove custom domains |
+| API | Create and revoke API keys, and manage integration credentials |
+| Webhooks | View webhooks · Create, edit and delete webhooks |
+| Settings | Edit branding and support email · Edit Stripe and email credentials · Edit sign-up page and customer workspace options |
+| Team | Invite staff and manage roles |
+
+For example, a "Support" role might view sub-accounts and sign in to them, and nothing else.
+
+Each member sees only the menu items their role lets them open. Income figures on the Overview are shown only to members who may edit Stripe and email credentials.
+
+## Invite someone
+
+<Steps>
+  <Step title="Send the invitation">
+    Click **Invite someone**, enter their email address, choose their **Access** (a role) and click **Send invitation**.
+  </Step>
+  <Step title="They accept">
+    They get an email with a link. With no login yet, they choose a name and password on the invitation page. With a login, they sign in and accept. Invitations last a week.
+  </Step>
+  <Step title="They open the console">
+    The **Agency Dashboard** item appears in their user menu.
+  </Step>
+</Steps>
+
+Someone invited without a role can sign in, but sees only the Overview until you give them one.
+
+Pending invitations are listed under **Pending invitations**, where you can **Revoke** one before it is used.
+
+## Change or remove a member
+
+- **Edit** a member to give them another role.
+- **Remove** takes their access to the console away at once. Their own login is not affected.
+- Deleting a role leaves its members in place, with no permissions, until you give them another role.

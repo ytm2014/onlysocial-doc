@@ -1,84 +1,72 @@
 ---
 title: "Manage customers"
-description: "Find customers, sign in as them to help, and give a workspace a plan by hand."
+description: "Create customers, give them plans and add-ons, sign in as them to help, and follow your business on the Overview."
 icon: "users"
 ---
 
-Every person who signs up is a **user**, and their work happens in **workspaces**. You manage both from the Enterprise Console.
+Each customer is a **sub-account**: their own workspace, on one of your plans. Customers who sign up on your domain appear here by themselves. You can also create them yourself.
 
-## Users
+## Your business at a glance
 
-**Enterprise Console > Users** lists everyone on your platform with their email address, how many workspaces they belong to, whether they use two-factor authentication, and when they joined.
+**Agency Dashboard > Overview** opens on your business:
 
-<Frame>
-  <img src="/images/whitelabel/users-hd.jpg" alt="The Users list in the Enterprise Console" />
-</Frame>
-
-Use the search box, or the filter next to it: **Unverified email**, **Has workspaces**, **Without a workspace**, **Has a subscription**, **On a trial**, **Two-factor authentication enabled** or **System admins**. **Create new user** adds an account yourself, for example for a customer you onboard by hand.
-
-Click the eye icon on a row to open the user. **Main** shows their details and **Workspaces** lists every workspace they belong to, with its subscription and their role in it. From the buttons at the top you can **Edit** the user or delete them.
-
-<Frame>
-  <img src="/images/whitelabel/user-view-hd.jpg" alt="A user's page with the Impersonate button" />
-</Frame>
-
-### Sign in as a customer
-
-To see exactly what a customer sees, for example to help with a problem, click **Impersonate** on their page. You are signed in as them, and an **Impersonating** badge shows under the avatar at the top right.
-
-To come back to your own account, open the user menu and click **Sign Out**. While you are impersonating, that ends the impersonation instead of signing you out.
-
-<Warning>
-While you impersonate a customer, everything you do is done as them: posts you publish and messages you send go out under their name. Look, fix what they asked for, and leave.
-</Warning>
-
-## Workspaces
-
-**Enterprise Console > Workspaces** lists every workspace. Open one to see its tabs:
-
-| Tab | What it shows |
+| Figure | Means |
 | --- | --- |
-| **Main** | The owner, access status, subscription and add-ons |
-| **Users** | Members and their roles |
-| **Social accounts** | Connected channels, and which are disconnected |
-| **Publishing** | Published, scheduled, failed and draft posts, and its publishing failures of the last 90 days |
-| **Receipts** | Its payments |
-| **AI Credits** | Its AI credit balance and use |
-| **Feature Limits** | The limits that apply to it |
-| **Usage** | How much of each limit it has used |
+| **MRR** and **ARR** | Recurring revenue from customers billed through your Stripe now. Yearly plans count as a twelfth a month. |
+| **Revenue, last 30 days** | Payments received from your customers in the last 30 days. |
+| **Average revenue per customer** | Your MRR divided by your paying customers. |
+| **Paying customers**, **Active trials**, **Past due**, **Cancelling** | Customers by subscription state. **Cancelling** customers have cancelled and keep access until the end of the period they paid for. |
 
-<Frame>
-  <img src="/images/whitelabel/workspace-view-hd.jpg" alt="A workspace's page in the Enterprise Console" />
-</Frame>
+Below that you find **Customers by plan**, **Trials ending this week**, a **Sign-ups** chart of new users, workspaces and subscriptions, and your usage of your [reseller allowance](/whitelabel/overview#your-reseller-allowance): sub-accounts, contacts, WhatsApp numbers, storage and the AI credits pool.
 
-### Give a workspace a plan
+Revenue is shown in one currency. Plans priced in another currency are left out of the totals. Only your agency's owner, and team members whose role may edit Stripe and email credentials, see the income figures.
 
-To put a workspace on a plan without a payment, for example a partner, a friend or a hidden plan for a custom deal:
+## Create a customer
 
 <Steps>
-  <Step title="Open the workspace">
-    In **Enterprise Console > Workspaces**, open the workspace.
+  <Step title="Open Sub-accounts">
+    In the Agency Dashboard, open **Sub-accounts** and click **New sub-account**.
   </Step>
-  <Step title="Add a generic subscription">
-    Under **Subscription**, click **Add generic subscription**.
+  <Step title="Fill in the details">
+    Enter the **Business name** (the workspace name), the **Owner name** and **Owner email**, a **Temporary password** of at least 8 characters, and the **Plan**. The email address must not already have a login.
   </Step>
-  <Step title="Choose the plan">
-    Pick the plan. Leave **Keep previous subscription trial period** ticked to keep any trial the workspace still has, then click **Add**.
+  <Step title="Send them their sign-in">
+    Click **Create**. Send the customer your sign-in address (`https://app.youragency.com/os/login`), their email address and the temporary password, and ask them to change the password after signing in.
   </Step>
 </Steps>
 
-<Frame>
-  <img src="/images/whitelabel/generic-subscription-hd.png" alt="The Add generic subscription dialog" width="464" />
-</Frame>
+You cannot create more customers than your allowance's sub-accounts. The page tells you when you reach it.
 
-<Warning>
-Adding a generic subscription cancels and deletes the workspace's current subscription, including a paid one. Cancel the customer's payments on your payment platform as well if they should stop paying.
-</Warning>
+## Give a customer a plan
 
-**Add-ons** on the same page lists the extras the workspace holds. An add-on doesn't change the workspace's plan: to move a workspace to a bigger plan, change it under **Subscription**.
+On the customer's row, choose a plan from **Assign plan…**. The customer gets that plan's limits at once, with no payment through Stripe. Use it for customers you bill yourself, for a free account, or to move a customer to a plan's new limits.
 
-## Keep an eye on the platform
+A customer who pays through your Stripe has their plan set by their subscription: when they subscribe, change plan or stop paying, their plan follows.
 
-- **Dashboard.** Revenue (MRR, ARR, the last 30 days), paying customers, trials, past-due and cancelling subscriptions, and customers by plan.
-- **Health.** Publishing failures by network, the most frequent errors, and disconnected social accounts across every workspace. Check it to spot a network having trouble before customers report it.
-- **Receipts.** Every payment on the platform.
+## Give a customer an add-on
+
+Choose an add-on from **Grant add-on…** on the customer's row. It raises that customer's limit by what the add-on grants, on top of their plan. To take it back, click **Remove** next to the add-on: the customer goes back to their plan's limit.
+
+Create add-ons first in [Plans](/whitelabel/plans#add-ons).
+
+## Sign in as a customer
+
+Click **Open** on a customer's row to sign in to their workspace as its owner, to look at a problem or set something up for them. Stop impersonating from the banner at the top to return to your own account.
+
+## Suspend and restore
+
+**Suspend** pauses a customer: their members cannot use the workspace, and see a page saying access has been paused and how to contact you. Nothing is deleted. **Restore** gives access back.
+
+Changing a suspended customer's plan does not restore them. Restoring is always its own step.
+
+## What customers see when they cannot get in
+
+| Situation | What the customer sees |
+| --- | --- |
+| You suspended them | Access to their workspace has been paused, with your support email. |
+| They have no plan | Their workspace has no plan yet. Workspace admins are taken to **Billing** to choose one. |
+| Your agency is not active | Their workspace is not available at the moment, with your support email. |
+
+## Get notified
+
+To know in your own systems when a customer signs up, changes plan, pays, fails a payment or is suspended, add a webhook. See [Integrations and webhooks](/whitelabel/integrations#webhooks).

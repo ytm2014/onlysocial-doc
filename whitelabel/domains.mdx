@@ -1,0 +1,70 @@
+---
+title: "Connect your domain"
+description: "Run your product on your own domain, and give your customers your own domains for bio pages and short links."
+icon: "globe"
+---
+
+Set up your domains in **Agency Dashboard > Domains**. The page has three parts:
+
+- **Main domain**: the address of your app, where your customers sign up and sign in.
+- **Bio link domains**: domains your customers can use for their bio pages and short links.
+- **Page domain selector**: which domain new bio pages start on.
+
+## Connect your main domain
+
+Use a subdomain you own and do not use for anything else, such as `app.youragency.com`.
+
+<Steps>
+  <Step title="Enter the domain">
+    Under **Main domain**, type your domain and click **Connect domain**.
+  </Step>
+  <Step title="Add the DNS record">
+    The page shows a **DNS record**: a CNAME target, an IP address, or both. At your DNS provider, create **one** of them for your domain. A CNAME is easier to keep working, so use it when your provider allows one.
+  </Step>
+  <Step title="Verify">
+    Back on the Domains page, click **Verify**. DNS changes can take a few minutes, sometimes longer, to reach everyone. If the check fails, wait and click **Verify** again.
+  </Step>
+  <Step title="Wait for SSL">
+    Once the domain is verified, an SSL certificate is issued for it automatically, and renewed for you. The page shows the domain as secure only once the certificate is really live.
+  </Step>
+</Steps>
+
+Your customers then use your domain:
+
+| Page | Address |
+| --- | --- |
+| Sign in | `https://app.youragency.com/os/login` |
+| Sign up | `https://app.youragency.com/sign-up` |
+
+<Warning>
+Removing your main domain means your customers can no longer reach your app on it. Connect the new domain first, tell your customers, then remove the old one.
+</Warning>
+
+If the page says no DNS target is configured yet, contact OnlySocial support before you connect a domain.
+
+## Bio link domains
+
+By default, your customers' bio pages and short links live on the app address, under `/b/`. Add your own domains so they can use addresses like `links.youragency.com/their-page` instead. Only your customers see these domains, and every one of your customers' workspaces may use them.
+
+<Steps>
+  <Step title="Add the domain">
+    Under **Bio link domains**, type the domain in **Add a domain** and click **Add domain**.
+  </Step>
+  <Step title="Add the DNS record">
+    Create **one** of the records shown, for each bio link domain.
+  </Step>
+  <Step title="Verify">
+    Click **Verify**, or **Re-check** later. SSL is issued automatically.
+  </Step>
+</Steps>
+
+Removing a bio link domain stops your customers from putting new pages or links on it.
+
+## Page domain selector
+
+Choose which domain is offered first when your customers create a bio page:
+
+- **Default domain** is preselected in the domain list when a customer creates a page. Only verified domains can be chosen. A workspace's own connected domain still comes first.
+- **Disable app host** removes the app address (`…/b/`) from the list for new pages and links, so they always go on one of your bio link domains. Pages already on the app address stay there.
+
+Click **Save** to keep your choice.

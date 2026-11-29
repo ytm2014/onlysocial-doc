@@ -1,71 +1,105 @@
 ---
 title: "Whitelabel onboarding"
-description: "Sign in to your whitelabel platform, find the admin consoles and set everything up before your first customer arrives."
+description: "Get a whitelabel plan, open your Agency Dashboard and set up your branded product before your first customer arrives."
 icon: "rocket"
 ---
 
-Your whitelabel is your own social media platform, running on your domain with your brand. This guide uses `app.yourdomain.com` for that address: replace it with yours.
+A whitelabel plan turns your OnlySocial workspace into a reseller agency. You get:
 
-## Sign in
+- **Your own product.** Your name, logo, colours and domain, everywhere your customers look.
+- **Sub-accounts for your customers.** Each customer gets their own workspace, on plans you design.
+- **Your own billing.** Customers pay you through your own Stripe account, at your prices. OnlySocial never takes a cut and never sees the money.
+- **The Agency Dashboard.** One console inside OnlySocial where you run all of this.
+
+There is no separate server to set up: everything runs on OnlySocial, and you manage it from the app you already use.
+
+## Get a whitelabel plan
 
 <Steps>
-  <Step title="Open your platform">
-    Go to `https://app.yourdomain.com/os/login`.
+  <Step title="Open the plans">
+    In OnlySocial, open **Billing** from the user menu at the top right. You can also start from the buy buttons on [onlysocial.io/white-label](https://onlysocial.io/white-label/).
   </Step>
-  <Step title="Set your password">
-    Your admin account uses the email address OnlySocial sent you. The first time, choose a password at `https://app.yourdomain.com/os/forgot-password`: enter that email address and follow the link in the message you receive.
+  <Step title="Choose a whitelabel plan">
+    Open the **Agency Plans (Whitelabel)** tab and pick the plan that fits how many customers you expect. Each plan card lists its sub-accounts, connected profiles, contacts, WhatsApp numbers, storage, AI credits and integrations.
   </Step>
-  <Step title="Sign in">
-    Sign in with your email address and new password. You land in your own workspace, like any customer.
+  <Step title="Subscribe">
+    Pay as for any OnlySocial plan. Your workspace becomes your agency straight away.
   </Step>
 </Steps>
 
-## Your admin menus
+<Tip>
+If you buy from the website, use the same email address as your OnlySocial login. The plan is added to your own workspace. With no OnlySocial account yet, sign up with that email address and verify it: the plan is waiting for you.
+</Tip>
 
-As the platform admin you have two extra items in the user menu, at the top right:
+## Open the Agency Dashboard
 
-<Frame>
-  <img src="/images/whitelabel/user-menu-hd.png" alt="The user menu with Admin Console and Enterprise Console" width="274" />
-</Frame>
+Once your plan is active, the user menu has a new item: **Agency Dashboard**. It opens your console in its own layout. The arrow at the top left takes you back to your workspace.
 
 | Menu item | What you do there |
 | --- | --- |
-| **Enterprise Console** | Run the business: customers and their workspaces, plans and prices, payments, sign-up, email, your help link and the X API. |
-| **Admin Console** | Shape the product: your logo, favicon and theme, AI and media settings, and system webhooks. |
+| **Overview** | Your business at a glance: revenue, paying customers, trials, sign-ups, and how much of your allowance you use. |
+| **Sub-accounts** | Your customers: create them, give them a plan or an add-on, sign in as them to help, suspend and restore them. |
+| **Plans** | The plans you sell, with their prices, trial and limits. |
+| **Domains** | Your own domain for the app, and domains for your customers' bio pages and short links. |
+| **Webhooks** | Notify your own systems when customers sign up, change plan, pay or are suspended. |
+| **Settings** | Your brand, Stripe, email, the customer sign-up page and custom scripts. |
+| **Team** | Invite people to help run the console, with roles that limit what each of them can do. |
+| **Integrations** | Credentials for the Partner API, single sign-on and the Client Connect API. Shown when your plan includes one of them. |
 
-The Enterprise Console opens on a dashboard of your revenue (MRR, ARR, the last 30 days), paying customers, trials, and sign-ups over time:
+Your team members see only the menu items their role allows.
 
-<Frame>
-  <img src="/images/whitelabel/enterprise-console-hd.jpg" alt="The Enterprise Console dashboard" />
-</Frame>
+## Your reseller allowance
+
+Your plan sets the ceilings for your whole agency. Your customers share them:
+
+| Allowance | Means |
+| --- | --- |
+| Sub-accounts | How many customer workspaces you can have. |
+| Connected profiles | Social profiles and messaging channels connected across all your customers, together. |
+| Contacts | Inbox contacts across all your customers. |
+| WhatsApp numbers | WhatsApp numbers connected across all your customers. |
+| Storage | Media storage across all your customers. |
+| AI credits | A shared pool of AI credits each month. Customers who connect their own AI key use it without spending your credits. |
+
+You see your allowance at the bottom of **Settings**, and your usage on the **Overview**. The plans you create for customers set what each one may use, within your allowance. When the allowance is used up, customers see a message asking them to contact you. To raise it, move to a bigger whitelabel plan.
 
 ## Set up checklist
 
 Work through these before you invite customers:
 
 <Steps>
-  <Step title="Brand the platform">
-    Upload your logo and favicon and pick a theme. See [Brand your platform](/whitelabel/branding).
+  <Step title="Brand your product">
+    Set your product name, logo, favicon and brand colour. See [Brand your product](/whitelabel/branding).
   </Step>
-  <Step title="Connect a payment platform">
-    Connect Stripe and choose your currency, billing cycle and trial. See [Take payments](/whitelabel/payments).
+  <Step title="Connect your domain">
+    Your customers sign up and sign in on your own domain. See [Connect your domain](/whitelabel/domains).
+  </Step>
+  <Step title="Connect Stripe">
+    Add your Stripe keys so customers can pay you. See [Take payments](/whitelabel/payments).
   </Step>
   <Step title="Create your plans">
-    Set prices and limits for each plan. See [Create plans](/whitelabel/plans).
+    Set prices, a trial and limits for each plan. See [Create plans](/whitelabel/plans).
   </Step>
   <Step title="Set up sign-up and email">
-    Decide who can register, add your terms, and send email from your own address. See [Sign-up, email and help](/whitelabel/sign-up-and-email).
-  </Step>
-  <Step title="Connect the X API (optional)">
-    Needed only if your customers will post to X. See [Connect the X API](/whitelabel/x-api).
+    Open or close self sign-up, add your terms and send email from your own address. See [Sign-up, email and scripts](/whitelabel/sign-up-and-email).
   </Step>
   <Step title="Test as a customer">
-    Register a test account from a private browser window, subscribe to a plan, connect a channel and schedule a post. Then look it up under **Enterprise Console > Users**. See [Manage customers](/whitelabel/customers).
+    Open `https://your-domain/sign-up` in a private browser window, register a test account, choose a plan, connect a channel and schedule a post. Then find it under **Sub-accounts**. See [Manage customers](/whitelabel/customers).
   </Step>
 </Steps>
 
 ## Help for you and your customers
 
-- **Your customers' help centre.** Your platform comes with a whitelabel help centre: an unbranded guide to every feature that never mentions OnlySocial. Unless you set your own, the **Help Center** link in the sidebar opens it, so your customers have help from day one. To send them to your own help centre instead, set a [custom help link](/whitelabel/sign-up-and-email#help-link).
-- **API documentation.** Open **API** in the user menu and click **API documentation** for unbranded API docs you can share with customers. Every API on this site works the same on your whitelabel, at `app.yourdomain.com`.
-- **Support.** For anything about your platform itself, such as your domain, your server or a feature that should be switched on, contact OnlySocial support or visit [help.onlysocial.io](https://help.onlysocial.io).
+- **Your customers' help centre.** The **Help Center** link your customers see opens an app guide written with your product name, which never mentions OnlySocial. To send them to your own help centre instead, set **Your help centre URL** in [Settings](/whitelabel/branding#help-centre).
+- **Integrations.** If your plan includes the Partner API, single sign-on or the Client Connect API, see [Integrations and webhooks](/whitelabel/integrations).
+- **Support.** For anything about your agency itself, such as your allowance, your domain or your plan, contact OnlySocial support or visit [help.onlysocial.io](https://help.onlysocial.io).
+
+## If your subscription ends
+
+When your whitelabel subscription ends, your agency keeps working for 8 more days, so you have time to sort out payment. We email you before it ends, the day it ends, and 3, 5 and 7 days after. The day-7 email warns that your agency will be switched off within 24 hours. The Agency Dashboard also shows a banner while your agency is in this grace period.
+
+After the grace period, your agency and all your customers' workspaces are switched off until you subscribe again.
+
+<Note>
+Running a whitelabel on its own server, with its own Enterprise Console? See [Dedicated server onboarding](/whitelabel/dedicated/overview).
+</Note>

@@ -158,21 +158,35 @@
             "group": "Set up",
             "pages": [
               "whitelabel/branding",
+              "whitelabel/domains",
               "whitelabel/payments",
               "whitelabel/plans",
               "whitelabel/sign-up-and-email",
-              "whitelabel/x-api"
+              "whitelabel/team"
             ]
           },
           {
-            "group": "Run your platform",
-            "pages": ["whitelabel/customers"]
+            "group": "Run your business",
+            "pages": ["whitelabel/customers", "whitelabel/integrations"]
+          },
+          {
+            "group": "Dedicated whitelabel servers",
+            "pages": [
+              "whitelabel/dedicated/overview",
+              "whitelabel/dedicated/branding",
+              "whitelabel/dedicated/payments",
+              "whitelabel/dedicated/plans",
+              "whitelabel/dedicated/sign-up-and-email",
+              "whitelabel/dedicated/x-api",
+              "whitelabel/dedicated/customers"
+            ]
           }
         ]
       }
     ]
   },
   "redirects": [
+    { "source": "/whitelabel/x-api", "destination": "/whitelabel/dedicated/x-api" },
     { "source": "/partner/channel-connect", "destination": "/partner/client-connect" },
     { "source": "/partner/account-connect", "destination": "/partner/client-connect" },
     { "source": "/doc-566938", "destination": "/authentication" },

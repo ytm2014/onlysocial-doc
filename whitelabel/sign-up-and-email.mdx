@@ -1,64 +1,60 @@
 ---
-title: "Sign-up, email and help"
-description: "Choose who can register, add your terms, send email from your own address and point customers to your help centre."
+title: "Sign-up, email and scripts"
+description: "Choose whether customers can sign up by themselves, send email from your own address, and add analytics or chat scripts."
 icon: "envelope"
 ---
 
-## Sign-up
+All three are in **Agency Dashboard > Settings**.
 
-**Enterprise Console > Settings > Onboarding** controls how new customers join.
+## Customer sign-up
 
-<Frame>
-  <img src="/images/whitelabel/onboarding-settings-hd.jpg" alt="Onboarding settings" />
-</Frame>
+Your sign-up page is on your own domain, at `https://app.youragency.com/sign-up`, with your brand. It works once your [domain is connected](/whitelabel/domains). Set it up in the **Customer signup** section, then click **Save signup settings**.
 
 | Setting | What it does |
 | --- | --- |
-| **Allow Register** | Anyone can create an account at `https://app.yourdomain.com/os/register`. Set it to **No** to add every account yourself under **Users**. |
-| **Email verification** | New customers must confirm their email address before they can use the app. |
-| **Delete unverified users** | Accounts that never confirmed their email address are deleted after 30 days. |
-| **Allow account deletion** | Customers can permanently delete their own account and all its data. |
-| **Form Title** and **Form Description** | The heading and text above the registration form, for example "Start your free 7-day trial". |
-| **Terms** | The line under the form about your terms and privacy policy. Markdown is supported, so you can link to your own pages. |
+| **Self-signup** | **Open** lets anyone create an account on your sign-up page. **Closed** replaces the form with a message; you then [create customers yourself](/whitelabel/customers#create-a-customer). |
+| **Multiple workspaces per customer** | **Yes** lets a customer create more than one workspace. Each workspace counts as a sub-account in your allowance. |
+| **Signup heading** and **Signup subheading** | The title and line of text above the form. |
+| **Terms text** | When filled in, customers must tick a checkbox with this text to sign up. Put your terms and privacy links in it. Leave it blank for no checkbox. |
 
-Click **Save**.
+New customers enter their name, business name, email and password. What happens next depends on your first enabled base plan, the top one on your **Plans** page:
 
-<Tip>
-Turn on **Email verification** once [your own SMTP](#email) is working. It keeps fake sign-ups out of your customer list and your trials.
-</Tip>
+- **It has a price and Stripe is connected:** the customer goes straight to your **Billing** page and pays before they can use their workspace.
+- **It is free, or Stripe is not connected:** the customer gets that plan at once and lands in their new workspace.
+
+When your sub-accounts allowance is full, the sign-up page closes by itself, so nobody fills in a form that cannot work.
 
 ## Email
 
-By default, your platform sends email, such as password resets, invitations and verification links, through the system mail server. To send it from your own address and domain, set up your mail provider in **Enterprise Console > Custom SMTP**.
+Your customers get email from the app, such as password resets, invitations and notifications.
 
-<Frame>
-  <img src="/images/whitelabel/smtp-hd.jpg" alt="Custom SMTP settings" />
-</Frame>
+Until you add your own mail server, they get mail from OnlySocial's sending address, under your product name. The **Email (SMTP)** section shows that address.
+
+To send from your own address instead:
 
 <Steps>
-  <Step title="Enter your provider's details">
-    Copy the **SMTP Host**, **Port**, **Encryption**, **Username** and **Password** from your mail provider, such as Google Workspace, Microsoft 365, Amazon SES, Postmark or Mailgun. Leave **Mailer** as `smtp`.
+  <Step title="Get your SMTP details">
+    From your email provider, such as Google Workspace, Microsoft 365, Amazon SES, Postmark or Mailgun, get the host, port, username, password and encryption.
   </Step>
-  <Step title="Set the sender">
-    Enter the **From Address**, for example `hello@yourdomain.com`, and the **From Name**, usually your brand.
+  <Step title="Enter them">
+    Fill in **Host**, **Port**, **Username**, **Password**, **Encryption**, **From address** and **From name**, then click **Save SMTP**.
   </Step>
-  <Step title="Test and save">
-    Click **Test Connection**. When it succeeds, click **Save**. Until you save your own server, the page shows **Using system default**.
+  <Step title="Send a test">
+    Click **Send test email** and check that it arrives, and does not land in spam.
   </Step>
 </Steps>
 
-<Note>
-Most providers only send from a domain you have verified with them. Add the SPF and DKIM records they give you to your domain's DNS, so your email reaches inboxes instead of spam.
-</Note>
+<Warning>
+Set up SPF and DKIM for the domain of your **From address** at your DNS provider, as your email provider explains. Without them, your customers' emails will land in spam.
+</Warning>
 
-## Help link
+The password is never shown again: leave it blank when you save other changes to keep it.
 
-The sidebar shows customers a **Help Center** link. Until you set your own, it opens the platform's whitelabel help centre: an unbranded guide to every feature that never mentions OnlySocial, so you don't have to write one. The page shows **Using default link** while that's the case.
+## Custom scripts
 
-To point the link at your own help centre instead, go to **Enterprise Console > Custom Help Link**.
+Add code for analytics, a chat widget or a tracking pixel in the **Custom scripts** section:
 
-<Frame>
-  <img src="/images/whitelabel/help-link-hd.jpg" alt="Custom Help Link settings" />
-</Frame>
+- **Before `</head>`** for most analytics and pixel snippets.
+- **Before `</body>`** for chat widgets and scripts that should load last.
 
-Enter the **Link Label**, for example `Help Center`, and the **Destination URL**, then click **Save Link**.
+Click **Save scripts**. The scripts run on your branded pages only, never on OnlySocial's own.
