@@ -56,7 +56,7 @@ Your plans work inside your own [reseller allowance](/whitelabel/overview#your-r
 - A plan cannot give more than your allowance. For example, a plan can give each customer at most the AI credits your whitelabel plan allows.
 - Your customers share your allowance. If you sell many large plans, your allowance can run out before each customer reaches their own limit.
 
-A customer gets the plan's limits when the plan is given to them. If you change a plan's limits later, customers who already have it keep their old limits until their subscription next changes in Stripe (a renewal, for example), or until you [assign the plan](/whitelabel/customers#give-a-customer-a-plan) to them again.
+Customers always have their plan's current limits. If you change a plan's limits later, the change applies at once to every customer on that plan. The contact limit can take up to two minutes to catch up.
 
 When a customer's subscription ends, they lose the plan. Their workspace then opens on your **Billing** page, where they can subscribe again.
 
@@ -70,6 +70,8 @@ An add-on raises one limit for customers who have it. Set **Kind** to **Add-on**
 | **Granted per unit** | How much each unit adds, such as 1,000 contacts. |
 
 Give an add-on to a customer from **Sub-accounts**. See [Manage customers](/whitelabel/customers#give-a-customer-an-add-on).
+
+A customer keeps the amount an add-on granted when they got it. If you later change how much the add-on grants, customers who already have it keep the old amount. To give a customer the new amount, remove the add-on from them and grant it again.
 
 ## Change or delete a plan
 
