@@ -25,8 +25,12 @@ Click **Create credentials**. The page shows:
 - an **SSO secret** for signing single sign-on requests;
 - the **Base URL** and **Sign-in endpoint** to call.
 
+<Frame>
+  <img src="/images/whitelabel/agency/integrations.jpg" alt="The Integrations page with the Partner API and single sign-on credentials" />
+</Frame>
+
 <Warning>
-The API key and SSO secret are shown only once. Copy them into your secret manager straight away. If one is lost or leaks, click **Replace**: the old one stops working at once, so update your system straight after.
+The API key and SSO secret stay on this page for you and for team members whose role may manage API keys. Treat them like passwords: keep them in your secret manager and never share a screen that shows them. If one leaks, click **Replace the API key** or **Replace the SSO secret**: after you confirm, the old one stops working at once, so update your system straight after.
 </Warning>
 
 ### Limits on who and where
@@ -48,6 +52,8 @@ The calls work as described in the Partner tab, with the credentials you created
 
 Customers you create through the Partner API are your sub-accounts, on your plans, like any other.
 
+To manage sub-accounts, plans and webhooks from your own code with one key, use the [Agency API](/whitelabel/agency-api) instead.
+
 If the single sign-on section says it is not switched on for this service yet, contact OnlySocial support.
 
 ## Webhooks
@@ -65,6 +71,10 @@ Webhooks tell your own system what happens to your customers, as it happens. Set
     Click **Send test** to send a sample event, and check **Recent deliveries** to see what your endpoint answered.
   </Step>
 </Steps>
+
+<Frame>
+  <img src="/images/whitelabel/agency/webhooks.jpg" alt="Two webhook endpoints and their recent deliveries, with one failed attempt retried" />
+</Frame>
 
 ### Events
 
@@ -86,6 +96,7 @@ Each delivery is a JSON `POST`:
   "id": "6f1c2b8e-1a4d-4c0e-9b5a-2f7d3e8c9a10",
   "event": "subscription.changed",
   "occurred_at": "2026-12-01T09:00:00+00:00",
+  "agency_id": 42,
   "data": {
     "workspace": {
       "uuid": "11111111-1111-1111-1111-111111111111",

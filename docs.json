@@ -162,12 +162,13 @@
               "whitelabel/payments",
               "whitelabel/plans",
               "whitelabel/sign-up-and-email",
-              "whitelabel/team"
+              "whitelabel/team",
+              "whitelabel/ai-and-x-keys"
             ]
           },
           {
             "group": "Run your business",
-            "pages": ["whitelabel/customers", "whitelabel/integrations"]
+            "pages": ["whitelabel/customers", "whitelabel/integrations", "whitelabel/agency-api"]
           },
           {
             "group": "Dedicated whitelabel servers",
