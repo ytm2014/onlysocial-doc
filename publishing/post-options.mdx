@@ -58,6 +58,26 @@ curl -X POST https://app.onlysocial.io/os/api/{workspace-uuid}/posts \
 
 `media` takes media `id`s from your media library: upload the video first with [Upload a file](/publishing/media/upload-a-file).
 
+## Facebook: call-to-action button
+
+A Facebook Page post can carry a button such as **Learn more** or **Shop now** that opens a link.
+
+| Provider | Key | Values | Default |
+| --- | --- | --- | --- |
+| `facebook_page` | `call_to_action` | `NONE`, `LEARN_MORE`, `SHOP_NOW`, `SIGN_UP`, `BOOK_TRAVEL` (Book now), `CONTACT_US`, `APPLY_NOW`, `SUBSCRIBE`, `DOWNLOAD`, `GET_QUOTE`, `ORDER_NOW`, `BUY_NOW`, `BUY_TICKETS`, `DONATE_NOW`, `WATCH_MORE`, `WATCH_VIDEO`, `LISTEN_MUSIC` (Listen now), `PLAY_GAME` | `NONE` |
+| `facebook_page` | `call_to_action_link` | The `https://` address the button opens | empty |
+
+```json
+"options": {
+  "facebook_page": { "type": "post", "call_to_action": "SHOP_NOW", "call_to_action_link": "https://example.com/shop" }
+}
+```
+
+- Facebook puts a button only on a link post, so the version must have **no media**, and `type` must be `post`.
+- The post links to `call_to_action_link`, so the link preview and the button open the same page.
+- With a button, a missing or invalid link, or media in the post, is refused with `422` when you schedule the post. Use one of the values above for `call_to_action`.
+- Facebook keeps some buttons for ads and may refuse one on a Page post. The post is then published without the button rather than failing.
+
 ## One account, different options
 
 Options on the original version (`"account_id": 0`) apply to every account of that provider. To give one account something else, add a version with that account's `id` as `account_id` and its own `options`:
