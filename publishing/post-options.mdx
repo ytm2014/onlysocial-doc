@@ -78,6 +78,37 @@ A Facebook Page post can carry a button such as **Learn more** or **Shop now** t
 - With a button, a missing or invalid link, or media in the post, is refused with `422` when you schedule the post. Use one of the values above for `call_to_action`.
 - Facebook keeps some buttons for ads and may refuse one on a Page post. The post is then published without the button rather than failing.
 
+## AI label
+
+Mark a post as made or changed with AI, and Instagram, Facebook and YouTube show their own AI label on it.
+
+| Provider | Key | Values | Default |
+| --- | --- | --- | --- |
+| `instagram`, `instagram_direct` | `is_ai_generated` | `true`, `false` | `false` |
+| `facebook_page` | `is_ai_generated` | `true`, `false` | `false` |
+| `youtube` | `is_ai_generated` | `true`, `false` | `false` |
+
+```json
+"options": {
+  "instagram": { "type": "reel", "is_ai_generated": true },
+  "facebook_page": { "type": "reel", "is_ai_generated": true },
+  "youtube": { "is_ai_generated": true }
+}
+```
+
+Where each network takes the label:
+
+| Provider | Labelled | Not labelled |
+| --- | --- | --- |
+| `instagram`, `instagram_direct` | Every type: `post`, `reel` and `story`, and the copy shared to your Story. A carousel is labelled as a whole, not image by image. | — |
+| `facebook_page` | `reel` | `post`, `story` and `livestream` |
+| `youtube` | Videos, as YouTube's altered or synthetic content declaration (`containsSyntheticMedia`) | Livestreams (`"type": "livestream"`) |
+
+- Instagram doesn't let you change the label once the post is published. Set it before the post goes out: [Update a post](/publishing/posts/update-a-post) can change it until then.
+- On a type that isn't labelled, the value is saved with the post but not sent, and the post is published without a label.
+- Send `true` or `false` (`1`, `0`, `"1"` and `"0"` also work). Any other value, including the string `"true"`, is refused with `422`, and the error names `versions.N.options.<provider>.is_ai_generated`, where `N` is the version's position in `versions`, starting at 0.
+- TikTok has its own AI label, `is_aigc`, and doesn't use `is_ai_generated`.
+
 ## One account, different options
 
 Options on the original version (`"account_id": 0`) apply to every account of that provider. To give one account something else, add a version with that account's `id` as `account_id` and its own `options`:
