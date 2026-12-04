@@ -22,6 +22,10 @@ The owner and team members with **Create, edit and delete plans** can use this p
   </Step>
 </Steps>
 
+<Frame>
+  <img src="/images/whitelabel/agency/external-checkout.jpg" alt="Your webhook URLs, the signing secret and the Stripe Payment Links endpoint" />
+</Frame>
+
 To sign requests instead of sending the secret, put an HMAC-SHA256 of the event name (`purchase` or `refund`), a newline and the raw body, keyed with your secret, in the `X-OS-Signature` header, in lowercase hex. The purchase must be in the request body, as JSON or form fields.
 
 **Regenerate secret** replaces the secret. The old one stops working at once, so update your cart straight away.
@@ -45,6 +49,10 @@ A buyer whose plan was paid this way sees **Paid** on their billing page, and yo
 ## Purchases
 
 **Purchases** lists every event received, with its status:
+
+<Frame>
+  <img src="/images/whitelabel/agency/external-checkout-purchases.jpg" alt="Three offers, and purchases that are applied, pending, unmatched and revoked" />
+</Frame>
 
 | Status | Means |
 | --- | --- |
