@@ -1,22 +1,23 @@
 ---
 title: "Take payments"
-description: "Connect your own Stripe account so customers pay you directly for the plans you sell."
+description: "Connect your own Stripe account so customers pay you directly for the plans and add-ons you sell."
 icon: "credit-card"
 ---
 
 Your customers pay you, through your own Stripe account, at the prices you set. OnlySocial never takes a cut and never sees the money. You need a [Stripe](https://stripe.com) account that can take live payments.
 
+A customer gets their plan when your Stripe tells us about the payment, through the webhook below. If the webhook is missing or wrong, Stripe takes the money and the customer gets no plan, so set it up carefully.
+
 ## Connect Stripe
 
+The **Stripe** section in **Agency Dashboard > Settings** lists the same steps.
+
 <Steps>
-  <Step title="Copy your API keys">
-    In your [Stripe Dashboard](https://dashboard.stripe.com/apikeys), open **Developers > API keys** and copy the **Publishable key** (`pk_live_…`) and the **Secret key** (`sk_live_…`).
-  </Step>
-  <Step title="Copy your webhook address">
-    In **Agency Dashboard > Settings**, find the **Stripe** section. It shows the endpoint to add in Stripe, under "Add this endpoint in your Stripe dashboard". It ends in `/stripe/payment-webhook` and is unique to your agency.
+  <Step title="Enter your API keys">
+    In your [Stripe Dashboard](https://dashboard.stripe.com/apikeys), open **Developers > API keys** and copy the **Secret key** (`sk_live_…`) and the **Publishable key** (`pk_live_…`), both from the same mode. Paste them into the **Stripe** section. The secret key is checked with Stripe when you save.
   </Step>
   <Step title="Add the webhook endpoint in Stripe">
-    In Stripe, open **Developers > Webhooks**, add an endpoint with that address and select these events:
+    The **Stripe** section shows the endpoint to add, under "Add this endpoint in your Stripe dashboard". It ends in `/stripe/payment-webhook` and is unique to your agency. In Stripe, open **Developers > Webhooks**, add an endpoint with that address and select exactly these events:
 
     | Event | Why |
     | --- | --- |
@@ -24,15 +25,21 @@ Your customers pay you, through your own Stripe account, at the prices you set. 
     | `customer.subscription.updated` | A plan changed, a trial ended or a renewal date moved |
     | `customer.subscription.deleted` | A subscription ended |
     | `invoice.payment_succeeded` | A payment went through |
-    | `invoice.payment_failed` | A payment failed |
+    | `invoice.payment_failed` | A payment failed, so we can tell the customer |
     | `customer.updated` | The customer's details changed in Stripe |
     | `customer.deleted` | The customer was deleted in Stripe |
     | `payment_method.automatically_updated` | The card network updated a saved card |
 
-    After you save the endpoint, reveal and copy its **Signing secret** (`whsec_…`).
+    Other events, such as `checkout.session.completed` or `invoice.paid`, are not used. With only those selected, your customers pay and never get their plan.
   </Step>
-  <Step title="Enter the keys">
-    Back in the **Stripe** section, paste the **Secret key**, **Publishable key** and **Webhook signing secret**, then click **Save Stripe keys**. The section then shows **Connected**.
+  <Step title="Save the signing secret">
+    Reveal and copy that endpoint's **Signing secret** (`whsec_…`), paste it into **Webhook signing secret** and click **Save Stripe keys**. Use the endpoint of the same mode (live or test) as your keys.
+  </Step>
+  <Step title="Set up the customer portal">
+    In Stripe, open **Settings > Billing > Customer portal** and save its settings: let customers cancel, and let them switch between your products. **Manage billing**, where your customers change or cancel their plan, does not open in live mode until you do.
+  </Step>
+  <Step title="Turn on Smart Retries">
+    In Stripe's **Billing** settings, turn on Smart Retries, so Stripe tries a failed renewal again before it gives up.
   </Step>
 </Steps>
 
@@ -40,22 +47,65 @@ Your customers pay you, through your own Stripe account, at the prices you set. 
   <img src="/images/whitelabel/agency/settings-stripe.jpg" alt="The Stripe section, connected, with the webhook endpoint to add in Stripe" />
 </Frame>
 
-Saved secrets are never shown again. Each time you save this section, enter the secret key again; leave the webhook signing secret blank to keep the current one.
+Checkout is offered to your customers only once both the secret key and the signing secret are saved. Saved secrets are never shown again. Each time you save this section, enter the secret key again; leave the webhook signing secret blank to keep the current one.
 
-<Warning>
-Each plan you sell needs a price in **this** Stripe account. Create your products and prices in Stripe, then add their price IDs to your plans. See [Create plans](/whitelabel/plans#prices).
-</Warning>
+<Note>
+Set up before December 2026? Add `invoice.payment_failed` to your endpoint in Stripe (**Developers > Webhooks**, your endpoint, **Update details**). Until you do, your customers get no failed-payment email.
+</Note>
+
+### Webhook status
+
+Once payments flow, the **Webhook status** in the Stripe section shows the last event received and applied. It also warns you when:
+
+- Stripe sent an event that was not applied, and why: for example its price isn't on any of your plans, or it is for a Stripe customer who isn't one of your customers here (expected for anything else you sell with the same Stripe account);
+- Stripe sent events that aren't used, which means the events above are not selected;
+- the last delivery was refused because the signing secret does not match. Copy the endpoint's signing secret from Stripe again, paste it and save.
+
+## Checkout options
+
+Under **Checkout options** you choose what your customers see on the Stripe checkout page. Each is off until you turn it on. Click **Save checkout options**.
+
+| Option | What it does |
+| --- | --- |
+| **Allow promotion codes** | Customers can type a promotion code you made in Stripe (**Product catalog > Coupons**). |
+| **Automatic tax (Stripe Tax)** | Stripe works out the tax from the billing address, which customers must then enter. Needs Stripe Tax set up in your Stripe account (**Settings > Tax**), or checkout fails. |
+| **Collect tax IDs** | Business customers can enter a VAT or other tax ID and their business name, which Stripe puts on the invoices. |
+| **Require agreeing to the terms** | Customers must tick that they agree to your terms before they pay. Needs your terms of service URL in Stripe (**Settings > Business > Public details**), or checkout fails. |
+
+If Stripe refuses a checkout because of one of these options, the section says which one, until you set it up in Stripe or turn it off.
+
+## Prices
+
+Each plan you sell needs a price in **this** Stripe account. You can create it from the plan editor with **Create in Stripe**, or paste a price ID you made in Stripe. See [Create plans](/whitelabel/plans#prices).
 
 ## What your customers see
 
-Your customers find **Billing** in their user menu. It opens your plans, with your product name, the monthly and yearly prices, any free trial, and each plan's limits.
+Your customers find **Billing** in their user menu. It opens your plans, with your product name:
 
-- A customer clicks **Choose** on a plan and pays on Stripe Checkout, in your Stripe account.
-- Their workspace gets the plan as soon as Stripe confirms the subscription.
-- They can move to another of your plans from the same page later.
+- a **Monthly** and **Yearly** switch, with the yearly saving;
+- each plan's price, free trial and what it includes;
+- a panel with their plan, its status (**Trial**, **Active**, **Past due**, **Canceled**, or **Managed by** you for a plan you gave them) and when it renews or ends.
 
-Until Stripe is connected and a plan has a price, the page shows "Online checkout is not available yet" and points customers to your support email. You can still give customers a plan yourself from **Sub-accounts**. See [Manage customers](/whitelabel/customers#give-a-customer-a-plan).
+A customer clicks **Choose** on a plan and pays on Stripe Checkout, in your Stripe account. Back on the billing page, they see "Payment received, activating your plan…" until Stripe confirms the subscription, which is usually a few seconds.
+
+To upgrade, downgrade, cancel or change their card, a customer clicks **Manage billing**, which opens your Stripe customer portal. They are never offered a second checkout while a subscription is running.
+
+Until Stripe is connected and a plan has a price, the page shows "Online checkout is not available yet". You can still give customers a plan yourself from **Sub-accounts**. See [Manage customers](/whitelabel/customers#give-a-customer-a-plan).
+
+If you [let customers buy add-ons](/whitelabel/plans#add-ons-customers-buy-themselves), an **Add-ons** section appears once their plan is active.
+
+## When a payment fails
+
+- When a renewal can't be charged, the workspace owner gets one email per invoice, in your name, with the amount due, Stripe's next retry date and an **Update payment method** button that opens their billing page on your domain. It is not sent for the first payment of a new subscription: the customer sees the decline on Stripe Checkout.
+- Their plan stays while Stripe retries the card, and their billing page shows **Past due**.
+- What happens when the retries end is up to your Stripe settings. If Stripe cancels the subscription, the customer loses the plan. If Stripe marks it unpaid, the customer loses the plan after 7 days.
+- When a customer loses their plan, any add-ons they bought on their billing page are cancelled in your Stripe at once, without proration or refund.
+- Your [webhooks](/whitelabel/integrations#webhooks) get `payment.failed`, and you can turn on an [email alert](/whitelabel/activity-and-alerts#email-alerts) for failed payments.
+
+A customer who pays later gets their plan back with Stripe's next update.
 
 ## Your revenue
 
 The **Overview** shows your monthly and yearly recurring revenue, the payments received in the last 30 days and your average revenue per customer, all from your own Stripe. See [Manage customers](/whitelabel/customers#your-business-at-a-glance).
+
+To sell outside Stripe billing, on GoHighLevel, ThriveCart or a Stripe Payment Link, see [External checkout](/whitelabel/external-checkout).

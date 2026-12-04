@@ -1,0 +1,59 @@
+---
+title: "Customer emails"
+description: "Send your customers a welcome email and gentle reminders, in your brand, to help them get started and come back."
+icon: "paper-plane"
+---
+
+In **Agency Dashboard > Customer emails** you can turn on four emails that your customers get from you, in your brand. Each one is off until you turn it on, and each goes once per customer.
+
+| Email | When it goes |
+| --- | --- |
+| **Welcome** | When a customer signs up on your domain. If you ask sign-ups to confirm their email, it goes once they confirm. For an account you create yourself, it goes after the customer first signs in. |
+| **Connect your first account** | When a customer still has no social account connected this many days after signing up (1 to 30, default 2). |
+| **Schedule your first post** | When a customer has not scheduled a post this many days after connecting their first account (1 to 30, default 2). A draft does not count. |
+| **We miss you** | When nobody on the customer's team has signed in or created a post for this many days (7 to 180, default 14). |
+
+## Turn an email on
+
+<Steps>
+  <Step title="Open the email">
+    Switch it **On**, and for a reminder, set **After (days)**.
+  </Step>
+  <Step title="Write it, or keep the default">
+    Edit the **Subject** and **Message**, or keep the default text. The default text follows each customer's language. **Use the default text** puts it back.
+  </Step>
+  <Step title="Check it">
+    The **Preview** shows the email with your name and links. **Send me a test** sends it to you only, as typed.
+  </Step>
+  <Step title="Save">
+    Click **Save**. From then on, customers who reach the email's moment get it.
+  </Step>
+</Steps>
+
+An email you turn on never goes to customers who reached its moment before. Changing a reminder's days while it is on starts it again from that moment.
+
+## Writing the text
+
+- Write plain text. A blank line starts a new paragraph, and links are made clickable. HTML is shown as typed, never run.
+- You can use `{name}` (the customer's first name), `{brand}` (your product name), `{workspace_url}` and `{login_url}`.
+- Links to other websites are sent as plain text with the address broken, such as `hxxps://example[.]com`, so your customers stay on your domain. Use `{workspace_url}` and `{login_url}` for links. The page warns you when your text has such a link.
+
+## Who gets them
+
+- Only the customer's workspace owner, once per email.
+- Never your own team, suspended customers or addresses that are not confirmed yet.
+- The three reminders go only to customers on a plan.
+
+Every email has an unsubscribe link. A customer who uses it gets none of these emails from you again. Emails about their account, such as sign-in, billing and the trial-ending notice, still reach them.
+
+The emails come from your mail settings (your SMTP when you set one, see [Sign-up, email and scripts](/whitelabel/sign-up-and-email#email)) with your name and logo, and their links go to your domain once it is live.
+
+## Sent emails and unsubscribes
+
+**Recently sent** lists the latest emails, with **Sent**, **Skipped** or **Failed**. An email shows as skipped when, by the time it was due, the customer was suspended, unsubscribed or deleted, or you turned the email off. **Unsubscribed customers** lists who unsubscribed.
+
+Both lists show customers' names and emails, so team members also need **View sub-accounts** to see them. Changing the emails needs **Edit sign-up page and customer workspace options**. See [Your team](/whitelabel/team).
+
+<Note>
+The email a few days before a free trial ends is not on this page. It is sent with the free trial, which you set on the Plans page. See [Free trial without a card](/whitelabel/plans#free-trial-without-a-card).
+</Note>

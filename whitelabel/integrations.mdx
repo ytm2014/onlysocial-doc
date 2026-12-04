@@ -87,6 +87,8 @@ Webhooks tell your own system what happens to your customers, as it happens. Set
 
 The two `workspace.no_…` events are useful for onboarding: they tell you about a customer who has not connected an account a day after signing up, or has not posted a day after connecting their first one.
 
+`workspace.deleted` and `user.deleted` carry `deleted_by`: `owner`, `admin`, `account_deletion` (the customer deleted their account), `agency` (you deleted the customer) or `unverified` (your unconfirmed sign-ups clean-up removed it).
+
 ### What a delivery looks like
 
 Each delivery is a JSON `POST`:
@@ -122,5 +124,7 @@ Always check the signature before you trust a delivery: compute the HMAC of the 
 ### Failed deliveries
 
 Your endpoint should answer with a `2xx` status within 8 seconds. A delivery that fails is tried up to three times in all, a few minutes apart. Redirects are not followed, so give the final address. **Recent deliveries** shows each attempt.
+
+**Resend**, on a delivery in **Recent deliveries**, sends it again with the same event, payload and `id`, signed with the endpoint's current secret, as a new delivery marked "Resent". It works for active endpoints that still receive that event.
 
 To pause an endpoint, **Edit** it and switch it off. **Rotate secret** replaces the signing secret: the old one stops working at once. **Remove** deletes the endpoint.

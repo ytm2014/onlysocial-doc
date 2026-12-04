@@ -167,8 +167,22 @@
             ]
           },
           {
+            "group": "Grow",
+            "pages": [
+              "whitelabel/customer-emails",
+              "whitelabel/automation-packs",
+              "whitelabel/client-reports",
+              "whitelabel/external-checkout"
+            ]
+          },
+          {
             "group": "Run your business",
-            "pages": ["whitelabel/customers", "whitelabel/integrations", "whitelabel/agency-api"]
+            "pages": [
+              "whitelabel/customers",
+              "whitelabel/activity-and-alerts",
+              "whitelabel/integrations",
+              "whitelabel/agency-api"
+            ]
           },
           {
             "group": "Dedicated whitelabel servers",

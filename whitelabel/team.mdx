@@ -16,8 +16,10 @@ A role is a set of permissions. Under **Roles**, click **New role**, give it a n
 
 | Area | Permissions |
 | --- | --- |
-| Sub-accounts | View sub-accounts · Create sub-accounts · Change a sub-account's plan · Grant and revoke add-ons · Suspend and restore sub-accounts · Sign in to a sub-account |
-| Plans | View plans · Create, edit and delete plans |
+| Sub-accounts | View sub-accounts · Create sub-accounts · Change a sub-account's plan · Grant and revoke add-ons · Suspend and restore sub-accounts · Delete suspended sub-accounts · Edit sub-account and owner names, and send password reset and confirmation emails · Change a sub-account owner's login email · Sign in to a sub-account |
+| Activity | View the activity log |
+| Plans | View plans · Create, edit and delete plans (also the free trial, add-on shop, client reports and external checkout) |
+| Automation packs | Build automation packs for your customers (only the owner chooses the starter kit) |
 | Domain | View custom domains · Connect and remove custom domains |
 | API | Create and revoke API keys, and manage integration credentials |
 | Webhooks | View webhooks · Create, edit and delete webhooks |
@@ -25,6 +27,8 @@ A role is a set of permissions. Under **Roles**, click **New role**, give it a n
 | Team | Invite staff and manage roles |
 
 For example, a "Support" role might view sub-accounts and sign in to them, and nothing else.
+
+The newer permissions (deleting, editing and changing the login email of sub-accounts, the activity log and automation packs) are not on any role until you tick them.
 
 **Edit Stripe and email credentials** also covers your [AI and X keys](/whitelabel/ai-and-x-keys). Choosing which plans use those keys needs **Create, edit and delete plans**.
 
@@ -51,5 +55,5 @@ Pending invitations are listed under **Pending invitations**, where you can **Re
 ## Change or remove a member
 
 - To give a member another role, choose it in their **Access** column.
-- **Remove** takes their access to the console away at once. Their own login is not affected.
+- **Remove** takes their access to the console away at once, and removes them from the customer workspaces they manage. Their own login is not affected.
 - Deleting a role leaves its members in place, with no permissions, until you give them another role.

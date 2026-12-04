@@ -37,15 +37,44 @@ Revenue is shown in one currency. Plans priced in another currency are left out 
   <Step title="Open Sub-accounts">
     In the Agency Dashboard, open **Sub-accounts** and click **New sub-account**.
   </Step>
-  <Step title="Fill in the details">
-    Enter the **Business name** (the workspace name), the **Owner name** and **Owner email**, a **Temporary password** of at least 8 characters, and the **Plan**. The email address must not already have a login.
+  <Step title="Name it and choose the plan">
+    Enter the **Business name** (the workspace name) and choose the **Plan**.
   </Step>
-  <Step title="Send them their sign-in">
-    Click **Create**. Send the customer your sign-in address (`https://app.youragency.com/os/login`), their email address and the temporary password, and ask them to change the password after signing in.
+  <Step title="Choose who manages it">
+    Under **Managed by**, choose the teammates or clients who work in the workspace. Each person can open it and approve its posts. You always manage it.
+  </Step>
+  <Step title="Give the client a login, if they need one">
+    Tick **Also create a login for the client** and enter the **Owner name**, **Owner email** (one that has no login yet) and a **Temporary password** of at least 8 characters. Leave it unticked and your agency runs the workspace: no one else needs an account, and you can invite people later.
+  </Step>
+  <Step title="Create">
+    Click **Create**. If you created a login, send the customer your sign-in address (`https://app.youragency.com/os/login`), their email address and the temporary password, and ask them to change the password after signing in.
   </Step>
 </Steps>
 
+A workspace your agency runs shows **Run by your agency**. It uses one of your sub-accounts, its plan costs nothing, and its billing page can't take payments.
+
 You cannot create more customers than your allowance's sub-accounts. The page tells you when you reach it.
+
+### Workspaces you create from your own account
+
+When you, or a teammate allowed to create sub-accounts, use **Create workspace** in the app while you have sub-accounts left, the new workspace joins your agency on one of your plans, with no payment. It counts as one of your sub-accounts.
+
+## Customer details
+
+Click **Details** on a customer's row to open a side panel with:
+
+- **Plan**: active or suspended, the plan and its subscription state (on trial, paying, payment overdue, cancelled, or managed by you), its trial, renewal or end date, add-ons, and when they became a customer.
+- **Usage**: posts this month (published, scheduled, failed), contacts, and their usage against their plan's limits.
+- **Connected accounts**: each account and whether it needs reconnecting, with its failed posts of the last 30 days, then their inbox channels.
+- **Publishing health**: failed posts of the last 30 days and the most common errors.
+
+The figures are at most a minute old. From the panel you can also:
+
+- rename the workspace and its owner (**Save**);
+- **Send password reset**, or **Send confirmation email again** to an owner who has not confirmed;
+- change the owner's login email: enter the **New login email** and click **Change email**. The person confirms the new address before they use it, and the old address is told it changed. Until then the panel shows the address waiting for confirmation, with **Cancel change**.
+
+These actions are only for owners who are wholly your customers. For someone who also uses a workspace outside your agency, or is on your team, the panel says why and offers no form.
 
 ## Give a customer a plan
 
@@ -63,11 +92,19 @@ Create add-ons first in [Plans](/whitelabel/plans#add-ons).
 
 Click **Open** on a customer's row to sign in to their workspace as its owner, to look at a problem or set something up for them. Stop impersonating from the banner at the top to return to your own account.
 
+While you are signed in as a customer, you can't change their email or password, two-factor settings or API tokens, or delete their account. You can't open someone who also uses a workspace outside your agency.
+
 ## Suspend and restore
 
 **Suspend** pauses a customer: their members cannot use the workspace, and see a page saying access has been paused and how to contact you. Nothing is deleted. **Restore** gives access back.
 
 Changing a suspended customer's plan does not restore them. Restoring is always its own step.
+
+## Delete a customer
+
+A suspended customer has **Delete**. It deletes the workspace and everything in it, for good. Type the workspace's name to confirm.
+
+Cancel any subscription the customer has in your Stripe account first: deleting is refused while anything can still bill them. Your webhooks get `workspace.deleted` with `deleted_by: "agency"`.
 
 ## What customers see when they cannot get in
 
@@ -77,6 +114,8 @@ Changing a suspended customer's plan does not restore them. Restoring is always 
 | They have no plan | Their workspace has no plan yet. Workspace admins are taken to **Billing** to choose one. |
 | Your agency is not active | Their workspace is not available at the moment, with your support email. |
 
+These pages always offer a way out: back to the workspace when it can be used, **Switch workspaces** to their other workspaces with your agency, and **Sign Out**.
+
 ## Get notified
 
-To know in your own systems when a customer signs up, changes plan, pays, fails a payment or is suspended, add a webhook. See [Integrations and webhooks](/whitelabel/integrations#webhooks).
+**Activity** in the Agency Dashboard logs what happens to your customers. To get emails about sign-ups and failed payments, turn on [email alerts](/whitelabel/activity-and-alerts). To know in your own systems when a customer signs up, changes plan, pays, fails a payment or is suspended, add a webhook. See [Integrations and webhooks](/whitelabel/integrations#webhooks).

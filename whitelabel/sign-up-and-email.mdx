@@ -1,10 +1,10 @@
 ---
 title: "Sign-up, email and scripts"
-description: "Choose whether customers can sign up by themselves, send email from your own address, and add analytics or chat scripts."
+description: "Choose how customers sign up, set their language and account rules, send email from your own address, and add analytics or chat scripts."
 icon: "envelope"
 ---
 
-All three are in **Agency Dashboard > Settings**.
+All of these are in **Agency Dashboard > Settings**.
 
 ## Customer sign-up
 
@@ -18,19 +18,37 @@ Your sign-up page is on your own domain, at `https://app.youragency.com/sign-up`
 | --- | --- |
 | **Self-signup** | **Open** lets anyone create an account on your sign-up page. **Closed** replaces the form with a message; you then [create customers yourself](/whitelabel/customers#create-a-customer). |
 | **Multiple workspaces per customer** | **Yes** lets a customer create more than one workspace. Each workspace counts as a sub-account in your allowance. |
+| **Require email confirmation** | On by default. New customers who sign up on your domain confirm their email address before they use the app. The confirmation email is sent in your name. Customers you add yourself are already confirmed. |
 | **Signup heading** and **Signup subheading** | The title and line of text above the form. |
-| **Terms text** | When filled in, customers must tick a checkbox with this text to sign up. Put your terms and privacy links in it. Leave it blank for no checkbox. |
+| **Terms text** | When filled in, customers must tick a checkbox with this text to sign up. Leave it blank for no checkbox. |
+| **Terms of Use link** | Your own terms page. Your sign-up page links to it, and customers are asked to accept it. Leave it blank for no link. |
 
-New customers enter their name, business name, email and password. What happens next depends on your first enabled base plan, the top one on your **Plans** page:
+New customers enter their name, business name, email and password. What happens next:
 
-- **It has a price and Stripe is connected:** the customer goes straight to your **Billing** page and pays before they can use their workspace.
-- **It is free, or Stripe is not connected:** the customer gets that plan at once and lands in their new workspace.
+- **You offer a [free trial without a card](/whitelabel/plans#free-trial-without-a-card):** the customer gets the trial plan at once and lands in their new workspace.
+- **Otherwise, your first enabled base plan has a price and Stripe is ready:** the customer goes straight to your **Billing** page and pays before they can use their workspace.
+- **Otherwise:** the customer gets your first enabled base plan at once.
 
-When your sub-accounts allowance is full, the sign-up page closes by itself, so nobody fills in a form that cannot work.
+On your domain, the sign-in page's "Register here" link goes to your sign-up page, so people who sign up there always become your customers. When your sub-accounts allowance is full, the sign-up page closes by itself, so nobody fills in a form that cannot work.
+
+With **Multiple workspaces per customer** on, a customer's further workspace joins your agency only while you have sub-accounts left. If your first plan has a price and Stripe is ready, they pay for it before they use it.
+
+## Customer accounts
+
+The **Customer accounts** panel sets the language, privacy link and account rules for your customers. Nothing changes until you save something here. Click **Save customer account settings**.
+
+| Setting | What it does |
+| --- | --- |
+| **Default language** | The language of your sign-in, sign-up, password-reset and invitation pages. New customers get it as their language, and emails go in it to customers who have not picked one. Existing customers keep the language they chose. |
+| **Privacy Policy link** | Your own privacy page, shown next to your terms on your sign-up page. Leave it blank for no link. |
+| **Customers can delete their own account** | **No** until you turn it on. With **Yes**, a customer who owns one of your customers' workspaces can delete their account from their Profile page, which removes their login and the workspaces they own, with everything in them. It is refused while a subscription can still bill them, or while they also have a workspace outside your agency. |
+| **Remove unconfirmed sign-ups** | **Off** by default. With **After the days on the right**, once a day, customers who signed up on your domain and never confirmed their email are removed with their workspace after the number of days you choose (7 to 365). Never anyone who paid, has workspaces elsewhere, connected accounts or posts, or is on your team. |
+
+When an account is removed, your [webhooks](/whitelabel/integrations#webhooks) get `user.deleted` and `workspace.deleted`.
 
 ## Email
 
-Your customers get email from the app, such as password resets, invitations and notifications.
+Your customers get email from the app, such as email confirmation, password resets, invitations, failed-payment and trial-ending notices, and the [customer emails](/whitelabel/customer-emails) you turn on. They come in your name, with your logo and links to your domain, in the customer's language.
 
 Until you add your own mail server, they get mail from OnlySocial's sending address, under your product name. The **Email (SMTP)** section shows that address.
 
@@ -61,4 +79,6 @@ Add code for analytics, a chat widget or a tracking pixel in the **Custom script
 - **Before `</head>`** for most analytics and pixel snippets.
 - **Before `</body>`** for chat widgets and scripts that should load last.
 
-Click **Save scripts**. The scripts run on your branded pages only, never on OnlySocial's own.
+Click **Save scripts**. The scripts run on your branded pages only, never on OnlySocial's own. OnlySocial's own scripts and chat widget never load on your domain.
+
+For emails to you about your customers, such as new sign-ups and failed payments, see [Email alerts](/whitelabel/activity-and-alerts#email-alerts).

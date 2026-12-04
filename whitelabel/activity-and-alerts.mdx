@@ -1,0 +1,35 @@
+---
+title: "Activity and email alerts"
+description: "See what happened to your customers and in your console, and get emails when something needs you."
+icon: "bell"
+---
+
+## Activity
+
+**Agency Dashboard > Activity** is your log of what happened to your customers and in your console, who did it and when.
+
+It records customers created, plans changed, add-ons granted or revoked, customers suspended, restored or deleted, sign-ins as a customer, login email changes, settings saved (which form and which fields, never the values), and teammates invited or removed.
+
+Each entry says who did it: **Your team** (with the teammate's name), **The customer**, **System** or **API**. People appear by name, or by a masked email address when there is no name.
+
+Filter by **Event** and by dates, **From** and **To**. Entries are kept for 180 days.
+
+Team members need the **View the activity log** permission. Existing roles don't have it until you tick it. See [Your team](/whitelabel/team).
+
+## Email alerts
+
+In **Agency Dashboard > Settings**, the **Email alerts** panel sends you emails about your customers. Each alert is off until you turn it on.
+
+| Alert | When it goes |
+| --- | --- |
+| **Shared AI credits running low** | When your customers have used 80% of your shared AI credits, once per credit period. |
+| **A customer's payment failed** | When your Stripe could not take a customer's payment, once per invoice however often Stripe retries. Not for the first payment of a new subscription. |
+| **A new customer signed up** | When someone signs up on your domain, or a customer is created through your API or single sign-on. Not for customers your team creates in the console. |
+
+Alerts go to the account owner and to up to five more addresses you list under **Also send to**, one per line. They are sent in your name, never to your customers. Click **Save email alerts**.
+
+Changing the alerts needs **Edit Stripe and email credentials**.
+
+<Tip>
+To get the same events in your own systems, use [webhooks](/whitelabel/integrations#webhooks).
+</Tip>

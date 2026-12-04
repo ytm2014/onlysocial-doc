@@ -1,6 +1,6 @@
 ---
 title: "Create plans"
-description: "Create the plans and add-ons you sell to your customers, with their prices, trial and limits."
+description: "Create the plans and add-ons you sell to your customers, with their prices, trial and limits, and offer a free trial and self-service add-ons."
 icon: "layer-group"
 ---
 
@@ -9,6 +9,8 @@ Your plans are what your customers choose from on their **Billing** page. Manage
 <Frame>
   <img src="/images/whitelabel/agency/plans.jpg" alt="The Plans page with three plans and two add-ons" />
 </Frame>
+
+Below your plans, the Plans page has three switches, each off until you turn it on: [Free trial without a card](#free-trial-without-a-card), [Customers can buy add-ons](#add-ons-customers-buy-themselves) and [Client reports](/whitelabel/client-reports).
 
 ## Create a plan
 
@@ -25,31 +27,36 @@ Click **New plan** and fill in:
 | **Kind** | **Base plan** for a plan, or **Add-on** for something customers add on top. See [Add-ons](#add-ons). |
 | **Monthly price** and **Yearly price** | The amounts shown to customers. Fill in one or both. |
 | **Your Stripe price ID (monthly)** and **(yearly)** | The matching prices in your Stripe account. See [Prices](#prices). |
-| **Currency** | The currency of the prices. |
-| **Trial days** | A free trial before the first payment. Leave it at 0 for no trial. |
+| **Currency** | The currency of the prices, such as USD. |
+| **Trial days** | A free trial before the first payment, taken at Stripe Checkout with a card. Leave it at 0 for no trial. For a trial without a card, see [below](#free-trial-without-a-card). |
 | **Limits applied to sub-accounts** | What a customer on this plan may use. See [Limits](#limits). |
 
 ## Prices
 
-Customers pay through your own Stripe account, so each price you show needs a price in Stripe:
+Customers pay through your own Stripe account, so each price you show needs a price in Stripe. The quickest way is to let the console make it:
 
 <Steps>
-  <Step title="Create the product in Stripe">
-    In your Stripe Dashboard, open **Product catalogue**, add a product for the plan, and give it a recurring price for each billing cycle you offer: monthly, yearly or both.
+  <Step title="Save the plan">
+    Enter the name, the amounts and the currency, and save the plan.
   </Step>
-  <Step title="Copy the price IDs">
-    Open each price and copy its ID. It starts with `price_`.
-  </Step>
-  <Step title="Add them to the plan">
-    Paste each ID into **Your Stripe price ID (monthly)** or **(yearly)**, and enter the same amount in **Monthly price** or **Yearly price**.
+  <Step title="Create in Stripe">
+    Open the plan again and click **Create in Stripe** under each Stripe price ID. It makes a recurring price for that amount in your Stripe account, and saves the amount, the currency and the new price ID on the plan.
   </Step>
 </Steps>
 
-A billing cycle is offered to customers only when it has both a price ID and an amount, so the price shown always matches what Stripe charges. Use the same currency in Stripe as on the plan.
+You can also create the product and its prices yourself in Stripe (**Product catalog**) and paste each price ID, which starts with `price_`, into the plan. When you save, the price is checked with your Stripe: it must exist in the same mode as your keys, be active, recur every month (monthly) or every year (yearly), and match the plan's amount and currency. If it doesn't, the field says why and nothing is saved.
+
+A billing cycle is offered to customers only when it has both a price ID and an amount, so the price shown always matches what Stripe charges. Each Stripe price can belong to one plan or add-on only, and a plan's monthly and yearly prices must be different.
+
+### Change a price
+
+Stripe prices cannot be edited, so to change what a plan costs, type the new amount and click **Create in Stripe** again. New customers pay the new price. Customers already paying the old price keep it: their renewals, plan changes and cancellations still work as usual.
 
 ## Limits
 
-Limits decide what each customer on the plan may use. Choose one from **Add a limit…**, set its value, and repeat for each limit you want. The list is the same as for OnlySocial's own plans, such as social accounts, posts, team members, contacts and AI credits. **Remove** takes a limit off the plan.
+Limits decide what each customer on the plan may use. Choose one from **Add a limit…**, set its value, and repeat for each limit you want, such as social profiles, posts, team members, storage, contacts and AI credits. **Remove** takes a limit off the plan.
+
+Every customer gets the inbox, Salesbot, Link in Bio and engagement features, so those are not in the list.
 
 Your plans work inside your own [reseller allowance](/whitelabel/overview#your-reseller-allowance):
 
@@ -58,7 +65,7 @@ Your plans work inside your own [reseller allowance](/whitelabel/overview#your-r
 
 Customers always have their plan's current limits. If you change a plan's limits later, the change applies at once to every customer on that plan. The contact limit can take up to two minutes to catch up.
 
-When a customer's subscription ends, they lose the plan. Their workspace then opens on your **Billing** page, where they can subscribe again.
+When a customer's subscription ends, they lose the plan. Their workspace then opens on your **Billing** page, where they can subscribe again. Their accounts, posts and settings are kept.
 
 ## Add-ons
 
@@ -66,15 +73,57 @@ An add-on raises one limit for customers who have it. Set **Kind** to **Add-on**
 
 | Field | What it is |
 | --- | --- |
-| **Add-on type** | What it adds: **Extra contacts**, **Extra connected profile**, **Additional teammate**, or **AI credits a month**. |
-| **Granted per unit** | How much each unit adds, such as 1,000 contacts. |
+| **Add-on type** | What it adds: **Extra contacts**, **Extra storage**, **Extra connected profile**, **Additional teammate**, or **AI credits a month**. |
+| **Granted per unit** | How much each unit adds, such as 1,000 contacts or 1,000 MB of storage. |
 
-Give an add-on to a customer from **Sub-accounts**. See [Manage customers](/whitelabel/customers#give-a-customer-an-add-on).
+Give an add-on to a customer yourself from **Sub-accounts** (see [Manage customers](/whitelabel/customers#give-a-customer-an-add-on)), or let customers buy it.
 
-A customer keeps the amount an add-on granted when they got it. If you later change how much the add-on grants, customers who already have it keep the old amount. To give a customer the new amount, remove the add-on from them and grant it again.
+If you change how much an add-on grants, every customer who has it gets the new amount. AI credits go up only as far as your per-customer ceiling allows.
+
+### Add-ons customers buy themselves
+
+Turn on **Customers can buy add-ons** to let customers who pay for their plan add your enabled add-ons on their billing page, paid through your Stripe.
+
+<Steps>
+  <Step title="Price each add-on">
+    Give each add-on you sell a monthly or yearly price, as for a plan. See [Prices](#prices).
+  </Step>
+  <Step title="Turn it on">
+    Click **Turn on** in the **Customers can buy add-ons** panel.
+  </Step>
+  <Step title="Check your Stripe customer portal">
+    In Stripe's customer portal settings, allow quantity changes if customers may buy more than one unit, but don't list add-on products among the plans customers can switch to.
+  </Step>
+</Steps>
+
+Customers can buy **Extra contacts**, **Extra storage** and **AI credits** add-ons. Extra connected profiles and teammates are not sold this way, but you can still grant them by hand.
+
+Once a customer's plan is active, their billing page has an **Add-ons** section. **Add** opens Stripe Checkout. Each add-on is its own Stripe subscription, which the customer changes or cancels in **Manage billing**. A bought add-on is removed by cancelling it in Stripe, not from the console. When the customer's plan ends, their bought add-ons are cancelled in your Stripe at once.
+
+Turning the panel off stops offering add-ons. Add-ons already bought keep running until the customer cancels them.
+
+## Free trial without a card
+
+Let new customers try one of your plans before they pay, without entering a card.
+
+1. In the **Free trial without a card** panel, set **Free trial** to **On**.
+2. Choose the **Plan to try** and the number of **Days** (1 to 365).
+3. Click **Save free trial**.
+
+The trial works only while your Stripe is ready (secret key and webhook signing secret saved), so customers can pay when it ends. The panel tells you when it isn't, or when the trial plan has been disabled or deleted.
+
+What happens:
+
+- A customer who signs up on your domain gets the trial plan at once, with no checkout and no card. Their billing page says "Trial ends on {date}".
+- They can choose a plan at any time. They are first charged when the trial ends.
+- About three days before the end, they get an email from you saying the trial is ending, with a button to their billing page. Your webhooks get `workspace.trial_ending`.
+- If they haven't paid when the trial ends, the plan is removed. Their accounts, posts and settings are kept, and their billing page asks them to choose a plan. Your webhooks get `workspace.trial_ended`.
+- **Sub-accounts** shows "Trial until {date}" next to customers on a trial.
+
+Each person gets one trial with your agency. The same email address signing up again, a further workspace, or a sub-account you create never gets another. Any plan you give a customer yourself replaces the trial.
 
 ## Change or delete a plan
 
-- Click **Edit** on a plan to change it. Changing a price ID affects new subscriptions only: customers who already pay keep their Stripe price until you move them in Stripe.
+- Click **Edit** on a plan to change it.
 - Disable a plan to stop offering it without affecting the customers on it.
 - A plan that is assigned to a customer cannot be deleted. Move those customers to another plan first.
