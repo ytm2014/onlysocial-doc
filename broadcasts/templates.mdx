@@ -22,23 +22,25 @@ A WhatsApp template is a message you write in advance and have approved by Meta.
     Go to **Salesbot → Broadcasts** and click **WhatsApp templates**, or open **Salesbot → More → Message templates**. Select the WhatsApp number in the channel picker.
   </Step>
   <Step title="Start a template">
-    Click **Add template**, or **Browse library** to start from ready-made copy written to pass Meta's review.
+    Click **Add template**, or **Browse library** to start from ready-made copy written to pass Meta's review. The **New WhatsApp Template** page opens.
   </Step>
   <Step title="Name it and pick a category">
-    Enter the template's name using lowercase letters, numbers and underscores only, such as `spring_sale`. Pick the **Category** (see below) and the language.
+    Enter the **Template name** using lowercase letters, numbers and underscores only, such as `spring_sale`. Pick the **Category** (see below) and the **Supported language**.
   </Step>
   <Step title="Write the message">
-    Write the body. Click **Add variable** for parts that change, such as the customer's name, and give each one a realistic sample value for Meta's reviewers.
+    Write the body. Click **Add variable** for parts that change, such as the customer's name; it inserts `{{1}}`, then `{{2}}` and so on. Give each one a realistic sample value for Meta's reviewers under **Sample value for variable 1** (and so on).
   </Step>
   <Step title="Add extras if you want">
-    Add a header (text, image, video or document), a footer and buttons (quick reply, visit website, call, or copy code). Check the preview.
+    Add a header (text, image, video or document), a footer and, under **Buttons (optional · 1/10)**, up to 10 buttons (quick reply, visit website, call, or copy code). Check the preview.
   </Step>
   <Step title="Save">
     Click **Save**. The template goes to Meta for review straight away.
   </Step>
 </Steps>
 
-{/* SHOT: broadcasts/template-form.webp | /mixpost/<ws>/salesbot (Salesbot → More → Message templates → Add template) | The new template form with a name, Marketing category, a body with one variable and its sample value, a quick reply button, and the WhatsApp preview on the right */}
+<Frame>
+  <img src="/images/guides/broadcasts/template-form.webp" alt="The New WhatsApp Template page with a Template name, Marketing category, Type of marketing message, Supported language, a body with one numbered variable and its Sample value for variable 1, a quick reply button under Buttons (optional · 1/10), and the WhatsApp preview on the right" width="360" />
+</Frame>
 
 ## Pick the right category
 
@@ -50,15 +52,17 @@ Meta checks that the category matches what the message says. Getting it right is
 | **Utility** | Updates about something the customer already did, such as an order or booking. | "Your order has shipped." |
 | **Authentication** | One-time codes for signing in or confirming an account. | "Your code is 123456." |
 
-For a Marketing template you also choose the type of message: **Custom Message** (text, media and buttons), **Catalog Message** (products from your connected catalog), **Carousel Message** (up to 10 swipeable cards) or **Limited-time offer** (an offer line, an optional countdown and a coupon code).
+For a Marketing template you also choose the **Type of marketing message**: **Custom Message** (text, media and buttons), **Catalog Message** (products from your connected catalog), **Carousel Message** (up to 10 swipeable cards) or **Limited-time offer** (an offer line, an optional countdown and a coupon code).
 
 The category also decides who a broadcast reaches: marketing templates only go to contacts with a recorded WhatsApp opt-in. See [Your first WhatsApp broadcast](/broadcasts/whatsapp#marketing-or-utility-template).
 
 ## Check the status
 
-The templates list shows each template's status: **Pending** while Meta reviews it, then **Approved** or **Rejected**. Only approved templates can be sent. Click **Refresh templates** to fetch the latest status from Meta.
+The **Templates** page lists your templates on the **Your templates** tab, beside the **System** tab. Each shows its status: **Pending** while Meta reviews it, then **Approved** or **Rejected**. A rejected template shows the reason and **Edit to fix**. Only approved templates can be sent. Click **Refresh templates** to fetch the latest status from Meta.
 
-{/* SHOT: broadcasts/templates-list.webp | /mixpost/<ws>/salesbot (Salesbot → More → Message templates) | The templates list with Approved, Pending and Rejected templates, and the Add template, Browse library and Refresh templates buttons */}
+<Frame>
+  <img src="/images/guides/broadcasts/templates-list.webp" alt="The Templates page on the Your templates tab (System tab beside it) with Approved, Pending and Rejected templates, a rejected row showing its reason and Edit to fix, and the Add template, Browse library and Refresh templates buttons" />
+</Frame>
 
 Once submitted, a template's name and language cannot be changed. Duplicate it to make a new version.
 

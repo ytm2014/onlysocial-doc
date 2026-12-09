@@ -35,7 +35,9 @@ If you already keep a customer list in a spreadsheet, another CRM or your online
   </Step>
 </Steps>
 
-{/* SHOT: contacts/import.webp | /mixpost/<ws>/salesbot/contacts/import | The Import contacts page with the Channel panel on No channel, Download sample, and a preview of a few uploaded rows */}
+<Frame>
+  <img src="/images/guides/contacts/import.webp" alt="The Import contacts page with the Channel panel on No channel, Download sample, and a preview of a few uploaded rows" />
+</Frame>
 
 ## The columns
 
@@ -43,10 +45,10 @@ The first row must be a header. Only `name` is required; the other columns can c
 
 | Column | Example | Notes |
 |---|---|---|
-| `name` | Priya Nair | Required on every row. |
+| `name` | Alice Webb | Required on every row. |
 | `country_code` | `44` | The dialling code with no `+`, when `phone` is a local number. |
 | `phone` | `7700900000` | No leading zero when you use `country_code`. |
-| `email` | `priya@example.com` | |
+| `email` | `alice@example.com` | |
 | `tags` | `VIP` | For several tags, put a vertical bar between them, with no spaces. New tags are created. |
 | `stage` | `Lead` | Must match the name of an existing stage exactly, or it is ignored. |
 | `notes` | `Met at expo` | Saved as an internal note. |

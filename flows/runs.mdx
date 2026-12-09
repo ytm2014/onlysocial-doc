@@ -17,9 +17,11 @@ Once a flow is live, you want to know it works: how many people went through it,
 
 ## One flow
 
-Open the flow and click the **Analytics** tab. You see its runs, **Completion rate**, **Messages sent**, who is **Active now**, failed runs and **Recent activity**.
+Open the flow and click the **Analytics** tab. You see its **Runs**, **Completion rate**, **Messages sent**, who is **Active now**, **Failed** and **Last run**, with failed runs listed under **Recent failed runs**.
 
-{/* SHOT: flows/flow-analytics.webp | the flow builder, Analytics tab | A flow's Analytics tab with runs, completion rate, messages sent, active now, and a failed run in recent activity */}
+<Frame>
+  <img src="/images/guides/flows/flow-analytics.webp" alt="A flow's Analytics tab with the Runs, Completion rate, Messages sent, Active now, Failed and Last run tiles, and a failed run (provider_error) under Recent failed runs" />
+</Frame>
 
 - **A low completion rate** means people stop part way. Look at the step where they drop off: a question may be unclear, or a wait too long. Each step on the canvas also shows how many times it ran.
 - **Failed runs** hit a problem. Each one says which step failed and why, in plain words, for example that the reply window had closed.
@@ -29,11 +31,13 @@ When a run fails, you also get a notification in the app, so you do not have to 
 
 ## Everything at once
 
-Go to **Salesbot → More → Activity**. Every message, run and event is listed. Filter by **Warnings** or **Errors** to see what went wrong.
+Go to **Salesbot → More → Activity**. The **Logs** page lists every message, run and event on the **All events (24h)** tab. Open the **Warnings** or **Errors** tab to see what went wrong.
 
-{/* SHOT: flows/activity-log.webp | Salesbot → More → Activity | The Activity log filtered to Errors, with one failed flow step expanded */}
+<Frame>
+  <img src="/images/guides/flows/activity-log.webp" alt="The Logs page on the Errors tab (beside All events (24h) and Warnings), with one failed flow step expanded" />
+</Frame>
 
-Use the Activity log when a customer reports a problem: find the time they messaged, and see what happened to that message, which flow it started and whether a step failed.
+Use the **Logs** page when a customer reports a problem: find the time they messaged, and see what happened to that message, which flow it started and whether a step failed.
 
 ## Why a flow did not run
 

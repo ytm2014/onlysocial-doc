@@ -22,17 +22,19 @@ A chat is a natural place to ask for details: people are already talking to you,
     If you want to save the answer somewhere new, such as Birthday, create a custom field first. See [Custom fields](/contacts/custom-fields).
   </Step>
   <Step title="Add the step">
-    Open a flow in the builder. In **Add a step**, open **Ask a question** and pick the kind of question, then write it.
+    Open a flow in the builder. In **Add a step**, open **User Input** (its subtitle is *Ask a question*), then write your question in **Question**.
   </Step>
   <Step title="Choose the answer type">
-    Tell the flow what answer to expect (see the table below). The flow checks the reply, so an email question only accepts an email address.
+    Under **Expected reply**, tell the flow what answer to expect (see the table below). The flow checks the reply, so an email question only accepts an email address.
   </Step>
   <Step title="Save the answer">
-    Under **Save answer to**, pick a field such as **First name**, a **Custom field…**, or **Don't save**. Connect the step and click **Publish**.
+    Under **Save answer to**, pick a field such as **First name**, a **Custom field...** (then pick the field by name), or **Don't save**. Connect the step and click **Publish**.
   </Step>
 </Steps>
 
-{/* SHOT: flows/ask-question.webp | the flow builder | The Ask a question step open in the inspector: question text, answer type set to Email, Save answer to set to a custom field */}
+<Frame>
+  <img src="/images/guides/flows/ask-question.webp" alt="The User Input step (subtitle Ask a question) open in the inspector: Question text, Expected reply set to Email, Save answer to set to Custom field... with the field name" width="320" />
+</Frame>
 
 | Answer type | Use it for |
 |---|---|

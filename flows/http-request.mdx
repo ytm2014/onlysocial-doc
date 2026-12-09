@@ -22,7 +22,7 @@ The **HTTP Request** step lets a flow talk to another app or website. Send a new
     Open a flow in the builder. In **Add a step**, search for **webhook** or **HTTP** and click **HTTP Request**.
   </Step>
   <Step title="Fill in the request">
-    Choose the method (**GET**, **POST** or **PUT**), paste the **Endpoint URL**, and add any **Headers** and a **JSON body**. You can put variables such as `{{first_name}}` in all of them.
+    Choose the **Method** (**GET**, **POST** or **PUT**), paste the **Endpoint URL**, and add any **Headers** and a **JSON body**. You can put variables such as `{{first_name}}` in all of them.
   </Step>
   <Step title="Keep parts of the answer (optional)">
     Under **Save response to fields**, save the values you need from the other app's answer to contact fields.
@@ -32,7 +32,9 @@ The **HTTP Request** step lets a flow talk to another app or website. Send a new
   </Step>
 </Steps>
 
-{/* SHOT: flows/http-request.webp | the flow builder | The HTTP Request step in the inspector: method POST, an Endpoint URL, one Authorization header, a JSON body using the first_name and email variables, and Save response to fields */}
+<Frame>
+  <img src="/images/guides/flows/http-request.webp" alt="The HTTP Request step in the inspector: method POST, an Endpoint URL, one Authorization header, a JSON body using the first_name and email variables, Save response to fields, and the Send test request button" width="160" />
+</Frame>
 
 ## GET, POST or PUT?
 

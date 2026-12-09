@@ -42,10 +42,10 @@ TikTok marks some comments on your videos as high intent, for example someone as
 
 <Steps>
   <Step title="Start the flow">
-    Go to **Salesbot → Flows**, click **New flow** and pick your TikTok account. The **Comment-to-DM flow** template comes first under **Recommended for** TikTok; use it, or click **Start blank** and choose the **High-intent comments** trigger.
+    Go to **Salesbot → Flows**, click **New flow** and pick your TikTok account. The **Comment-to-DM flow** template comes first under **Recommended for** TikTok; use it, or click **Start from scratch** and choose the **High-intent comments** trigger.
   </Step>
   <Step title="Filter by words (optional)">
-    Click the trigger to add keywords if you only want to answer some high-intent comments. There is no post picker: the trigger covers all your videos.
+    Click the trigger. **Trigger type** starts on **Any message (no keyword filter)**; change it to add keywords if you only want to answer some high-intent comments. There is no post picker: the trigger covers all your videos.
   </Step>
   <Step title="Write the one message">
     Add a single **Send message** step with your text, for example a link to the product. Use `{{post_url}}` to point back to the video (see [Comment to DM](/flows/comment-to-dm)).
@@ -55,7 +55,9 @@ TikTok marks some comments on your videos as high intent, for example someone as
   </Step>
 </Steps>
 
-{/* SHOT: flows/tiktok-high-intent.webp | the flow builder, TikTok profile | A High-intent comments trigger with its hint text visible, connected to one Send Message step with a product link */}
+<Frame>
+  <img src="/images/guides/flows/tiktok-high-intent.webp" alt="A High-intent comments trigger with Trigger type set to Any message (no keyword filter) and the hint about TikTok marking comments as high intent, connected to one Send Message step with a product link" />
+</Frame>
 
 TikTok's rules for this message:
 
