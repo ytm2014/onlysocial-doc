@@ -62,3 +62,35 @@
 .dark #sidebar-content ul.sidebar-group > li[data-active="true"]::before {
   background: rgb(var(--primary-light));
 }
+
+/* Collapsible sections (sidebar.js): the heading toggles its links. */
+#sidebar-content .sidebar-group-header {
+  cursor: pointer;
+  user-select: none;
+  justify-content: space-between;
+  padding-right: 0.75rem;
+}
+
+#sidebar-content .sidebar-group-header::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.5;
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+#sidebar-content [data-os-collapsed="true"] > .sidebar-group-header::after {
+  transform: rotate(-45deg);
+}
+
+#sidebar-content [data-os-collapsed="true"] > ul.sidebar-group {
+  display: none;
+}
+
+#sidebar-content [data-os-collapsed="true"] > .sidebar-group-header {
+  margin-bottom: 0;
+}
