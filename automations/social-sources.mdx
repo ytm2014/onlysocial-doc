@@ -1,0 +1,82 @@
+---
+title: "Cross-post from your profiles"
+description: "Post on one network as usual and have each new post shared to your other profiles automatically."
+icon: "share-nodes"
+---
+
+A social automation reads one of your connected profiles and shares each new post from it to the profiles you choose. Post a Reel on Instagram from your phone, and a few minutes later it goes out on your Facebook Page, LinkedIn Page and Bluesky too, with the caption you set.
+
+OnlySocial reads the profile through the network's official connection, with the profile you connected. It checks for new posts about every 15 minutes.
+
+## Before you start
+
+- **Connect the profile you want to read from** to the workspace, the same way you connect a profile for posting. See [Supported networks](/start/supported-networks).
+- **Connect the profiles you want to post to.** Any network you can post to works as a destination, TikTok and X included.
+
+## Set it up
+
+<Steps>
+  <Step title="Pick the network">
+    Open **Automations**, click **New automation**, and pick the network under **Social profiles**. You can also start from a template on the **Templates** tab, such as **Share your Instagram posts** or **Share your LinkedIn Page posts**.
+  </Step>
+  <Step title="Pick the profile to read from">
+    Under **Profile to read from**, choose the profile and click **Check**. The newest posts appear with a preview of what the automation would post.
+  </Step>
+  <Step title="Choose what to share">
+    Untick the kinds of posts you do not want, for example **Text posts** if you only want to share photos and videos.
+  </Step>
+  <Step title="Finish the builder">
+    Write the caption, pick the destinations and the timing, then click **Turn on**. See [Create an automation](/automations/create) for every option.
+  </Step>
+</Steps>
+
+{/* SHOT: automations/social-source.webp | /mixpost/<ws>/automations/new/instagram | Step 1 of the builder for Instagram: the Profile to read from list with one profile selected, the Also share posts made in this app switch, and the Check result with three recent posts */}
+
+## What each network shares
+
+| Source | Shared | Left out |
+|---|---|---|
+| **Instagram** | Photos, carousels and videos (Reels included) | A Reel whose music is licensed: Instagram does not give apps its video file. In a carousel mixing photos and videos, the photos are shared. |
+| **Facebook Pages** | Text, photos, albums, videos and shared links | Events with no text. Pages only, not personal profiles. |
+| **LinkedIn Pages** | Text, photos, several photos, videos and articles | Documents (PDFs), polls and plain reposts. Pages only, not personal profiles. |
+| **Threads** | Text, photos, carousels and videos | Reposts |
+| **Bluesky** | Text, photos, link cards and videos | Reposts and replies |
+| **Mastodon** | Public and unlisted posts with their photos, videos and link cards | Boosts, replies and posts with a content warning |
+| **Pixelfed** | Photos, carousels and videos | Boosts and replies |
+| **Pinterest** | Pins with their picture, title and link | Repins. Pinterest gives apps the file of only some video pins, so most video pins are skipped. |
+| **YouTube** | New videos, as a link post with the title and thumbnail | |
+
+Instagram profiles connected with Facebook and with Instagram Login both work as a source.
+
+When the network does not hand over a post's photo or video, the item is skipped and History says so ("The network did not give us this post's photo or video, so it is not shared.").
+
+## The default caption
+
+Each network starts with a caption that suits it. For Instagram it is the post's own text; for Facebook, LinkedIn, Threads, Bluesky, Mastodon and Pixelfed it is the text followed by the link; for YouTube the title and link; for Pinterest the title, the text and the link. Change it in the **Caption** step.
+
+## Posts you made in OnlySocial
+
+**Also share posts made in this app** is off by default. Leave it off if you also post to the source profile from the OnlySocial composer: you probably sent that post to your other profiles at the same time, and the automation would post it a second time. Turn it on if the source profile is the only one you post to from OnlySocial.
+
+## Loops are blocked
+
+You can safely have one automation from Instagram to Facebook and another from Facebook to LinkedIn:
+
+- The profile you read from cannot be a destination of the same automation.
+- Two automations that would send posts back and forth between the same two profiles cannot both be on. Turning on the second one is refused and names the first.
+- A post an automation made is never picked up again by another automation.
+- If an automation posted the same text to a profile in the last two days, a look-alike post on that profile is not shared again.
+
+## If something goes wrong
+
+<AccordionGroup>
+  <Accordion title="The profile could not be read">
+    The connection to the network has ended or lost a permission. Open **Accounts**, reconnect the profile (see [Reconnect a profile](/profiles/reconnect)), then click **Check now** on the automation. While the profile cannot be read, the automation shows **Needs attention**.
+  </Accordion>
+  <Accordion title="A post I made did not show up in History">
+    Check that the automation was on when you posted, and that the post is a kind you ticked in **What to post**. A post made from the OnlySocial composer is skipped unless **Also share posts made in this app** is on; History shows it as skipped with that reason. Also allow up to 15 minutes for the next check.
+  </Accordion>
+  <Accordion title="One destination got the post and another did not">
+    Each destination follows its own network's rules. Open the item in History: under each profile it shows the result, and profiles left off are listed with the reason, for example a video too long for that network. See [Why did my post fail?](/troubleshooting/post-failed).
+  </Accordion>
+</AccordionGroup>

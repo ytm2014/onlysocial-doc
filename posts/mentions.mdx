@@ -1,0 +1,65 @@
+---
+title: "Mention accounts"
+description: "Type @ in a post to tag a person or brand, with the right handle on each network, and save mentions you use often."
+icon: "at"
+---
+
+A mention tags another account in your post, so they are notified and readers can tap through to them. Each network has its own handles, so OnlySocial saves a mention once with a handle per network: type `@` and a name, pick the mention, and every profile publishes the handle that belongs to its network.
+
+Mentions work on **X**, **Bluesky**, **Mastodon**, **LinkedIn** (company Pages), **Instagram** and **Threads**.
+
+## Mention someone in a post
+
+<Steps>
+  <Step title="Type @ and a name">
+    In the post editor, type `@` followed by the first letters of a name, for example `@marl`. A list opens under the cursor.
+  </Step>
+  <Step title="Pick a saved mention, or find the account">
+    The list shows:
+
+    - Saved mentions that match what you typed.
+    - **Search on** a network, for networks that can be searched (see the table below).
+    - **Create** with the name you typed, to save a new mention and add its handles yourself.
+  </Step>
+  <Step title="Check where it links">
+    The mention shows as a chip in your text. Hover over it to see **Links on** (the networks where it tags the account) and **Published as plain text on** (the networks where it has no handle).
+  </Step>
+</Steps>
+
+{/* SHOT: posts/mentions-suggestions.webp | the composer with an X and a Bluesky profile selected | "@marl" typed in the editor and the mention list open with a saved mention, "Search on Bluesky" and Create "marl" */}
+
+## How each network finds the account
+
+| Network | How the handle is added |
+|---|---|
+| **Bluesky** | Search by name or handle and pick the account. |
+| **Mastodon** | Search and pick the account. The handle is saved with its server, such as `name@mastodon.social`. |
+| **X** | Type the exact handle. X confirms the one account; it cannot be searched by name. |
+| **LinkedIn** | Search for a company Page. Mentioning people on LinkedIn is not possible. LinkedIn needs at least 3 letters to search. |
+| **Instagram** and **Threads** | Type the username. It is published as the handle, and the network links it. |
+
+<Note>
+  On a network where the mention has no handle, the name goes out as plain text, without `@`, so a post never tags the wrong account by using another network's handle.
+</Note>
+
+## Manage saved mentions
+
+Click the `@` icon (**Open Mention Manager**) in the toolbar under your text to open the **Mention Manager**. From there you can:
+
+- Search your saved mentions and click one to insert it.
+- Click **New Mention**, type a **Name**, add a handle for each network under **Networks**, then click **Save Mention**.
+- Edit a mention to add or change a handle, or delete it. Posts that still use a deleted mention publish the name as plain text.
+
+A mention can have one handle per network. Saved mentions belong to the workspace, so your teammates can use them too.
+
+{/* SHOT: posts/mentions-manager.webp | the composer, Mention Manager open | The Mention Manager with two saved mentions and the New Mention form showing Name and handles for X, Bluesky and Instagram */}
+
+<Tip>
+  Save mentions for the partners, brands and people you tag every week. One `@` then tags them correctly on every network the post goes to.
+</Tip>
+
+## If a search does not work
+
+- "Can't search this network right now": the network did not answer. Try again, or type the handle yourself.
+- "This account isn't allowed to search Bluesky" (or another network): the selected profile does not have permission to look people up there.
+- "Reconnect this Bluesky account to search it" (or another network): the profile's connection has expired. See [Reconnect a profile](/profiles/reconnect).

@@ -1,0 +1,102 @@
+---
+title: "Bluesky, Mastodon, Tumblr and more"
+description: "Connect Bluesky, Mastodon, Pixelfed, Tumblr and VKontakte, and include them in the posts you already write."
+icon: "share-nodes"
+---
+
+Bluesky, Mastodon, Pixelfed, Tumblr and VKontakte are smaller than the big networks, but their
+audiences are often very engaged. Connect them and you can add them to the same posts you already
+write for Facebook, Instagram or LinkedIn, instead of signing in to each one separately.
+
+Watch it: this part starts at 2:51.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/KgHWqSbnJHw?start=171"
+  title="Connect Bluesky, Mastodon, Tumblr and more"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+All of them start the same way: go to **Accounts**, click **Connect account** and click the
+network's tile. What happens next differs:
+
+| Network | How it connects | What you need |
+|---|---|---|
+| Bluesky | Sign in on Bluesky, or type your handle and an app password | Your Bluesky login, or an app password |
+| Mastodon | Pick your server, then sign in there | Your server's address and your login for it |
+| Pixelfed | Pick your server, then sign in there | Your server's address and your login for it |
+| Tumblr | Sign in on Tumblr and allow access | Your Tumblr login |
+| VKontakte | Sign in on VK and allow access | Your VK login |
+
+{/* SHOT: profiles/more-networks-tiles.webp | /os/<workspace>/accounts | the Connect account dialog with the Bluesky, Mastodon, Pixelfed, Tumblr and VKontakte tiles highlighted */}
+
+## Bluesky
+
+Click **Bluesky**. What you see next depends on the dialog:
+
+- **Continue with Bluesky** shown: optionally type your handle, click **Continue with Bluesky**, sign
+  in on Bluesky and approve access. You do not need an app password.
+- **Bluesky Handle** and **Bluesky Password** fields shown (or you clicked **Use an app password
+  instead**): enter your handle and an **app password**, then click **Connect**.
+
+Never type your main Bluesky password here. Create an app password in Bluesky under
+**Settings → Privacy and security → App passwords**. It is a separate password made for one app:
+OnlySocial can post for you without knowing your real password, and you can delete it in Bluesky at
+any time to cut off access. Name it something you will recognise, such as "OnlySocial", and copy it
+straight away, because Bluesky shows it only once.
+
+{/* SHOT: profiles/bluesky-dialog.webp | /os/<workspace>/accounts | the Bluesky connect dialog with the handle field */}
+
+## Mastodon
+
+Mastodon is not one website but many independent servers that talk to each other. Your server is
+the part after the second @ in your handle: for `@priya@mastodon.social` it is `mastodon.social`.
+
+<Steps>
+  <Step title="Pick your server">
+    Click **Mastodon**. Under **Choose your server**, click your server if it is listed, or choose
+    **Custom** and type its address under **Enter your Mastodon server** (just the address, without
+    `https://` or your username). Click **Next**.
+  </Step>
+  <Step title="Sign in on your server">
+    Sign in there and allow access.
+  </Step>
+</Steps>
+
+## Pixelfed
+
+Pixelfed is a photo-sharing network that works like Mastodon. Click **Pixelfed**, pick your server
+from the list or choose **Custom** and enter it under **Enter your Pixelfed server**, then sign in
+there and allow access.
+
+## Tumblr
+
+Click **Tumblr**, sign in and allow access. One Tumblr account can run several blogs: connect each
+blog you post to, so each one shows up as its own profile.
+
+## VKontakte
+
+Click **VKontakte**, sign in to VK and allow access.
+
+<Note>
+  Mastodon and Pixelfed cannot be connected through a [client invite link](/profiles/client-connect).
+  Connect them from your own **Accounts** page.
+</Note>
+
+<Tip>
+  Lost track of which apps can post to your Bluesky account? Open **App passwords** in Bluesky to
+  see them all. Deleting the one you made for OnlySocial disconnects it; make a new one to reconnect.
+</Tip>
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Tailor a post for each network" icon="sliders" href="/posts/versions">
+    Bluesky allows 300 characters: give it a shorter version.
+  </Card>
+  <Card title="Group profiles" icon="layer-group" href="/profiles/groups">
+    Pick all of a brand's profiles in one click.
+  </Card>
+</Columns>

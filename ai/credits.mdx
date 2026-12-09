@@ -1,0 +1,58 @@
+---
+title: "AI credits"
+description: "How AI credits work: one monthly allowance shared by every AI feature, what each feature costs, and what happens when they run out."
+icon: "coins"
+---
+
+Every AI feature in OnlySocial draws on one allowance of AI credits: writing a caption, creating an image, the AI agent answering a customer, sorting your Inbox. Your plan includes a number of AI credits each month. Knowing what uses them helps you plan, so you do not run out halfway through the month.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/TbSXTW5ekQU?start=20"
+  title="AI credits"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Check your usage
+
+Open your workspace settings and go to **Usage**. The AI credits line shows how many you have used, how many your plan includes, and the date they renew. The breakdown shows what used them.
+
+{/* SHOT: ai/usage-ai-credits.webp | Workspace settings → Usage | The Usage page with the AI credits line expanded: used of total, Renews on date, and the breakdown by Writing, Images, AI replies, Inbox insights */}
+
+Credits renew on your billing day, on monthly and yearly plans alike. Unused credits do not carry over.
+
+## What each feature costs
+
+| Breakdown | What it covers | Credits |
+|---|---|---|
+| **Writing** | AI Assist in the post editor (improve, shorten, change tone), hashtag suggestions, ALT text, AI help with comment replies | 1 each (analyzing your website for Brand Voice: 2) |
+| **Images** | An image created with AI | 10 each |
+| **Inbox insights** | Automatic labels, sentiment and spam checks on incoming messages and comments | 1 per 5 messages |
+| **AI replies** | Each answer from an **AI Reply** step, including public AI replies to comments | 2 for most answers, up to 4 for a long one that searches a lot or uses web search |
+| **Suggestions** | **Suggest a reply** in the Inbox | 1 each |
+| **Voice notes** | Turning a customer's voice note into text for the AI | 1 per started 2 minutes |
+| **Other** | Anything else, such as testing your AI Knowledge | 1 each |
+
+{/* TODO(verify): the per-feature costs above are the defaults from the AI credits plan; confirm none were changed for app.onlysocial.io */}
+
+Adding knowledge to [AI Knowledge](/ai/knowledge) costs nothing. If a request to the AI fails or comes back empty, its credits are given back.
+
+## When credits run out
+
+- **Buttons such as AI Assist** stop with a message: "You have used your AI credits for this period. They renew on" the date shown. From there you can upgrade or add AI credits.
+- **AI Reply steps** in flows skip the AI answer, leave a note for your team, and carry on with the rest of the flow. The customer's message stays in your Inbox. If you connect the step's **Out of AI credits** exit, the flow follows that path instead, for example to a friendly message or a handover.
+- **Inbox insights** pause a little early, when less than 10% of your credits are left, so the last credits go to the things you click and to AI replies. Flows that start from **Message classified** pause with them.
+
+## Get more from your credits
+
+- **Look at the breakdown.** If **AI replies** is high, the AI may be answering simple questions that a [keyword reply](/flows/keywords) could handle for free.
+- **Limit replies per person.** In **Conversation rules**, set **AI replies per person** so one chatty contact cannot use up the month.
+- **Turn off insights you do not need.** In some workspaces AI insights start off to save credits; the Inbox shows a banner to turn them on when you want them.
+- **Add more.** Where your plan offers it, click **Add AI credits** to add a monthly AI credits add-on on top of your plan. They renew with your plan's credits. See [Add-ons](/billing/add-ons). Or move to a plan with more credits.
+
+{/* TODO(verify): whether the AI credits add-on is on sale on app.onlysocial.io */}
+- **Use your own key.** AI that runs on your own OpenAI, Claude, Gemini or DeepSeek key does not use credits at all. See [Use your own OpenAI key](/ai/openai-key).
+
+<Note>AI credits cannot be added during a free trial. They can be added once your trial ends.</Note>

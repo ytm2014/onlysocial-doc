@@ -1,0 +1,62 @@
+---
+title: "Tracking pixels"
+description: "Add Meta, Google, TikTok and other tracking pixels to your bio pages and short links."
+icon: "crosshairs"
+---
+
+A tracking pixel is a small piece of code from an ad or analytics platform that records visits to your page. Add one to your bio page and you see those visits in that platform's own reports, and can build audiences there, for example to show ads to people who visited your bio page but did not buy.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/1bWiMhIcBaI?start=21"
+  title="Tracking pixels"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## 1. Get your pixel ID
+
+Open the platform you use, such as Meta Events Manager, Google Analytics or TikTok Ads Manager, and copy the ID of your pixel or tag. For example, a Google Analytics ID looks like `G-XXXXXXXXXX` and a Google Tag Manager ID like `GTM-XXXXXX`.
+
+## 2. Create the pixel in OnlySocial
+
+<Steps>
+  <Step title="Open Pixels">
+    Go to **Bio Links → More → Pixels** and click **Create pixel**.
+  </Step>
+  <Step title="Name it and pick the type">
+    Give it a clear **Name**, such as "Facebook, main shop", and pick the **Type**: Facebook, Google Analytics, Google Tag Manager, LinkedIn, Pinterest, X, Quora, TikTok or Snapchat.
+  </Step>
+  <Step title="Add the ID">
+    Paste the **Pixel ID** and click **Create**.
+  </Step>
+</Steps>
+
+{/* SHOT: bio/create-pixel.webp | /mixpost/<workspace>/biolink/settings/pixels | The Create a new pixel dialog with a name, the Facebook type selected and a sample pixel ID */}
+
+## 3. Add it to a page
+
+<Steps>
+  <Step title="Open the page settings">
+    Open your page from **Bio Links → Pages** and click the **Settings** tab.
+  </Step>
+  <Step title="Tick the pixel">
+    Under **Tracking & UTM → Tracking pixels**, tick each pixel you want on this page.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+One pixel can be used on as many pages as you like. To fire pixels when someone clicks a short link, open the link and use **Advanced → Pixels**.
+
+After you add a pixel, open your bio page yourself and check that the visit shows up in the platform. Some platforms take a few minutes to show new activity.
+
+<Tip>Pick the type that matches where you advertise. For Instagram ads, use the Facebook pixel: Instagram ads run through Meta's ad tools.</Tip>
+
+## Remove a pixel
+
+On **Bio Links → More → Pixels**, click the remove icon next to the pixel, then confirm. It stops tracking on every page and link that uses it.
+
+<Note>Workspace admins and members can manage pixels. Viewers cannot.</Note>

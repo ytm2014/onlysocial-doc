@@ -1,0 +1,56 @@
+---
+title: "Tags"
+description: "Label contacts by interest or history, then filter, segment and message them by tag."
+icon: "tags"
+---
+
+Tags are short labels you put on contacts, such as *Wholesale*, *Newsletter* or *Asked about delivery*. They group people by interest or history so you can find them, filter them or message them later. A contact can have as many tags as you like, and tags are shared by every channel: a tag added on an Instagram conversation is the same tag you filter on for a WhatsApp broadcast.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/NAHRUOufskU?start=67"
+  title="Tags"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Tag a contact
+
+| Where | How |
+|---|---|
+| Inbox contact panel | Click **+** next to **Tags** to add one, or the **×** on a tag to remove it. |
+| Contact profile | Click the pencil next to **Tags**, pick tags or type a new name and press Enter. |
+| Contact list, many at once | Tick contacts, then choose **Add tag** or **Remove tag** in the selection bar. |
+| CSV import | Fill the `tags` column. See [Import contacts](/contacts/import). |
+| Flows | A flow step can add or remove a tag automatically, for example *Custom order* when someone asks about one. |
+
+{/* SHOT: contacts/tags.webp | /mixpost/<ws>/salesbot/inbox | The Inbox contact panel for Priya Nair with the Tags row showing VIP and Wholesale and the + button to add a tag */}
+
+## What tags are for
+
+- **Segments**: include or leave out contacts with certain tags. See [Segments](/contacts/segments).
+- **Broadcasts**: message everyone with a tag, such as all your VIP customers, through a segment.
+- **Flows**: send people down a different path depending on their tags. See [Flow basics](/flows/basics).
+- **Inbox filter**: the **Label** filter in the Inbox shows only conversations with a tag.
+
+## Manage the tag list
+
+On the **List** or **Board** tab, open **More contact actions** (**...**) and choose **Manage tags**.
+
+- **Add** a tag: type a **New tag name**, optionally pick a color, and click **Add**.
+- **Rename** or recolor: change it in its row and click the tick to save. The change applies to every contact with the tag.
+- **Delete**: click the bin and confirm. The tag is removed from all contacts.
+- **Export** and **Import CSV** copy your tag set to another workspace.
+
+{/* SHOT: contacts/manage-tags.webp | /mixpost/<ws>/salesbot/contacts | The Manage tags dialog with a list of colored tags, the New tag name field and the Unsubscribe tag marked as required */}
+
+The tag named **Unsubscribe** is special: OnlySocial adds and removes it when someone opts out of messages or back in, and it cannot be renamed or deleted.
+
+## Tags or stages?
+
+A contact has one stage but can have many tags. Use the stage for where someone is in your sales process (see [Pipeline stages](/contacts/pipeline)), and tags for everything else, such as interests, products or where they came from.
+
+<Tip>
+Agree a short tag list with your team so you do not end up with *VIP*, *vip* and *Vip customer*. Segments and filters match tags exactly.
+</Tip>

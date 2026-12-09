@@ -1,0 +1,82 @@
+---
+title: "Create a bio page"
+description: "Build one mobile-friendly page that holds all your links, then put its address in your social bios."
+icon: "id-badge"
+---
+
+Most networks give you a single link in your bio. A bio page fixes that: it is one short address that opens a page with your shop, booking page, latest offer and other profiles. You put that address in your Instagram, TikTok or other bios, and visitors pick where to go.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/qpoqXtz1wf4?start=34"
+  title="Create a bio page"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Create the page
+
+<Steps>
+  <Step title="Open Bio Links">
+    In the sidebar, go to **Bio Links → Pages**.
+  </Step>
+  <Step title="Start a new page">
+    Click **New page**, then pick **Blank page** (a starter page with a profile and one link to fill in) or **From a template** (a designed theme you can change later). You can also click **Browse templates** to look through the themes first.
+  </Step>
+  <Step title="Choose the address">
+    Under **Short URL**, type the end of the page address, for example `marlow`. Pick something short that matches your brand, because people see it in your bio. Leave it empty and OnlySocial makes up a random one. If you have connected a [custom domain](/bio/custom-domain), choose it from the list in front of the address.
+    {/* TODO(verify): which shared bio domain app.onlysocial.io pages get by default (app.onlysocial.io/b/<slug> or a system bio domain); write a full sample address once confirmed */}
+  </Step>
+  <Step title="Create it">
+    Click **Create biolink page**. The editor opens on your new page.
+  </Step>
+</Steps>
+
+{/* SHOT: bio/new-page.webp | /mixpost/<workspace>/biolink | The New page dialog open, Blank page selected, Short URL field filled with "marlow" */}
+
+<Note>A new page starts **Paused**, so nobody can open it until you publish it. Your plan sets how many bio pages a workspace can have; **Bio Links → More** shows how many you have used.</Note>
+
+## Add your content
+
+The editor has three tabs: **Blocks**, **Settings** and **Appearance**, with a live phone preview beside them.
+
+- **Blocks**: add a block for each thing on the page: links, a heading, your social icons, images, a sign-up form and more. Put your most important link at the top, since most visitors tap the first thing they see. See [Blocks](/bio/blocks).
+- **Settings**: the page title and tagline, its address, SEO and sharing, a password, tracking pixels and more.
+- **Appearance**: the theme, background, fonts and button style.
+
+Click **Save** when you are done. Visitors keep seeing the last saved version until you save again.
+
+## Publish and share it
+
+<Steps>
+  <Step title="Turn it on">
+    In the editor, switch **Published** on and click **Save**. You can also flip the switch next to the page in the **Pages** list.
+  </Step>
+  <Step title="Copy the address">
+    Click **Share → Copy link** in the editor, or the copy icon next to the page in the list.
+  </Step>
+  <Step title="Add it to your profiles">
+    Paste the address into the website or link field of your Instagram, TikTok and other profiles.
+  </Step>
+</Steps>
+
+{/* SHOT: bio/editor-share.webp | /mixpost/<workspace>/biolink/pages/<page>/edit | The editor with the Published switch on and the Share menu open (Copy link, QR code, Open public page) */}
+
+<Tip>Change the links on your bio page whenever you have a new offer. The address in your social bios stays the same, so you never have to edit your profiles.</Tip>
+
+## Manage your pages
+
+The **Pages** list shows each page's views, clicks and click rate. Click rate is clicks divided by views: if it is low, move your best link higher or give it a clearer label. The menu at the end of each row has **Edit page**, **Analytics**, **Public preview**, **Duplicate** and **Delete**. A duplicate starts paused, with "(copy)" after its name. Next to the menu, the QR icon makes a [QR code](/bio/qr-codes) for the page.
+
+
+## For developers
+
+You can create and update bio pages, blocks and short links from your own code. See the [Link in Bio API](/biolinks/overview).
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Blocks" icon="cubes" href="/bio/blocks">Every block type and how to arrange them.</Card>
+  <Card title="Page stats" icon="chart-line" href="/bio/stats">See views, clicks and where visitors come from.</Card>
+</Columns>

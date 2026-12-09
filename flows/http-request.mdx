@@ -1,0 +1,57 @@
+---
+title: "HTTP Request step"
+description: "Send data from a flow to another app, or look something up and use the answer in your reply."
+icon: "globe"
+---
+
+The **HTTP Request** step lets a flow talk to another app or website. Send a new lead to your CRM or a spreadsheet through a tool like Zapier, Make or [n8n](/integrations/n8n), or look something up, such as an order status, and use the answer in your next message. If the other app gives you a web address that accepts requests, you can connect to it.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/i-42pduIwbs?start=76"
+  title="HTTP Request step"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Set up the request
+
+<Steps>
+  <Step title="Add the step">
+    Open a flow in the builder. In **Add a step**, search for **webhook** or **HTTP** and click **HTTP Request**.
+  </Step>
+  <Step title="Fill in the request">
+    Choose the method (**GET**, **POST** or **PUT**), paste the **Endpoint URL**, and add any **Headers** and a **JSON body**. You can put variables such as `{{first_name}}` in all of them.
+  </Step>
+  <Step title="Keep parts of the answer (optional)">
+    Under **Save response to fields**, save the values you need from the other app's answer to contact fields.
+  </Step>
+  <Step title="Test and publish">
+    Click **Send test request** to check it works, connect the step, then click **Publish**.
+  </Step>
+</Steps>
+
+{/* SHOT: flows/http-request.webp | the flow builder | The HTTP Request step in the inspector: method POST, an Endpoint URL, one Authorization header, a JSON body using the first_name and email variables, and Save response to fields */}
+
+## GET, POST or PUT?
+
+| Method | What it does | Example |
+|---|---|---|
+| **GET** | Asks the other app for information. | Fetch an order's status using the order number the customer typed. |
+| **POST** | Sends new information to the other app. | Send a new lead's name, phone and email to your CRM. |
+| **PUT** | Updates something the other app already has. | Change a booking's time. |
+
+## The parts of a request
+
+- **Endpoint URL**: the address the other app gives you, usually starting with `https://`.
+- **Headers**: extra details the other app may need, most often an API key or token so it knows the request comes from you. The other app's documentation says what to add.
+- **JSON body**: the data you send with a POST or PUT. Variables such as `{{first_name}}` are replaced with the contact's details when the flow runs.
+
+## Use the answer
+
+Many apps send data back, such as an order status or a booking time. Save the parts you need with **Save response to fields**; later steps can then use those fields, for example to tell the customer where their order is.
+
+<Warning>Header values such as API keys are stored with your flow. Use a key made just for this connection, and only give it the access it needs.</Warning>
+
+<Tip>If a request fails, the run shows the error in the flow's **Analytics** tab and in **Salesbot → More → Activity**. See [Runs and errors](/flows/runs).</Tip>

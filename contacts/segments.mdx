@@ -1,0 +1,61 @@
+---
+title: "Segments"
+description: "Save a group of contacts defined by rules and use it as the audience for a broadcast."
+icon: "filter"
+---
+
+A segment is a saved set of rules, such as "interested leads tagged Wholesale who have been quiet for 30 days". Instead of picking people one by one, you describe who you want and OnlySocial finds them. A segment is not a fixed list: each time you use it, it picks up whoever matches at that moment. Segments are most useful as the audience for a [broadcast](/broadcasts/whatsapp).
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/IK1uKmPa7fg?start=70"
+  title="Segments"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Create a segment
+
+<Steps>
+  <Step title="Start">
+    Go to **Salesbot → Contacts**, open the **Segments** tab and click **New segment**.
+  </Step>
+  <Step title="Describe the audience">
+    Give it a **Segment name**, then set any of the audience filters below.
+  </Step>
+  <Step title="Add conditions if you need them">
+    Click **Add condition group** for more detailed rules. A contact must match the audience filters and the conditions.
+  </Step>
+  <Step title="Check the count and save">
+    The number of matching contacts on the right updates as you edit. Click **Create**.
+  </Step>
+</Steps>
+
+{/* SHOT: contacts/segment.webp | /mixpost/<ws>/salesbot/contacts/segments/create | The New segment page with a name, Contact stage set, one included tag and one excluded tag, a condition group, and the matching count on the right */}
+
+## The audience filters
+
+| Filter | Use it to |
+|---|---|
+| **Contact stage** | Pick people at one point in your sales process, such as only new leads. |
+| **Contact tags** | Keep only contacts who have all the tags you select, such as *Newsletter*. |
+| **Exclude contacts with tags** | Leave out anyone with one of these tags, such as people who already bought. |
+| **Number of days since last activity** | Find people who have gone quiet for at least this many days. Leave it empty for no limit. |
+
+## Conditions
+
+Condition groups add rules on fields such as **Custom field**, **Tag**, **Channel** (is reachable on a channel), **Birthday month**, **Contact source** and **Subscription**. In each group, choose whether a contact must match **all** or **any** of its rules; with several groups, choose the same at the top.
+
+If the count is much smaller or larger than you expect, loosen or tighten a filter before you save.
+
+## Use a segment
+
+- **Broadcasts**: choose it as the audience. See [Your first WhatsApp broadcast](/broadcasts/whatsapp).
+- **Contact list**: open the filters on the **List** tab and pick the segment to see who is in it right now.
+
+To change a segment, click its name, edit it and click **Save**. Deleting a segment never deletes contacts. A segment cannot be deleted while a broadcast that has not started yet is waiting to send to it.
+
+<Tip>
+Segments update themselves as contacts change, so they are always ready for your next broadcast.
+</Tip>

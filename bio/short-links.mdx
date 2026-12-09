@@ -1,0 +1,68 @@
+---
+title: "Short links"
+description: "Turn long web addresses into short, trackable links you can put in captions, emails and print."
+icon: "link"
+---
+
+Long addresses look messy in a caption and are hard to type from a poster. A short link is a tidy address that sends people on to the long one, and it counts every click, so you can see which post, email or campaign actually sent people to your site.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/uGQh--yS1c4?start=60"
+  title="Short links"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Create a short link
+
+<Steps>
+  <Step title="Open Links">
+    Go to **Bio Links → Links** and click **Create short link**.
+  </Step>
+  <Step title="Paste the long address">
+    Paste it into **Destination URL**.
+  </Step>
+  <Step title="Choose the short address">
+    Under **Short URL**, type the end of the address, for example `summer-sale`. Leave it empty for a random one. If you have connected a [custom domain](/bio/custom-domain), you can pick it here.
+  </Step>
+  <Step title="Create it">
+    Click **Create short link**, then copy the link from the list and share it.
+  </Step>
+</Steps>
+
+A short address that says what the link is for, like `summer-sale`, is easier to remember and easier to find in your list later.
+
+## Create many at once
+
+Click **Bulk create**, paste your long addresses into **Destination URLs** (one per line, up to 500), and click **Create links**. Each one gets a random short address; lines that are not valid addresses are skipped. This suits a catalogue where every product needs its own link.
+
+{/* SHOT: bio/short-links.webp | /mixpost/<workspace>/biolink/links | The Links list with several short links, their clicks and Active switches, and the Create short link and Bulk create buttons */}
+
+## Track and manage your links
+
+The list shows each link with its clicks. To see which channel works best, make a separate short link for each place you share it (one for Instagram, one for your newsletter), even when they all point to the same page.
+
+- **Pause a link**: turn off its **Active** switch. Visitors stop being sent on, and you can turn it back on later.
+- **Delete a link**: open it and click **Delete link**. The address stops working and its click history is removed.
+
+<Tip>Your plan sets how many short links you can have. **Bio Links → More** shows how many you have used.</Tip>
+
+## More options
+
+Click a link to open its settings. Under **Destination & URL** you can change where it goes and its address. Under **Advanced**:
+
+| Option | What it does |
+|---|---|
+| **Expiry** | Set **Starts** and **Ends** dates or a **Click limit**, and choose where expired visitors go (**Send expired visitors to**). |
+| **Protection** | Ask for a **Password**, or show an 18+ notice first (**Sensitive content (18+ interstitial)**). |
+| **Targeting** | Send visitors to different destinations by rules (for example by country or device), or split them at random across several destinations by weight. The first matching rule wins; everyone else gets the default destination. |
+| **Redirect options** | The redirect type (301 by default), passing on the visitor's query string, and **UTM parameters** for your analytics. |
+| **Deep links** | On phones, open the link in the matching app when possible. OnlySocial detects the app from the destination, and you can set iOS and Android addresses yourself. |
+| **Cloaking** | Keep the short address in the browser bar, and set the page title, description, icon and share image people see. |
+| **Pixels** | Fire your [tracking pixels](/bio/pixels) when someone clicks. |
+
+Click **Save changes** when you are done.
+
+{/* TODO(verify): exact targeting rule type names in the Rule type list (server sends them: country, device, OS, browser, language, rotation...) */}

@@ -1,8 +1,8 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "OnlySocial API",
-  "description": "APIs, webhooks, the MCP server and the Partner API for OnlySocial.",
+  "name": "OnlySocial Docs",
+  "description": "Guides for every OnlySocial feature, plus the APIs, webhooks, MCP server, Partner API and whitelabel guide.",
   "colors": {
     "primary": "#3B82F6",
     "light": "#60A5FA",
@@ -15,12 +15,7 @@
   },
   "favicon": "/favicon.png",
   "navbar": {
-    "links": [
-      {
-        "label": "Help centre",
-        "href": "https://help.onlysocial.io"
-      }
-    ],
+    "links": [],
     "primary": {
       "type": "button",
       "label": "Open OnlySocial",
@@ -31,11 +26,273 @@
     "tabs": [
       {
         "tab": "Guides",
+        "icon": "book-open",
+        "groups": [
+          {
+            "group": "Get started",
+            "icon": "rocket",
+            "pages": [
+              "index",
+              "start/sign-up",
+              "start/first-day",
+              "start/home",
+              "start/supported-networks",
+              "start/mobile-app"
+            ]
+          },
+          {
+            "group": "Connect profiles",
+            "icon": "plug",
+            "pages": [
+              "profiles/facebook",
+              "profiles/instagram",
+              "profiles/threads",
+              "profiles/x",
+              "profiles/x-own-app",
+              "profiles/linkedin",
+              "profiles/tiktok",
+              "profiles/youtube",
+              "profiles/pinterest",
+              "profiles/google-business",
+              "profiles/telegram",
+              "profiles/more-networks",
+              "profiles/client-connect",
+              "profiles/groups",
+              "profiles/reconnect",
+              "profiles/remove"
+            ]
+          },
+          {
+            "group": "Create posts",
+            "icon": "pen-to-square",
+            "pages": [
+              "posts/create",
+              "posts/post-types",
+              "posts/versions",
+              "posts/ai-assist",
+              "posts/mentions",
+              "posts/templates",
+              "posts/hashtag-groups",
+              "posts/variables",
+              "posts/drafts"
+            ]
+          },
+          {
+            "group": "Network options",
+            "icon": "sliders",
+            "pages": [
+              "posts/first-comment",
+              "posts/threads",
+              "posts/alt-text",
+              "posts/tag-people",
+              "posts/video-cover",
+              "posts/livestream",
+              "posts/facebook-cta",
+              "posts/ai-label",
+              "posts/reel-audio"
+            ]
+          },
+          {
+            "group": "Schedule and manage",
+            "icon": "calendar-check",
+            "pages": [
+              "posts/queue",
+              "posts/best-times",
+              "posts/recurring",
+              "posts/approvals",
+              "posts/labels",
+              "posts/status",
+              "posts/duplicate",
+              "posts/delete",
+              "posts/import-published"
+            ]
+          },
+          {
+            "group": "Calendar",
+            "icon": "calendar-days",
+            "pages": [
+              "calendar/overview",
+              "calendar/share"
+            ]
+          },
+          {
+            "group": "Media",
+            "icon": "photo-film",
+            "pages": [
+              "media/library",
+              "media/canva",
+              "media/google-drive",
+              "media/adobe-express"
+            ]
+          },
+          {
+            "group": "Automations",
+            "icon": "arrows-rotate",
+            "pages": [
+              "automations/overview",
+              "automations/create",
+              "automations/social-sources",
+              "automations/feeds",
+              "automations/bulk-posting",
+              "automations/history"
+            ]
+          },
+          {
+            "group": "Analytics",
+            "icon": "chart-line",
+            "pages": [
+              "analytics/overview",
+              "analytics/facebook",
+              "analytics/instagram",
+              "analytics/other-networks",
+              "analytics/post"
+            ]
+          },
+          {
+            "group": "Inbox",
+            "icon": "inbox",
+            "pages": [
+              "inbox/overview",
+              "inbox/connect",
+              "inbox/whatsapp",
+              "inbox/live-chat",
+              "inbox/conversations",
+              "inbox/comments",
+              "inbox/attachments",
+              "inbox/notes",
+              "inbox/notifications",
+              "inbox/reply-windows"
+            ]
+          },
+          {
+            "group": "Contacts",
+            "icon": "address-book",
+            "pages": [
+              "contacts/overview",
+              "contacts/import",
+              "contacts/tags",
+              "contacts/custom-fields",
+              "contacts/segments",
+              "contacts/pipeline",
+              "contacts/merge",
+              "contacts/block",
+              "contacts/privacy",
+              "contacts/grow"
+            ]
+          },
+          {
+            "group": "Broadcasts",
+            "icon": "bullhorn",
+            "pages": [
+              "broadcasts/whatsapp",
+              "broadcasts/templates",
+              "broadcasts/messenger-instagram",
+              "broadcasts/local-time",
+              "broadcasts/results",
+              "broadcasts/pause"
+            ]
+          },
+          {
+            "group": "Flows",
+            "icon": "diagram-project",
+            "pages": [
+              "flows/basics",
+              "flows/templates",
+              "flows/triggers",
+              "flows/keywords",
+              "flows/comment-to-dm",
+              "flows/moderate-comments",
+              "flows/welcome",
+              "flows/story-replies",
+              "flows/collect-details",
+              "flows/sequences",
+              "flows/buttons",
+              "flows/http-request",
+              "flows/fallback",
+              "flows/take-over",
+              "flows/tiktok",
+              "flows/runs"
+            ]
+          },
+          {
+            "group": "AI agent",
+            "icon": "robot",
+            "pages": [
+              "ai/agent",
+              "ai/knowledge",
+              "ai/handoff",
+              "ai/openai-key",
+              "ai/credits"
+            ]
+          },
+          {
+            "group": "Link in Bio",
+            "icon": "link",
+            "pages": [
+              "bio/create",
+              "bio/blocks",
+              "bio/rss-block",
+              "bio/map",
+              "bio/vcard",
+              "bio/forms",
+              "bio/short-links",
+              "bio/qr-codes",
+              "bio/payments",
+              "bio/custom-domain",
+              "bio/password",
+              "bio/branding",
+              "bio/stats",
+              "bio/pixels"
+            ]
+          },
+          {
+            "group": "Team and settings",
+            "icon": "users-gear",
+            "pages": [
+              "account/workspaces",
+              "account/team",
+              "account/roles",
+              "account/preferences",
+              "account/two-factor",
+              "account/bitly"
+            ]
+          },
+          {
+            "group": "Billing",
+            "icon": "credit-card",
+            "pages": [
+              "billing/plans",
+              "billing/add-ons",
+              "billing/change-or-cancel",
+              "billing/invoices"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "icon": "puzzle-piece",
+            "pages": [
+              "integrations/n8n",
+              "integrations/ai-assistants"
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "icon": "life-ring",
+            "pages": [
+              "troubleshooting/post-failed",
+              "troubleshooting/error-messages",
+              "troubleshooting/inbox"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API",
         "groups": [
           {
             "group": "Getting started",
             "pages": [
-              "index",
+              "api/introduction",
               "quickstart",
               "authentication",
               "errors-and-limits"
@@ -76,7 +333,11 @@
         "groups": [
           {
             "group": "Guides",
-            "pages": ["publishing/first-comments", "publishing/post-options", "publishing/common-errors"]
+            "pages": [
+              "publishing/first-comments",
+              "publishing/post-options",
+              "publishing/common-errors"
+            ]
           },
           {
             "group": "Reference",
@@ -152,7 +413,9 @@
         "groups": [
           {
             "group": "Get started",
-            "pages": ["whitelabel/overview"]
+            "pages": [
+              "whitelabel/overview"
+            ]
           },
           {
             "group": "Set up",
@@ -201,66 +464,246 @@
     ]
   },
   "redirects": [
-    { "source": "/whitelabel/x-api", "destination": "/whitelabel/dedicated/x-api" },
-    { "source": "/partner/channel-connect", "destination": "/partner/client-connect" },
-    { "source": "/partner/account-connect", "destination": "/partner/client-connect" },
-    { "source": "/doc-566938", "destination": "/authentication" },
-    { "source": "/doc-2269235", "destination": "/mcp/overview" },
-    { "source": "/doc-2482007", "destination": "/mcp/connect" },
-    { "source": "/doc-2269247", "destination": "/mcp/tools" },
-    { "source": "/doc-2269248", "destination": "/mcp/troubleshooting" },
-    { "source": "/api-8268528", "destination": "/publishing/accounts/list-accounts" },
-    { "source": "/api-8269479", "destination": "/publishing/accounts/get-an-account" },
-    { "source": "/api-8269703", "destination": "/publishing/media/list-media" },
-    { "source": "/api-8269719", "destination": "/publishing/media/get-a-media-item" },
-    { "source": "/api-8269870", "destination": "/publishing/media/upload-a-file" },
-    { "source": "/api-8271750", "destination": "/publishing/media/delete-media" },
-    { "source": "/api-18901588", "destination": "/publishing/media/update-a-media-item" },
-    { "source": "/api-8272436", "destination": "/publishing/tags/list-tags" },
-    { "source": "/api-8272438", "destination": "/publishing/tags/get-a-tag" },
-    { "source": "/api-8272439", "destination": "/publishing/tags/create-a-tag" },
-    { "source": "/api-8272441", "destination": "/publishing/tags/delete-a-tag" },
-    { "source": "/api-8276083", "destination": "/publishing/tags/update-a-tag" },
-    { "source": "/api-8272453", "destination": "/publishing/posts/list-posts" },
-    { "source": "/api-8272455", "destination": "/publishing/posts/get-a-post" },
-    { "source": "/api-8272458", "destination": "/publishing/posts/create-a-post" },
-    { "source": "/api-8272468", "destination": "/publishing/posts/delete-a-post" },
-    { "source": "/api-8272582", "destination": "/publishing/posts/delete-several-posts" },
-    { "source": "/api-8272590", "destination": "/publishing/posts/schedule-a-post" },
-    { "source": "/api-8272592", "destination": "/publishing/posts/add-a-post-to-the-queue" },
-    { "source": "/api-8276685", "destination": "/publishing/posts/update-a-post" },
-    { "source": "/api-18901943", "destination": "/publishing/posts/approve-a-post" },
-    { "source": "/api-19303563", "destination": "/" },
-    { "source": "/api-19303574", "destination": "/" },
-    { "source": "/api-19303575", "destination": "/" },
-    { "source": "/api-37824129", "destination": "/" },
-    { "source": "/api-37824130", "destination": "/" },
-    { "source": "/api-37824131", "destination": "/" },
-    { "source": "/api-37824132", "destination": "/" },
-    { "source": "/api-37824133", "destination": "/" },
-    { "source": "/api-37824134", "destination": "/" },
-    { "source": "/api-37824135", "destination": "/" },
-    { "source": "/api-37824136", "destination": "/" },
-    { "source": "/api-37824137", "destination": "/" },
-    { "source": "/api-37824138", "destination": "/" },
-    { "source": "/api-37824139", "destination": "/" },
-    { "source": "/api-37824140", "destination": "/" },
-    { "source": "/api-37824141", "destination": "/" },
-    { "source": "/api-37824142", "destination": "/" },
-    { "source": "/api-37824143", "destination": "/" },
-    { "source": "/api-37824144", "destination": "/" },
-    { "source": "/api-37824145", "destination": "/" },
-    { "source": "/api-37824146", "destination": "/" },
-    { "source": "/api-37824147", "destination": "/" },
-    { "source": "/api-37824148", "destination": "/" },
-    { "source": "/api-37824149", "destination": "/" },
-    { "source": "/api-37824150", "destination": "/" },
-    { "source": "/api-37824151", "destination": "/" },
-    { "source": "/api-37824152", "destination": "/" },
-    { "source": "/api-37824153", "destination": "/" },
-    { "source": "/api-37824154", "destination": "/" },
-    { "source": "/api-37824155", "destination": "/" },
-    { "source": "/api-37824156", "destination": "/" }
+    {
+      "source": "/whitelabel/x-api",
+      "destination": "/whitelabel/dedicated/x-api"
+    },
+    {
+      "source": "/partner/channel-connect",
+      "destination": "/partner/client-connect"
+    },
+    {
+      "source": "/partner/account-connect",
+      "destination": "/partner/client-connect"
+    },
+    {
+      "source": "/doc-566938",
+      "destination": "/authentication"
+    },
+    {
+      "source": "/doc-2269235",
+      "destination": "/mcp/overview"
+    },
+    {
+      "source": "/doc-2482007",
+      "destination": "/mcp/connect"
+    },
+    {
+      "source": "/doc-2269247",
+      "destination": "/mcp/tools"
+    },
+    {
+      "source": "/doc-2269248",
+      "destination": "/mcp/troubleshooting"
+    },
+    {
+      "source": "/api-8268528",
+      "destination": "/publishing/accounts/list-accounts"
+    },
+    {
+      "source": "/api-8269479",
+      "destination": "/publishing/accounts/get-an-account"
+    },
+    {
+      "source": "/api-8269703",
+      "destination": "/publishing/media/list-media"
+    },
+    {
+      "source": "/api-8269719",
+      "destination": "/publishing/media/get-a-media-item"
+    },
+    {
+      "source": "/api-8269870",
+      "destination": "/publishing/media/upload-a-file"
+    },
+    {
+      "source": "/api-8271750",
+      "destination": "/publishing/media/delete-media"
+    },
+    {
+      "source": "/api-18901588",
+      "destination": "/publishing/media/update-a-media-item"
+    },
+    {
+      "source": "/api-8272436",
+      "destination": "/publishing/tags/list-tags"
+    },
+    {
+      "source": "/api-8272438",
+      "destination": "/publishing/tags/get-a-tag"
+    },
+    {
+      "source": "/api-8272439",
+      "destination": "/publishing/tags/create-a-tag"
+    },
+    {
+      "source": "/api-8272441",
+      "destination": "/publishing/tags/delete-a-tag"
+    },
+    {
+      "source": "/api-8276083",
+      "destination": "/publishing/tags/update-a-tag"
+    },
+    {
+      "source": "/api-8272453",
+      "destination": "/publishing/posts/list-posts"
+    },
+    {
+      "source": "/api-8272455",
+      "destination": "/publishing/posts/get-a-post"
+    },
+    {
+      "source": "/api-8272458",
+      "destination": "/publishing/posts/create-a-post"
+    },
+    {
+      "source": "/api-8272468",
+      "destination": "/publishing/posts/delete-a-post"
+    },
+    {
+      "source": "/api-8272582",
+      "destination": "/publishing/posts/delete-several-posts"
+    },
+    {
+      "source": "/api-8272590",
+      "destination": "/publishing/posts/schedule-a-post"
+    },
+    {
+      "source": "/api-8272592",
+      "destination": "/publishing/posts/add-a-post-to-the-queue"
+    },
+    {
+      "source": "/api-8276685",
+      "destination": "/publishing/posts/update-a-post"
+    },
+    {
+      "source": "/api-18901943",
+      "destination": "/publishing/posts/approve-a-post"
+    },
+    {
+      "source": "/api-19303563",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-19303574",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-19303575",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824129",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824130",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824131",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824132",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824133",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824134",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824135",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824136",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824137",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824138",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824139",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824140",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824141",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824142",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824143",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824144",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824145",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824146",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824147",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824148",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824149",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824150",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824151",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824152",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824153",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824154",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824155",
+      "destination": "/api/introduction"
+    },
+    {
+      "source": "/api-37824156",
+      "destination": "/api/introduction"
+    }
   ],
   "api": {
     "playground": {

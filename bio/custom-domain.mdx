@@ -1,0 +1,65 @@
+---
+title: "Custom domain"
+description: "Serve your bio pages and short links on your own domain, such as links.marlowandco.com."
+icon: "globe"
+---
+
+By default your bio pages and short links live on OnlySocial's shared address. Connect your own domain and they can use it instead, for example `links.marlowandco.com/shop`. It looks more professional and keeps your brand in front of visitors.
+
+<Note>Only workspace admins can connect or remove domains. Your plan sets how many custom domains you can connect; the **Custom domains** page shows how many you have used.</Note>
+
+## Before you start
+
+Use a **subdomain** (such as `links.marlowandco.com` or `go.marlowandco.com`) if your main domain already runs your website. Pointing the main domain itself at Bio Links would take your website offline. You need access to your domain's DNS settings at your registrar or DNS host.
+
+## Connect the domain
+
+<Steps>
+  <Step title="Open Custom domains">
+    Go to **Bio Links → More → Custom domains** and click **Connect domain**.
+  </Step>
+  <Step title="Enter the domain">
+    Type it in **Domain or subdomain**. Optionally fill in:
+    - **Custom index URL**: where to send people who open the bare domain with nothing after it, for example your website.
+    - **Custom 404 not found URL**: where to send people who open an address on the domain that does not exist.
+  </Step>
+  <Step title="Save it">
+    Click **Connect domain**. The domain appears in the list, waiting for its DNS.
+  </Step>
+</Steps>
+
+{/* SHOT: bio/connect-domain.webp | /mixpost/<workspace>/biolink/settings/domains | The Connect custom domain dialog with links.marlowandco.com typed in, and the DNS instructions below it */}
+
+## Point your DNS
+
+The **Custom domains** page shows exactly where to point the domain: a **CNAME** record to an address, or an **A record** to an IP address. Copy the values from that page, not from an old guide; they can change.
+
+<Steps>
+  <Step title="Add the record">
+    In your DNS settings, add the record the page shows. For a subdomain, a CNAME is usually easiest: the name is the subdomain part (for example `links`) and the value is the address shown.
+  </Step>
+  <Step title="Verify">
+    Back on **Custom domains**, click **Verify** next to the domain. OnlySocial checks the DNS and, once it points to the right place, issues an SSL certificate so the domain works over https. The certificate renews automatically.
+  </Step>
+</Steps>
+
+DNS changes can take from a few minutes up to 48 hours to reach everywhere. If **Verify** does not succeed yet, wait and try again. Once a domain is connected, **Re-check** runs the check again.
+
+## Use the domain
+
+- **New pages**: in the **New page** dialog, pick the domain from the list in front of **Short URL**.
+- **Existing pages**: open the page, go to **Settings → Address**, choose the domain under **Domain**, and click **Save**. Then share the new address.
+- **Short links**: pick the domain under **Short URL** when you create a link, or under **Destination & URL** in its settings.
+
+{/* TODO(verify): whether a page moved to a custom domain still answers on its old shared address */}
+
+## Remove a domain
+
+Click the remove icon next to the domain, then **Remove domain**. The domain is disconnected from Bio Links; you can connect it again later.
+
+<Accordion title="The domain will not verify">
+  - Check the record type and value match the **Custom domains** page exactly, with no extra spaces or a trailing dot added by mistake.
+  - Remove any other A, AAAA or CNAME record for the same name: two records for one name confuse the check.
+  - If your DNS host proxies traffic (for example an orange cloud in Cloudflare), switch it to DNS only so the check sees the real record.
+  - You cannot connect a domain that belongs to OnlySocial itself. Use a domain you own.
+</Accordion>

@@ -1,0 +1,71 @@
+---
+title: "Carousels and buttons"
+description: "Add tappable buttons and swipeable cards to your flow messages in Messenger and Instagram."
+icon: "rectangle-list"
+---
+
+Buttons let people tap instead of type, and a carousel shows several products or options in one message that people swipe through. Both work in Messenger and Instagram DMs, and buttons work on other channels too.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/4rHjMKN3R3I?start=81"
+  title="Carousels and buttons"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Add buttons to a message
+
+Open a **Send message** step and add up to 3 buttons. Each button is one of these:
+
+| Button | What it does | Where |
+|---|---|---|
+| **Quick reply** | Sends the button's text back as the customer's answer, and follows that button's own path on the canvas. | Messenger, Instagram and most channels (on WhatsApp it is called **Reply button**) |
+| **Open URL** | Opens a web page, such as your booking page, a download or a product. | Messenger, Instagram and most channels |
+| **Webview** | Opens a web page inside Messenger. | Messenger |
+| **Call number** | Starts a phone call to your number. | Messenger |
+
+TikTok messages have no buttons: they are text and images only.
+
+Button titles stop at 20 characters, the networks' own limit, so keep them short: "Book now", "See prices".
+
+Link buttons (**Open URL**, **Webview** and **Call number**) are sent with the message. On Messenger and Instagram they appear as real buttons alongside any reply buttons, in the order you set. On other channels each link is added under your text as "Title: address". A link button without a valid address is left out.
+
+<Note>Instagram does not support call or webview buttons. Use **Open URL** there.</Note>
+
+{/* SHOT: flows/message-buttons.webp | the flow builder | A Send Message step in the inspector with three buttons: two Reply buttons and one Open URL button with a booking link */}
+
+<Tip>In comment flows, an **Open URL** button's address can be just `{{post_url}}`, to send people back to the post they commented on. See [Comment to DM](/flows/comment-to-dm).</Tip>
+
+## Build a carousel
+
+<Steps>
+  <Step title="Add a Carousel step">
+    Open a Facebook or Instagram flow. In **Add a step**, search for **Carousel** and click it.
+  </Step>
+  <Step title="Add your cards">
+    Add up to 10 cards. Each card has an image, a title, a subtitle and up to 3 buttons.
+  </Step>
+  <Step title="Connect and publish">
+    Connect the step and click **Publish**.
+  </Step>
+</Steps>
+
+{/* SHOT: flows/carousel-step.webp | the flow builder | The Carousel step inspector with three product cards, each with an image, title, subtitle and buttons */}
+
+| Part | What to put in it |
+|---|---|
+| Image | A clear picture of the product or option. It is the first thing people see. |
+| Title | A short name, such as the product name. |
+| Subtitle | One line of detail, such as the price or a key benefit. |
+| Buttons | Up to 3 actions per card, so people can tap straight to the next step. |
+
+## Make it work on a small screen
+
+- Use images of the same shape on every card, so the carousel looks even as people swipe.
+- Put your most popular option first. Many people never swipe past the first card.
+- Keep titles and subtitles short; long text is cut off on phones.
+- Very long message text (over 640 characters) goes out on its own first, with the buttons after it.
+
+<Warning>Meta only lets you message people within 24 hours of their last message. Carousels and buttons work best right after a customer writes to you. See [Reply windows and WhatsApp templates](/inbox/reply-windows).</Warning>

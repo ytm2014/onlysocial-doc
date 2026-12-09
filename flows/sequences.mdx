@@ -1,0 +1,51 @@
+---
+title: "Sequences"
+description: "Send a series of follow-up messages over several days, at the right time, without lifting a finger."
+icon: "list-ol"
+---
+
+A sequence is a series of messages sent over several days, one after another. Use it to follow up after a first enquiry, onboard a new customer, or remind someone before an offer ends. You set it up once, and everyone who joins gets the same messages at the right time.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/5iwLkEhVw6U?start=19"
+  title="Sequences"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Create a sequence
+
+<Steps>
+  <Step title="Start a new sequence">
+    Go to **Salesbot → Flows**, open the **Sequences** tab and click **New sequence**. Name it and pick the channel.
+  </Step>
+  <Step title="Add the messages">
+    For each message, set:
+    - **Day**: how many days after someone joins it goes out.
+    - **Time window**: the hours it may be sent, so nobody gets a message in the middle of the night.
+    - **How it is sent**: a normal message, or on WhatsApp an approved template (**Utility template** or **Marketing message**) when the chat is older than 24 hours.
+  </Step>
+  <Step title="Decide when it stops">
+    Choose whether the sequence stops when the person replies. Usually it should: once someone answers, your team or a flow can take it from there.
+  </Step>
+  <Step title="Save">
+    Click **Save sequence**. The timeline on the right shows when each message goes out.
+  </Step>
+</Steps>
+
+{/* SHOT: flows/sequence-editor.webp | Salesbot → Flows → Sequences → New sequence | Editing a three-message sequence: day, time window and send type for each message, with the timeline on the right */}
+
+## How people join
+
+- **From a flow**: add a **Sequence** step, for example after someone gives you their email. A **Remove from sequence** step takes them out again.
+- **By hand**: subscribe a contact to the sequence yourself.
+
+The **Subscribers** column on the Sequences tab shows how many people are in each one.
+
+{/* TODO(verify): where to subscribe a contact to a sequence by hand (contact page or the sequence itself) */}
+
+<Warning>On WhatsApp, a message sent more than 24 hours after the customer's last message must be an approved template, or WhatsApp refuses it. See [Reply windows and WhatsApp templates](/inbox/reply-windows).</Warning>
+
+<Tip>Keep each message short and give people a reason to reply, such as a question. A reply moves the conversation to a real chat, which is what you want.</Tip>

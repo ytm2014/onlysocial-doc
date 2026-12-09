@@ -1,0 +1,50 @@
+---
+title: "Keyword replies"
+description: "Answer common questions instantly when a message contains words you choose."
+icon: "key"
+---
+
+A keyword reply answers the moment a message arrives. When the message contains a word you chose, such as HOURS or PRICE, the flow sends your answer straight away. Use it for the questions you get every day: opening hours, prices, delivery times. It works at night and at weekends too.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/HfIKFBZ_2VY?start=20"
+  title="Keyword replies"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Build a keyword flow
+
+<Steps>
+  <Step title="Create the flow">
+    Go to **Salesbot → Flows**, click **New flow**, pick the profile, then **Start blank**.
+  </Step>
+  <Step title="Set the trigger">
+    Choose a message trigger for that profile, for example **Instagram message** or **WhatsApp message**. Click the trigger box, choose **Message contains a keyword** and add your words, for example HOURS and OPEN.
+  </Step>
+  <Step title="Add the answer">
+    Add a **Send message** step with your answer and connect it to the trigger.
+  </Step>
+  <Step title="End and publish">
+    Finish with **End Flow**, then click **Publish**.
+  </Step>
+</Steps>
+
+{/* SHOT: flows/keyword-flow.webp | the flow builder | A keyword flow: trigger set to Message contains a keyword with HOURS and OPEN, connected to a Send Message step with opening hours, then End Flow */}
+
+## Pick keywords that work
+
+- **Think about how people really ask.** "What time do you close?" contains neither HOURS nor OPEN, so add CLOSE too.
+- **Add spellings and related words.** A message only needs to contain one of them.
+- **Avoid very common words.** HELLO or THANKS would start the flow for almost every message.
+- **Make one flow per topic,** so each answer stays short and clear.
+
+<Note>Two live flows on the same trigger and profile cannot share a keyword, and only one flow can answer every message. The builder tells you when you publish.</Note>
+
+## Test it
+
+Click **Test run** in the builder before you publish. After publishing, send a message with one of your keywords from another account or phone, and watch the reply arrive.
+
+<Tip>Messages that match no keyword can still get an answer. Set a [fallback reply](/flows/fallback), or let the [AI agent](/ai/agent) answer them.</Tip>

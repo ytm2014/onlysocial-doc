@@ -1,0 +1,67 @@
+---
+title: "Posting queue"
+description: "Set your regular posting times once, then click Add to Queue and each post takes the next free time."
+icon: "list-check"
+---
+
+A queue saves you picking a time for every post. You set your regular posting times once, for example 9:00 and 17:00 on weekdays. From then on, whenever you click **Add to Queue** in the editor, the post drops into the next free time. Your profiles stay active without planning each day by hand.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/3d54p2RcQoQ"
+  title="Posting queue"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+<Note>
+  The Queue and the posting schedule are for workspace admins. Other teammates can still click **Add to Queue** in the editor.
+</Note>
+
+## See your queue
+
+Go to **Posts → Queue**. You see the posting times ahead of you, in order. A filled time shows the post that will go out; an empty one is marked **Free slot** and waits for the next post you queue.
+
+{/* SHOT: posts/queue.webp | Posts → Queue | The Queue with filled times showing posts and two Free slot rows, the account list on the left */}
+
+- Queued posts go out in the order you added them.
+- Delete or reschedule a queued post and its time becomes free for the next one.
+- A post scheduled for a set time is not part of the queue and never moves. In the queue it is marked "Scheduled by hand, outside the posting schedule."
+
+## Set your posting times
+
+<Steps>
+  <Step title="Open the posting schedule">
+    On the Queue page, open **Posting Schedule**.
+  </Step>
+  <Step title="Check the time zone">
+    Every time in the schedule is read in this time zone, whoever is looking at it. Set it to where your audience is.
+  </Step>
+  <Step title="Add times for each day">
+    For each day, click **Add Posting Time** and pick a time. Add as many as you like.
+    {/* TODO(verify): how the "Everyday" row in the schedule editor works (one time for all seven days?) and whether to document it. */}
+  </Step>
+  <Step title="Remove a time">
+    Click the bin icon next to a time to remove it, or **Clear all Posting Times** to start over.
+  </Step>
+</Steps>
+
+{/* SHOT: posts/posting-schedule.webp | Posts → Queue → Posting Schedule | The posting schedule with the time zone, times for Monday to Friday, and the Generate slots and Tune automatically options */}
+
+## Let OnlySocial pick the times
+
+- **Generate slots** fills your week with suggested times in one click, based on when your posts do best. You can edit any of them afterwards.
+- **Tune automatically** rewrites the schedule once a week from the times your own posts do best at. While it is on, the times are locked; turn it off to edit them by hand.
+
+Both work from your [best times to post](/posts/best-times), so they need some published posts with statistics first.
+
+## Different times for different profiles
+
+The **Shared** schedule applies to every profile. To give one profile its own times, pick it in the list on the left and set its times. You can start from the shared schedule or **Copy from account** to reuse another profile's times. A profile without its own times shows "Following the shared schedule".
+
+This helps when, say, your LinkedIn audience is active in office hours and your Instagram audience in the evening.
+
+<Tip>
+  Queue running low? Turn evergreen posts into [recurring posts](/posts/recurring), or fill it from your blog with [RSS feeds](/automations/feeds).
+</Tip>

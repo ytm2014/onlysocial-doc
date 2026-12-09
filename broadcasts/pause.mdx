@@ -1,0 +1,55 @@
+---
+title: "Pause, resume or cancel"
+description: "Stop a scheduled or sending broadcast for a moment, or for good."
+icon: "circle-pause"
+---
+
+Spotted a typo, a wrong price or the wrong audience after you sent a broadcast? Pause it to stop sending while you decide what to do, or cancel it for good. This works before a scheduled broadcast starts and while a large one is still going out.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/jF9Lledk6jQ?start=145"
+  title="Pause, resume or cancel"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Find the broadcast
+
+<Steps>
+  <Step title="Open Broadcasts">
+    Go to **Salesbot → Broadcasts** and select the broadcast's channel in the picker.
+  </Step>
+  <Step title="Open its menu">
+    Click the **...** menu at the end of the broadcast's row.
+  </Step>
+  <Step title="Choose the action">
+    Choose **Pause**, **Resume** or **Cancel send**.
+  </Step>
+</Steps>
+
+{/* SHOT: broadcasts/pause.webp | /mixpost/<ws>/salesbot/broadcasts | A broadcast row in Sending status with its ... menu open showing Pause and Cancel send */}
+
+## Pick the right action
+
+| Action | Available when | What it does |
+|---|---|---|
+| **Pause** | Scheduled or Sending | Stops sending straight away. Messages already sent stay sent. |
+| **Resume** | Paused | Carries on with the people not yet reached. |
+| **Cancel send** | Scheduled, Sending or Paused | Stops it for good after you confirm. The rest of the audience never gets it. This cannot be undone. |
+| **Delete** | Not while Sending | Removes the broadcast and its report from your list. Pause or cancel it first. |
+
+Pausing and cancelling are for admins by default. A cancelled broadcast shows **Cancelled**, and its report keeps every recipient, with the unsent ones marked as cancelled.
+
+## Edit instead of cancelling
+
+A broadcast that is still a draft or scheduled can be changed: choose **Edit** in its menu. Once it has started sending, it can no longer be edited; cancel it and create a new one.
+
+## Good to know
+
+A message that has already been delivered cannot be called back. If the people who already got it need a correction, send them a short follow-up, for example a new broadcast with **Retarget a past broadcast**.
+
+<Tip>
+Found a mistake mid-send? Pause first, then decide. Pausing stops any more messages going out while you work out whether to resume or cancel.
+</Tip>

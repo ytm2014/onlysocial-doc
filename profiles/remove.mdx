@@ -1,0 +1,92 @@
+---
+title: "Remove a profile"
+description: "Delete a profile from your workspace, and revoke OnlySocial's access in the network's own settings."
+icon: "trash-can"
+---
+
+Remove a profile when you no longer manage it, for example when a client leaves or a Page closes.
+Deleting it in OnlySocial stops all posting to it. To cut the connection completely, also remove
+OnlySocial in the network's own settings.
+
+Watch it: this part starts at 4:26.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/KgHWqSbnJHw?start=266"
+  title="Remove a profile"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## 1. Delete the profile in OnlySocial
+
+<Steps>
+  <Step title="Find the profile">
+    Go to **Accounts** and find the profile's card.
+  </Step>
+  <Step title="Choose Delete">
+    Click the three-dot menu on the card and choose **Delete**.
+  </Step>
+  <Step title="Confirm">
+    In the **Delete account** window, click **Delete**.
+  </Step>
+</Steps>
+
+{/* SHOT: profiles/remove-confirm.webp | /os/<workspace>/accounts | the Delete account confirmation window over the Accounts page */}
+
+<Warning>
+  Scheduled posts for that profile will not publish once it is deleted. Move any you still want to
+  another profile first.
+</Warning>
+
+- Posts that already went out stay on the network. Deleting the profile does not remove them.
+- To manage the profile again later, connect it again from **Accounts**.
+- Just need to fix a broken connection? [Reconnect it](/profiles/reconnect) instead, and keep its
+  history.
+
+## 2. Revoke access on the network
+
+Deleting the profile stops posting, but the network still lists OnlySocial as an app with access.
+To cut the connection completely, sign in to the network and remove OnlySocial there too. If you do
+this before step 1, the profile shows as disconnected in OnlySocial until you delete or reconnect it.
+
+Networks rename their menus from time to time. If a label below is different, look for "connected
+apps", "apps and websites" or "third-party access" in the network's security or privacy settings.
+
+| Network | Where to go | Then |
+|---|---|---|
+| Facebook | facebook.com/settings?tab=business_tools | Switch to your personal profile first. Tick OnlySocial and click **Remove**. This also removes Messenger from your Inbox. |
+| Instagram | instagram.com/accounts/manage_access | Click **Remove** next to OnlySocial. Connected through a Facebook Page? Revoke it on Facebook instead. |
+| Threads | On the Threads website (not the app): **Settings → Account → Website permissions** | Click **Remove** next to OnlySocial. |
+| X (Twitter) | x.com/settings/connected_apps | Select OnlySocial and click **Revoke app permissions**. |
+| LinkedIn | linkedin.com/psettings/permitted-services | Click **Remove** next to OnlySocial. |
+| TikTok | In the TikTok app: **Profile → menu → Settings and privacy → Security → Manage app permissions** | Tap OnlySocial, then **Remove access**. This only works in the mobile app. |
+| YouTube | myaccount.google.com/permissions | Sign in with the Google account that owns the channel, select OnlySocial and click **Remove access**. |
+| Google Business Profile | myaccount.google.com/permissions | Sign in with the Google account that manages the business, select OnlySocial and click **Remove access**. |
+| Pinterest | pinterest.com/settings/apps | Click **Revoke access** next to OnlySocial. |
+| Bluesky | bsky.app/settings/app-passwords | Delete the app password you created for OnlySocial. |
+| Mastodon | Your server's **Preferences → Authorized apps** (for example mastodon.social/oauth/authorized_applications) | Click **Revoke** next to OnlySocial. |
+| Pixelfed | Your server's **Settings → Applications** | Click **Revoke** next to OnlySocial. |
+| Tumblr | tumblr.com/settings/apps | Click **Revoke access** next to OnlySocial. |
+| VKontakte | vk.com/settings?act=apps | Click the cross next to OnlySocial. |
+| Telegram | Your channel or group's **Administrators** list | Remove OnlySocial's bot as an admin. |
+
+<Warning>
+  Revoking OnlySocial on Facebook disconnects every Page you connected through that Facebook
+  profile, and every Instagram account linked to those Pages. To drop a single Page, delete it in
+  OnlySocial instead.
+</Warning>
+
+## Messaging channels
+
+Messaging channels are cut off in their own way:
+
+| Channel | How to cut it off |
+|---|---|
+| Telegram bot | Open @BotFather in Telegram and send `/revoke` to replace your bot's token. |
+| WhatsApp | In Meta Business Suite, go to **Settings → Accounts → WhatsApp accounts**, select your account, open **Partners** and remove OnlySocial. Also remove OnlySocial from Facebook's business integrations, as for Facebook above. |
+| SMS | In your SMS provider's dashboard, delete or replace the API key you gave OnlySocial. |
+| Live Chat | Remove the chat widget code from your website. Nothing else holds access. |
+
+See [Connect a channel to the Inbox](/inbox/connect) for how these channels are set up.

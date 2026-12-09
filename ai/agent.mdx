@@ -1,0 +1,70 @@
+---
+title: "Set up the AI agent"
+description: "Let the AI answer customer messages day and night, from your own knowledge and in your brand's voice."
+icon: "robot"
+---
+
+The AI agent answers customer messages for you, so people get a reply even when your team is busy or offline. In OnlySocial the AI agent is an **AI Reply** step in a flow. It answers from your AI Knowledge, sounds like your Brand Voice, and hands the chat to your team when it cannot help.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/XW2xyIRVYkM"
+  title="Set up the AI agent"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Build the flow
+
+<Steps>
+  <Step title="Create a flow">
+    Go to **Salesbot → Flows**, click **New flow** and pick the profile, such as your website chat, WhatsApp number or Instagram account. Start from a template marked **Requires AI**, or click **Start blank**.
+  </Step>
+  <Step title="Pick the trigger">
+    Choose a message trigger. The trigger decides which conversations the AI joins: with **Any message (no keyword filter)** it answers every new chat on that profile.
+  </Step>
+  <Step title="Add the AI step">
+    In **Add a step**, click **AI reply** and connect the **AI Reply** step to the trigger.
+  </Step>
+  <Step title="Write its instructions">
+    Click the step. On the **Prompt** tab, write the **System prompt / instructions** (see below).
+  </Step>
+  <Step title="Give it your knowledge and tools">
+    On the **Built-in Tools** tab, choose which **AI Knowledge** it may use (**All workspace knowledge**, or selected collections or sources), and tick **Hand over to a human** so it can pass a chat to your team.
+  </Step>
+  <Step title="Publish">
+    Click **Publish**. The flow starts answering new messages straight away.
+  </Step>
+</Steps>
+
+{/* SHOT: ai/ai-reply-step.webp | the flow builder | A flow with a message trigger connected to an AI Reply step; the step inspector open on the Prompt tab with sample instructions for Marlow & Co. */}
+
+## Write good instructions
+
+The instructions tell the AI what its job is in this flow. Keep them short and concrete:
+
+- **What it helps with**: "Answer questions about opening hours, prices and bookings."
+- **What it must not do**: "Never promise refunds." "Do not give medical advice."
+- **When to pass the chat on**: "If the customer wants to change an order, hand over to a human."
+
+Other useful settings on the step: a **Fallback message** to send if the AI has an error or an empty reply, **Follow-up messages**, and on the **Built-in Tools** tab **Web search** and the contact tools (add tags, set custom fields, move a pipeline stage, add a note).
+
+## Set how it sounds
+
+Go to **Settings → AI → Brand Voice**. Describe your business, your audience, topics to talk about or avoid, and how formal or playful you want to be. Every AI reply in the workspace uses it, so you set it once.
+
+<Tip>Brand Voice decides how the AI sounds; [AI Knowledge](/ai/knowledge) decides what it knows.</Tip>
+
+## Test it
+
+Use the step's **Playground** tab to try a message without sending anything real. Then send a few messages to your own channel as a customer would: a simple question, one it should not answer, and a request for a person. Adjust the instructions, Brand Voice or AI Knowledge until the answers are right.
+
+<Note>Edits reach conversations already under way. An AI conversation stays open for a while (up to 40 replies, as long as the customer keeps writing within 24 hours). When you publish a change to the AI step, the next message in those open conversations is answered with the step as it is published now.</Note>
+
+## Good to know
+
+- Each AI reply uses AI credits, unless you connect your own AI key. See [AI credits](/ai/credits) and [Use your own OpenAI key](/ai/openai-key).
+- **Let the AI reply** in **Conversation rules** turns every AI step in the workspace off at once; the rest of each flow keeps running. You can also limit **AI replies per person**.
+- To answer comments in public with AI, start from the **Reply to comments with AI** template. By default it answers **Only questions**, skips spam and abuse, and hands complaints to your team.
+- See [Hand over to a person](/ai/handoff) for how the AI steps back.

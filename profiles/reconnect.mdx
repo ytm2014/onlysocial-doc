@@ -1,0 +1,78 @@
+---
+title: "Reconnect a profile"
+description: "Spot a profile that lost its connection and re-authenticate it, keeping its posts, history and analytics."
+icon: "rotate"
+---
+
+When you connect a profile, the network gives OnlySocial permission to post and read messages for
+you. Networks end that permission from time to time: when you change your password, remove the app
+in the network's settings, lose admin rights on a Page, or simply after a set number of days. Until
+you reconnect, posts to that profile fail and its new messages stop arriving.
+
+Watch it: this part starts at 3:53.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/KgHWqSbnJHw?start=233"
+  title="Reconnect a profile"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Signs a profile needs reconnecting
+
+- On [Home](/start/home), the attention bar says the profile **is disconnected**.
+- On the **Accounts** page, its card is marked **Unauthorized**.
+- In the post editor, the profile shows a warning that it needs re-authentication.
+- Scheduled posts to it show **Failed**, with an error about a token, permission or
+  re-authentication.
+- Its new messages and comments stop showing in the Inbox, and its analytics stop updating.
+
+## Reconnect the profile
+
+<Steps>
+  <Step title="Find the profile">
+    Go to **Accounts** and find the profile's card.
+  </Step>
+  <Step title="Choose Re-authenticate">
+    Click the three-dot menu on the card and choose **Re-authenticate**.
+  </Step>
+  <Step title="Sign in again">
+    Sign in to the network and allow every permission. Use the account that manages this profile,
+    for example an admin of the Facebook Page.
+  </Step>
+</Steps>
+
+{/* SHOT: profiles/reconnect-menu.webp | /os/<workspace>/accounts | a disconnected profile card marked Unauthorized, with its three-dot menu open and Re-authenticate visible */}
+
+Reconnecting a profile you already have never counts as a new profile against your plan, so it
+works even when you are at your plan's profile limit.
+
+## After you reconnect
+
+The profile keeps its place in your workspace: its scheduled posts, history, groups and analytics
+are all still there, and there is nothing to set up again.
+
+<Warning>
+  Posts that failed while the profile was disconnected do not go out by themselves. Open **All
+  Posts**, check the **Failed** tab and send them again. See
+  [Why did my post fail?](/troubleshooting/post-failed).
+</Warning>
+
+<Accordion title="It disconnects again straight away">
+  - Make sure you sign in with the account that has admin rights on the Page or channel.
+  - On Facebook and Instagram, leave every permission switched on during sign-in.
+  - Check the network itself has not restricted the account.
+</Accordion>
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Remove a profile" icon="trash-can" href="/profiles/remove">
+    Disconnect a profile for good.
+  </Card>
+  <Card title="Error messages" icon="circle-exclamation" href="/troubleshooting/error-messages">
+    What each publishing error means.
+  </Card>
+</Columns>

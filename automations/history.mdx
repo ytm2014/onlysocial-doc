@@ -1,0 +1,64 @@
+---
+title: "History and retries"
+description: "See every item an automation found, what it did with it, and try again when something failed."
+icon: "clock-rotate-left"
+---
+
+Every item an automation finds is recorded with what happened to it: posted, scheduled, skipped by a filter, held for later, or failed. Use History to answer "why didn't my article go out?" and to send an item again once you have fixed the cause.
+
+## Where to look
+
+- **The History tab** on the Automations page lists items from every automation, newest first, with the **Automation**, the **Item**, the **Result** and **When**.
+- **An automation's own page** (click its name) shows its status, the last check, a flow strip from source to destinations, and its figures for the **Last 30 days**: **Found**, **Posted**, **Skipped** and **Failed**, plus how many are waiting. **Recent activity** lists its latest items.
+
+Click any item to open its details on the side: the original item, the words a filter matched, the caption that was built, the result on each profile with a link to **Open the post**, the profiles that were left off and why, and when it will be tried next.
+
+{/* SHOT: automations/history-item.webp | /mixpost/<ws>/automations?tab=history | The History tab with the side panel of one item open, showing its result per profile, the caption and the Open the post link */}
+
+## What each result means
+
+| Result | Meaning |
+|---|---|
+| **Waiting** | Found and about to be processed (items wait a few minutes after they appear, in case the source edits them). |
+| **Scheduled** | A post was made and is scheduled. |
+| **In queue** | A post was made and added to your queue. |
+| **Draft** | A post was saved as a draft for you to finish. |
+| **Waiting for approval** | A post was made and waits for someone to approve it. |
+| **Posted** | The post has been published. |
+| **Publishing failed** | A post was made, but the network refused it when it went out. Open the post to read the network's reason. |
+| **Skipped by a filter** | The item's kind is not ticked, it lacks a required word, or it contains a word you skip. |
+| **Skipped** | The item was not shared on purpose, for example it came back round from another automation, or it was posted from OnlySocial. The reason is shown. |
+| **Held** | The item will be tried again later, for example because the daily limit was reached or storage is full. The panel says when. |
+| **Failed** | The post could not be made, even after retries. |
+
+### Common reasons
+
+| Reason shown | What to do |
+|---|---|
+| The daily limit was reached. It goes out once there is room. | Nothing. It goes out the next day, or raise **At most this many posts a day**. |
+| Storage is full. It will be tried again in an hour. | Free up space in the [Media library](/media/library) or add storage: see [Add-ons](/billing/add-ons). |
+| The plan's scheduled posts limit was reached. It will be tried again in an hour. | Wait for scheduled posts to go out, or upgrade. See [Plans](/billing/plans). |
+| The workspace's X posts for this period are used up. It is tried every hour for three days. | Add X posts on the [Add-ons](/billing/add-ons) page. The other destinations still get their post. |
+| It was posted from this app. | Turn on **Also share posts made in this app** in the automation if you want these shared. |
+| An automation posted it there, so it is not shared again. | Nothing: this is the loop guard. |
+| The network did not give us this post's photo or video, so it is not shared. | Nothing to fix in OnlySocial. It happens with Instagram Reels that use licensed music and with most Pinterest video pins. |
+| Its photos or video could not be copied. | It is tried three times. If it keeps failing, the file may be too large (videos up to 200 MB are copied) or in a format other than MP4, MOV or WebM. |
+| None of its profiles could take this post. | Every destination was left off. Open the item to see each profile's reason, for example a profile that needs reconnecting or a video that breaks that network's rules. |
+| Nobody in the workspace can post for it. | The automation posts as the person who created it, or as the workspace owner once that person has left. Check the owner still has access. |
+
+## Try again
+
+Items that **Failed** or are **Held** have a **Retry** button in their details panel. Fix the cause first (reconnect a profile, free up storage), then click **Retry**: the item is processed again within a minute.
+
+If one profile failed and the others posted, fix that profile and post a copy to it alone: see [Why did my post fail?](/troubleshooting/post-failed).
+
+## When an automation needs attention
+
+An automation shows **Needs attention** when its source cannot be read several checks in a row (for example a feed that went offline or a profile whose connection ended). A banner on its page says what stopped it.
+
+- The person the automation posts as and the workspace admins get a notification and an email, at most once a day per automation.
+- Fix the cause: reconnect the profile, or correct the address with **Edit**. Then click **Check now**. The next good check sets the automation back to **Active**.
+
+<Note>
+  Admins also get a notification when an automation cannot copy files because storage is full, or when the workspace's X posts run out. Each of these rings at most once a day.
+</Note>

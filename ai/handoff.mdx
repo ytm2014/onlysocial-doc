@@ -1,0 +1,65 @@
+---
+title: "Hand over to a person"
+description: "Make sure the AI steps back at the right moment and your team picks up the chat."
+icon: "people-arrows"
+---
+
+The AI handles routine questions, but some conversations need a person: a complaint, a complicated order, or a customer who simply wants to talk to someone. Handover makes sure the AI steps back at the right moment and your team picks the chat up, so nobody is stuck with a bot that cannot help.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/XW2xyIRVYkM?start=135"
+  title="Hand over to a person"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Let the AI hand over by itself
+
+Open the **AI Reply** step, go to the **Built-in Tools** tab and tick **Hand over to a human**. Then say in the step's instructions when to use it, for example:
+
+- the customer asks to speak to a person;
+- the customer is upset or frustrated;
+- the question is not covered by your [AI Knowledge](/ai/knowledge);
+- the customer wants to change or cancel an order.
+
+You can also tick **Auto-assign to an agent** or **Move to unassigned queue** so the chat lands with the right people.
+
+<Note>A conversation already under way picks up your change. After you publish the AI step with **Hand over to a human** ticked, the next customer message in an open AI conversation already uses it.</Note>
+
+## Find chats waiting for your team
+
+In the Inbox, the **AI handling** chip shows chats the AI is still answering, and **Unassigned** shows chats nobody has picked up yet. See [Reply, assign and close](/inbox/conversations).
+
+## Take over yourself
+
+You can step in at any time, for example when you spot a sales opportunity. Open the conversation and click **AI on** to pause the bot, or just reply. What happens when you reply depends on your conversation rules.
+
+## Set the conversation rules
+
+<Steps>
+  <Step title="Open Conversation rules">
+    In the Inbox, click the settings icon and choose **Conversation rules**. They are also under **Salesbot → More**.
+  </Step>
+  <Step title="Choose what a reply does">
+    Under **When an agent replies**, pick **Pause the automation** or **Let the automation continue** (see the table).
+  </Step>
+  <Step title="Choose who owns the chat">
+    Under **Who owns the conversation after a reply**, choose for example **Assign it to whoever replied last** or **Only claim it if nobody owns it**. Choose how new conversations are assigned too.
+  </Step>
+  <Step title="Save">
+    Click **Save changes**. The rules apply to every channel in the workspace.
+  </Step>
+</Steps>
+
+{/* SHOT: ai/conversation-rules.webp | Inbox → settings icon → Conversation rules | Conversation rules with When an agent replies set to Pause the automation and the AI replies group visible */}
+
+| Option | What it does | Use it when |
+|---|---|---|
+| **Pause the automation** | Replying is a takeover: the running flow freezes with its step, answers and timer intact, and no new automation starts until it is handed back. | Your team usually finishes a conversation once they join it. The safer choice for most businesses. |
+| **Let the automation continue** | Your reply is just another message, and the flow keeps its turn. | Your team only adds the odd message alongside the bot, for example to finish a booking. |
+
+With **Pause the automation**, you also choose when a paused flow continues: when the conversation is closed, after a period of quiet, or only when someone hands it back.
+
+<Tip>To hand over at a fixed point in a flow, without the AI deciding, add a **Handover to Human** step, for example after a "Talk to the team" button.</Tip>

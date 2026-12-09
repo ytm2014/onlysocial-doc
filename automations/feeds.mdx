@@ -1,0 +1,115 @@
+---
+title: "Blogs, podcasts and RSS"
+description: "Turn each new blog article, podcast episode or store product into a social post automatically."
+icon: "rss"
+---
+
+Publish on your blog, podcast host or store as usual, and an automation turns each new article, episode or product into a post on the profiles you choose. It reads the site's RSS feed, the list of latest items most blogs, podcast hosts and many stores publish by themselves.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/2tiUnEdskZQ?start=68"
+  title="Blogs, podcasts and RSS"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+<Note>
+  The video shows the older **RSS Campaigns** page. New blog and podcast automations are made in **Automations**, as described below. See [RSS Campaigns and Automations](#rss-campaigns-and-automations).
+</Note>
+
+## Share every new blog post
+
+<Steps>
+  <Step title="Pick your blog platform">
+    Open **Automations**, click **New automation**, and pick a card under **Blogs and RSS**: **WordPress**, **Blogger**, **Ghost**, **Medium**, **Squarespace**, **Substack**, **Tumblr**, or **Blog or RSS feed** for any other site. You can also start from the **Share every new blog post** template.
+  </Step>
+  <Step title="Enter the address">
+    Type your blog's address in **Address**, for example `https://marlowandco.com`. The site's own address works: OnlySocial finds its feed for you. Click **Check** to see the latest articles and a preview of the post.
+  </Step>
+  <Step title="Set the caption">
+    The default caption is the article's title and link. Add the summary with the **Text** pill, or hashtags in **Add these hashtags**. **Add the item's picture** attaches the article's main picture: its featured image on WordPress, or the picture the page shows when it is shared.
+  </Step>
+  <Step title="Pick profiles and timing, then turn it on">
+    See [Create an automation](/automations/create) for the destinations and timing options.
+  </Step>
+</Steps>
+
+{/* SHOT: automations/feed-source.webp | /mixpost/<ws>/automations/new/wordpress | Step 1 of the builder for WordPress with a blog address entered and the Check result listing the three newest articles, with the preview panel filled in */}
+
+### Finding the feed yourself
+
+If **Check** cannot find the feed from the site's address, enter the feed's own address:
+
+| Platform | Feed address |
+|---|---|
+| WordPress | `https://yoursite.com/feed` |
+| Blogger | `https://name.blogspot.com/feeds/posts/default` |
+| Medium | `https://medium.com/feed/@name` |
+| Substack | `https://name.substack.com/feed` |
+| Tumblr | `https://name.tumblr.com/rss` |
+| Other sites | Often `/feed` or `/rss` after the address. Look for an RSS icon on the site. |
+
+Feeds that only list some items (for example one category) work too: paste that feed's address to share only those articles.
+
+## Podcasts
+
+Pick your host under **Podcasts**: **Buzzsprout**, **Captivate**, **Castos**, **Podcast.co**, **SoundCloud**, **Spotify for Podcasters**, **Transistor**, or **RSS podcast** for any other host. Paste the show's RSS feed address (your host shows it in the show's settings, often under "RSS feed" or "Distribution").
+
+The **Announce new podcast episodes** template adds each episode's title, description and link to your queue, so episodes go out at your usual posting times.
+
+## Newsletters as drafts
+
+The **Newsletter issues as drafts** template reads your Substack and saves each new issue as a draft post, so you can write a proper introduction before it goes out.
+
+## Products from your store
+
+Under **Ecommerce**:
+
+- **Shopify**: choose **Paste a store link** and paste your store's homepage or a public collection link (to share only that collection), or **Pick a connected store** to use a Shopify store you connected in your workspace's integrations.
+- **WooCommerce**: paste your store's address, or a product category link to share only that category.
+- **Product RSS feed**: paste an RSS or Atom feed that lists products. Each new entry becomes a post with its title, link and picture.
+
+New products that are published and active become posts with their picture and link.
+
+{/* TODO(verify): whether the Shopify and WooCommerce cards need the store connected in the workspace's integrations (and the Stores add-on) on every plan, or work from the public store link alone. */}
+
+## How checking works
+
+- Blogs and podcasts are checked about every 30 minutes; stores about every hour.
+- The first check after you turn an automation on only notes what is already in the feed. Nothing old is posted, unless you asked for the latest few items in the **When** step.
+- At most five new items are taken from one check. If you publish ten articles at once, the newest five are shared.
+- If the feed cannot be read several times in a row, the automation shows **Needs attention** and its admins are told. See [History and retries](/automations/history#when-an-automation-needs-attention).
+
+## RSS Campaigns and Automations
+
+**RSS Campaigns** (under **Posts** in the sidebar) is the older way to post from a feed. Blogs and podcasts are now handled in **Automations**, which adds the timing options, filters, approval, History and catch-up after a pause.
+
+- **Campaigns moved to Automations** show **Moved to Automations** on the RSS Campaigns page, with an **Open in Automations** link. They kept the campaign's profiles, post settings, daily number and timing, and they never post a link the campaign already posted. Change or pause them in Automations; the campaign itself can no longer be turned on.
+- **Campaigns still on the RSS Campaigns page** keep working as before.
+
+For a new feed, create an automation. To swap an existing campaign for an automation yourself, deactivate the campaign first, then create the automation, so the same articles are not posted twice.
+
+<AccordionGroup>
+  <Accordion title='RSS Campaigns says "String could not be parsed as XML"'>
+    The feed address did not return a feed the RSS Campaigns page could read. This happens most often with WordPress sites whose security or caching plugin sends a web page instead of the feed.
+
+    First try a blog automation instead: create one with the **WordPress** card and click **Check**. Automations read feeds differently and find the feed from the site's address.
+
+    If you need to keep the campaign, give it a cleaned-up copy of the feed:
+
+    1. Open a feed proxy service such as Google FeedBurner and sign in.
+    2. Create a new feed from your WordPress feed address, for example `https://yoursite.com/feed`, and give it a title.
+    3. Copy the new feed address the service gives you.
+    4. In OnlySocial, open **RSS Campaigns**, click **Create New Campaign** and paste that address.
+
+    {/* TODO(verify): the button names on the feed proxy site (the old article said "Create Proxy" on feedburner.google.com). */}
+  </Accordion>
+  <Accordion title="The check says the address could not be read">
+    Open the address in a private browser window. If it asks you to sign in, or shows an error, OnlySocial cannot read it either. Password-protected and members-only feeds do not work. Try the feed address from the table above.
+  </Accordion>
+  <Accordion title="New articles are not being posted">
+    Check that the automation is **Active**, that the article is in the feed (open the feed address in your browser), and that it does not contain a word from **Skip items with any of these words**. Then open **History**: every item the automation found is listed with what happened to it.
+  </Accordion>
+</AccordionGroup>

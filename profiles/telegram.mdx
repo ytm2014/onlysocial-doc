@@ -1,0 +1,80 @@
+---
+title: "Connect Telegram"
+description: "Make OnlySocial's bot an admin of your Telegram channel or group, then connect it by its handle to schedule posts."
+icon: "telegram"
+---
+
+Telegram channels and groups are a direct line to your community: every post lands in your
+followers' chat list. Connect a channel or group to schedule posts to it from OnlySocial, like any
+other network.
+
+Watch it: the Telegram part starts at 3:34.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/KgHWqSbnJHw?start=214"
+  title="Connect Telegram"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Channel or group?
+
+| Type | How it works | Use it for |
+|---|---|---|
+| Channel | One-way: only admins post, followers read. | Announcements, news and offers. |
+| Group | Members chat together, and your posts appear in the conversation. | Communities where members talk to each other. |
+
+## 1. Make OnlySocial's bot an admin
+
+Telegram only lets a bot post where it is an admin, so this step comes first. The connect dialog
+names the bot to add.
+
+<Steps>
+  <Step title="Open the channel's admin list">
+    In the Telegram app, open your channel or group, tap its name at the top, then tap the three dots
+    (Android) or **Edit** (iPhone) and choose **Administrators**.
+  </Step>
+  <Step title="Add the bot">
+    Tap **Add Admin** (or **+**), search for the bot named in OnlySocial's connect dialog, and select it.
+  </Step>
+  <Step title="Give it the permission it needs">
+    Only **Manage Messages** is required. Tap **Save** or **Done**.
+  </Step>
+</Steps>
+
+## 2. Connect the channel in OnlySocial
+
+<Steps>
+  <Step title="Open the Connect account dialog">
+    Go to **Accounts** and click **Connect account**.
+  </Step>
+  <Step title="Choose Telegram channel (posting)">
+    Click **Telegram channel (posting)**.
+  </Step>
+  <Step title="Enter the handle">
+    Under **Channel Handle**, type your channel's handle (the part after `t.me/`) and click
+    **Connect**.
+  </Step>
+</Steps>
+
+{/* SHOT: profiles/telegram-connect.webp | /os/<workspace>/accounts | the Telegram channel (posting) dialog with the Channel Handle field and the "View our step by step guide" link */}
+
+Need a reminder of the admin steps? Click **View our step by step guide** in the dialog.
+
+<Note>
+  **Telegram bot (Salesbot)** is a different tile: it connects your own bot so you can chat with
+  customers in the Inbox. See [Connect a channel to the Inbox](/inbox/connect).
+</Note>
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Create and schedule a post" icon="pen-to-square" href="/posts/create">
+    Post to your channel.
+  </Card>
+  <Card title="Bluesky, Mastodon, Tumblr and more" icon="share-nodes" href="/profiles/more-networks">
+    Connect the other networks.
+  </Card>
+</Columns>

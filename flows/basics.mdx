@@ -1,0 +1,88 @@
+---
+title: "Flow builder basics"
+description: "Build automatic conversations that start from a trigger and run their steps in order."
+icon: "diagram-project"
+---
+
+A flow is an automatic conversation. Something starts it (a trigger, such as a new message or a comment), and then it runs its steps one after another: send a message, ask a question, add a tag, wait, hand the chat to your team. Flows answer common questions, greet new contacts and collect details at any hour, even when nobody on your team is online.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/HfIKFBZ_2VY"
+  title="Flow builder basics"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## The Flows list
+
+Open **Salesbot → Flows**. All your flows sit in one list, whatever profile they run on.
+
+- **Runs on** shows the profile each flow belongs to, or **All profiles**.
+- **Live** flows are running. A draft does nothing until you publish it, so you can work on it safely.
+- **Runs (30 d)** shows how often the flow ran in the last 30 days.
+- Use **Filters** and **Search flows** to narrow a long list, and the **Sequences** tab for timed follow-ups (see [Sequences](/flows/sequences)).
+
+{/* SHOT: flows/flows-list.webp | Salesbot → Flows | The Flows list for Marlow & Co. with several flows, the Runs on column, Live switches and the New flow button visible */}
+
+Each row's menu lets you **Duplicate**, **Duplicate to another profile**, **Move to a profile** or **Export JSON**. **Import** brings a flow file back in as a draft, and asks which profile it should run on.
+
+## Create a flow
+
+<Steps>
+  <Step title="Click New flow">
+    On **Salesbot → Flows**, click **New flow**.
+  </Step>
+  <Step title="Pick the profile">
+    Choose the profile the flow runs on, or **All profiles**. Templates and triggers follow the profile you choose, so this comes first. You can change it on the next screen with **Runs on**.
+  </Step>
+  <Step title="Start from a template or a blank flow">
+    Pick a template from the gallery (see [Start from a template](/flows/templates)), or click **Start blank** to build your own.
+  </Step>
+</Steps>
+
+<Tip>Not sure what a profile can do? Click **What can I automate?** on the Flows page. It lists what can start a flow on each platform.</Tip>
+
+Profiles marked **Comments only** in the picker (Threads, YouTube, LinkedIn and Google Business Profile) can run comment and review flows but not direct message flows.
+
+## Find your way around the builder
+
+- The first box on the canvas is the **Trigger**. Every flow has exactly one.
+- Each box after it is a step. Drag from the dot on one box to the next box to connect them. A message with buttons has one dot per button, so each answer can lead somewhere different.
+- Each step shows how many times it ran.
+- The **Editor** tab is where you build; the **Analytics** tab shows how the flow performs (see [Runs and errors](/flows/runs)).
+- Use the undo and redo arrows if you make a mistake.
+
+{/* SHOT: flows/builder-canvas.webp | the flow builder | A welcome flow on the canvas: trigger box, a Send Message step with two buttons, each connected to a different next step; Add a step panel open on the right */}
+
+## Steps you will use most
+
+The **Add a step** panel groups steps under eight tiles. Use its search box to find any step by name; the steps shown first under **Recommended for** are the most useful ones for that profile.
+
+| Tile | What it does |
+|---|---|
+| **Send message** | Sends text, media, cards, templates or a reply to a comment. |
+| **Ask a question** | Asks something and waits: quick replies, email, phone, lists or forms. See [Collect email, phone and birthday](/flows/collect-details). |
+| **AI reply** | Lets the AI answer, using your AI Knowledge and Brand Voice. See [Set up the AI agent](/ai/agent). |
+| **Condition** | Sends people down different paths by tag, field, channel, time, sentiment or label. |
+| **Wait** | A delay, waiting for a reply, or business hours. |
+| **Update contact** | Tags, fields, pipeline stage, assignment, or pausing the bot. |
+| **Sell** | Payment requests, products, checkout links and order status. |
+| **Connect** | HTTP Request, Google Sheets, Slack, hand over to your team, go to another flow, or end the flow. |
+
+## Test and publish
+
+<Steps>
+  <Step title="Add and connect steps">
+    Click a step in **Add a step** to put it on the canvas, connect it, then click the box to edit it.
+  </Step>
+  <Step title="Test it">
+    Click **Test run** to try the flow in the builder, or **Test on the real channel** to send it to yourself.
+  </Step>
+  <Step title="Save or publish">
+    Click **Save draft** to keep your changes without going live, or **Publish** to make them live. If the builder finds something to check, it lists it before the flow goes live.
+  </Step>
+</Steps>
+
+<Note>A published flow can be switched off and on with its **Live** switch, in the builder or on the Flows list. Switching it off stops it for everyone. See [Pause the bot and take over](/flows/take-over).</Note>

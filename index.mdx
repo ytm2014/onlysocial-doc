@@ -1,51 +1,82 @@
 ---
-title: "Introduction"
-description: "Connect your own systems to OnlySocial: publishing, the sales inbox, Link in Bio, webhooks, AI assistants and partner provisioning."
+title: "Welcome to OnlySocial"
+description: "Plan, publish and answer your social media from one app. Start here to find your way around."
+icon: "house"
 ---
 
-These docs cover everything you can automate in OnlySocial. Every example uses `app.onlysocial.io`, the address you sign in to.
+OnlySocial puts your social posting, your customer messages and your automations in one app. You write a post once and schedule it to every profile you manage, see everything on one calendar, answer DMs and comments in one Inbox, and check what worked in Analytics. Sign in at [app.onlysocial.io](https://app.onlysocial.io) and you land on [Home](/start/home).
 
-<CardGroup cols={2}>
-  <Card title="Quickstart" icon="rocket" href="/quickstart">
-    Create an API key and make your first request in a few minutes.
+Prefer to watch first? This short tour shows where everything lives.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/U9XSL2EogE0"
+  title="Tour of OnlySocial"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Find your way around
+
+The menu on the left holds everything. **New post** opens the post editor from any page. Under it are **Home**, **Analytics** and **Inbox**, then your content (posts, **Calendar**, **Media Library**), then Salesbot and **Link in Bio**. **Accounts** and **Integrations** sit at the bottom. Click your workspace name at the top to switch between brands or clients: each workspace keeps its own profiles and posts.
+
+{/* SHOT: home/app-overview.webp | /os/<workspace>/dashboard | the whole app with the left menu visible and the Home page open, workspace "Marlow & Co." */}
+
+## Guides
+
+<Columns cols={2}>
+  <Card title="Get started" icon="rocket" href="/start/first-day">
+    Connect a profile, schedule your first post and check the calendar.
   </Card>
-  <Card title="Authentication" icon="key" href="/authentication">
-    Workspace API keys, personal access tokens, headers and permissions.
+  <Card title="Connect profiles" icon="plug" href="/profiles/facebook">
+    Add Facebook, Instagram, LinkedIn, TikTok and every other network.
   </Card>
-  <Card title="Messaging API" icon="messages" href="/messaging/account/get-the-authenticated-workspace">
-    Contacts, conversations, messages, broadcasts and automations.
+  <Card title="Create posts" icon="pen-to-square" href="/posts/create">
+    Write once, tailor it for each network and schedule it.
   </Card>
-  <Card title="Publishing API" icon="calendar" href="/publishing/diagnostics/check-your-key">
-    Social accounts, posts, scheduling and media.
+  <Card title="Calendar" icon="calendar-days" href="/calendar/overview">
+    See every post by day, week or month and share it with clients.
   </Card>
-  <Card title="Link in Bio API" icon="link" href="/biolinks/overview">
-    Bio pages, short links, QR codes and custom domains.
+  <Card title="Automations" icon="arrows-rotate" href="/automations/overview">
+    Turn feeds, sheets and other sources into posts automatically.
   </Card>
-  <Card title="Webhooks" icon="webhook" href="/webhooks/overview">
-    Get notified when posts publish, contacts are created or messages arrive.
+  <Card title="Analytics" icon="chart-line" href="/analytics/overview">
+    See how your profiles and posts perform.
   </Card>
-  <Card title="MCP server" icon="robot" href="/mcp/overview">
-    Let Claude, ChatGPT, Cursor and other AI assistants work in your workspace.
+  <Card title="Inbox" icon="inbox" href="/inbox/overview">
+    Answer DMs, comments and reviews from every network in one place.
+  </Card>
+  <Card title="Flows" icon="diagram-project" href="/flows/basics">
+    Reply to messages and comments automatically with chat flows.
+  </Card>
+  <Card title="Link in Bio" icon="link" href="/bio/create">
+    Build a link-in-bio page, short links and QR codes.
+  </Card>
+  <Card title="Team and settings" icon="users" href="/account/workspaces">
+    Workspaces, teammates, roles and your own preferences.
+  </Card>
+  <Card title="Billing" icon="credit-card" href="/billing/plans">
+    Plans, add-ons, invoices and changing your subscription.
+  </Card>
+  <Card title="Troubleshooting" icon="life-ring" href="/troubleshooting/post-failed">
+    Fix a failed post and understand error messages.
+  </Card>
+</Columns>
+
+## For developers and agencies
+
+<Columns cols={2}>
+  <Card title="API" icon="code" href="/api/introduction">
+    Create posts, upload media and read analytics from your own code.
+  </Card>
+  <Card title="MCP" icon="robot" href="/mcp/overview">
+    Let Claude, ChatGPT and other AI assistants work in your workspace.
   </Card>
   <Card title="Partner API" icon="handshake" href="/partner/overview">
-    Provision your own customers, sign them in with SSO and connect their channels.
+    Provision workspaces and sign users in from your own platform.
   </Card>
-</CardGroup>
-
-## The APIs
-
-| | Messaging API | Publishing API | Link in Bio API |
-| --- | --- | --- | --- |
-| Covers | Contacts, tags, segments, conversations, messages, broadcasts, automations, media | Social accounts, posts, scheduling, approval, tags, media, analytics | Bio pages and blocks, short links, QR codes, pixels, form submissions, analytics, custom domains |
-| Base URL | `https://app.onlysocial.io/api/v1` | `https://app.onlysocial.io/os/api/{workspace-uuid}` | `https://app.onlysocial.io/api/v1/biolinks` |
-| Workspace | Chosen by the workspace API key, or the `X-Workspace` header with a personal access token | In the URL (with a workspace API key it must be the key's workspace) | Chosen by the workspace API key, or the `X-Workspace` header with a personal access token |
-
-One workspace API key can call every API, as long as you give it the permissions for each when you create it. A personal access token can do the same in every workspace you belong to. See [Authentication](/authentication).
-
-<Note>
-Some features depend on your plan. If an endpoint returns `404` even with a valid key, the feature is not included in your workspace's plan.
-</Note>
-
-<Tip>
-Integrated before October 2026? Your personal access token still works on the Publishing API and the MCP server at the same addresses. To use the Messaging or Link in Bio API, create a new token with those permissions. See [Older credentials](/authentication#older-credentials).
-</Tip>
+  <Card title="Whitelabel" icon="tag" href="/whitelabel/overview">
+    Resell OnlySocial under your own brand and domain.
+  </Card>
+</Columns>

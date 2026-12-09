@@ -1,0 +1,48 @@
+---
+title: "Hide or delete comments"
+description: "Catch spam, abuse and competitor links under your posts and hide or delete them automatically."
+icon: "eye-slash"
+---
+
+Spam links, rude remarks and competitors fishing for your customers tend to arrive when nobody is watching. A comment flow catches these comments the moment they land and hides or deletes them for you, so your posts stay clean without anyone checking them by hand.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/vsxlfZVFlrM?start=128"
+  title="Hide or delete comments"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Build the flow
+
+<Steps>
+  <Step title="Create a comment flow">
+    Go to **Salesbot → Flows**, click **New flow**, pick your Facebook Page or Instagram account and click **Start blank**. Choose the comment trigger: **Facebook comments** or **Post or Reel comments**.
+  </Step>
+  <Step title="List the words to catch">
+    Click the trigger, choose **Message contains a keyword** and add the words you want to catch: a competitor's name, a spam phrase, a short link domain. Add misspellings and variations too; the flow only acts on comments that match.
+  </Step>
+  <Step title="Add the action">
+    In **Add a step**, search for **Hide Comment** or **Delete Comment** and connect it to the trigger.
+  </Step>
+  <Step title="Publish">
+    Click **Publish**.
+  </Step>
+</Steps>
+
+{/* SHOT: flows/hide-comment.webp | the flow builder | A Facebook comments trigger with spam keywords connected to a Hide Comment step; the Add a step search shows "comment" */}
+
+## Hide or delete?
+
+| Step | What happens | Use it for |
+|---|---|---|
+| **Hide Comment** | The comment stays visible to the person who wrote it and their friends, but nobody else sees it. | Spam, trolling and competitor mentions, where you want to avoid a reaction. |
+| **Delete Comment** | The comment is removed for everyone. | Scams, abuse, or personal details someone posted by mistake. |
+
+<Warning>Deleted comments cannot be brought back. A word that looks like spam on its own can turn up in a genuine customer question, so check your keywords before you use **Delete Comment**. A trigger with no keyword followed by **Delete Comment** deletes every new comment on the profile.</Warning>
+
+<Tip>Hiding is usually the safer choice. The commenter does not notice, so it does not start an argument.</Tip>
+
+Every comment still reaches your Inbox, so your team can review what the flow hid. See [Comments in the Inbox](/inbox/comments).

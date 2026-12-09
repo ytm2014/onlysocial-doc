@@ -1,0 +1,76 @@
+---
+title: "Video cover and thumbnail"
+description: "Upload your own cover image for a video, or pick a frame from the clip, so people see the right picture before they press play."
+icon: "photo-film"
+---
+
+The cover (or thumbnail) is the still image people see in their feed or in search results before they press play. Left alone, the network picks a frame for you, and it is often a blurry or awkward moment. A clear cover with your product, a face or a short title gets more people to start watching.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/n09nvwdtHd8?start=17"
+  title="Video cover and thumbnail"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Set the cover
+
+<Steps>
+  <Step title="Add the video">
+    Create a post, select your profiles and add a video.
+  </Step>
+  <Step title="Open the video menu">
+    Click the **...** on the video.
+  </Step>
+  <Step title="Choose the cover">
+    Pick **Add video thumbnail** to upload an image you made, or **Choose frame from video** to use a moment from the clip (see below).
+  </Step>
+  <Step title="Schedule the post">
+    The cover is kept with the post. Schedule it as usual.
+  </Step>
+</Steps>
+
+These options appear only on a video, and only when a selected profile takes a cover. If you do not see them, check that the post has a video and not an image.
+
+## Pick a frame from the video
+
+<Steps>
+  <Step title="Open the frame picker">
+    Click **...** on the video, then **Choose frame from video**. OnlySocial makes a row of frames from the clip.
+  </Step>
+  <Step title="Pick the frame">
+    Click the moment you want, then **Use this frame**.
+  </Step>
+  <Step title="Save the post">
+    The message "Frame set as the cover. Save the post to keep it." confirms it. Schedule or save the post before you leave the editor.
+    {/* TODO(verify): whether the editor's auto-save already keeps a chosen frame, which would make this step unnecessary. */}
+  </Step>
+</Steps>
+
+{/* SHOT: posts/video-cover-frames.webp | the composer, video menu → Choose frame from video | The Choose a frame from the video dialog with a row of frames, one selected, and the Use this frame button */}
+
+To pick another moment later, open the menu again and choose **Change frame**. **Remove cover** goes back to the network's own choice.
+
+The frames you pick are not listed in your [Media Library](/media/library), so they do not crowd your library next to their video. They still count toward your storage.
+
+## Which networks use which cover
+
+Each network handles covers its own way. Under the media, the editor notes which selected networks use the cover and which do not.
+
+| Network | What it uses |
+|---|---|
+| YouTube, LinkedIn, Facebook Page posts, Instagram Reels, Pinterest, Mastodon, Telegram | An uploaded image, or the frame you picked as an image |
+| TikTok, Instagram feed videos and Stories | Only a frame from the video. Use **Choose frame from video**; an uploaded image is not used. |
+| X, Threads, Bluesky, Google Business Profile | No cover at all. The network shows its own frame. |
+
+<Note>
+  **Facebook** takes a cover only as a JPEG or PNG image under 2 MB. OnlySocial converts or shrinks the cover when it can; if it still does not fit, the video posts without it and Facebook picks a frame. The post does not fail because of the cover.
+</Note>
+
+## Make a cover that works
+
+- Use the same shape as the video. A landscape video needs a landscape cover, or the network may crop it.
+- Keep text short and large. Covers are often shown very small, especially on phones.
+- Check the network's own rules. YouTube, for example, allows custom thumbnails only on verified channels and recommends 1280 x 720 pixels.

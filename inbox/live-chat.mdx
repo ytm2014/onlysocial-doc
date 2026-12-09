@@ -1,0 +1,67 @@
+---
+title: "Live chat widget"
+description: "Put a chat button on your website and answer visitors from the Inbox."
+icon: "comment-dots"
+---
+
+The live chat widget adds a chat button to your website. Visitors type a message and it lands in your Inbox, where your team or your flows answer it. It catches questions from people who are ready to buy but would never send an email. You can create several widgets, for example one per website.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/HoK0MxFdtZI?start=150"
+  title="Live chat widget"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Create a widget
+
+<Steps>
+  <Step title="Start a new widget">
+    Go to **Accounts**, click **Connect account** and choose **Live Chat**. You can also open **Salesbot → More → Live chat widget**.
+  </Step>
+  <Step title="Name it">
+    Give it a name your team will recognize, such as your website address. The name shows in your channel selector and in the Inbox, not to visitors. Click **Create widget**.
+  </Step>
+  <Step title="Customize it">
+    Work through the sections of the customizer (below). The preview updates as you go: switch it between open and launcher to see both states.
+  </Step>
+  <Step title="Save">
+    Click **Save changes**.
+  </Step>
+</Steps>
+
+{/* SHOT: inbox/live-chat-customizer.webp | /mixpost/<ws>/salesbot (Salesbot → More → Live chat widget) | The live chat customizer with the Design and Brand sections open and the widget preview on the right */}
+
+| Section | What you set |
+|---|---|
+| **Design** | The **Version**: **Classic** or **Home** (see below). |
+| **Brand** | **Accent** color, **Agent name** and **Greeting**. |
+| **Layout** | Header style, how channel links look, which side the button docks to, and its distance from the edges. |
+| **Channels** | Whether to show buttons for Messenger, WhatsApp and Instagram as well. |
+| **Behavior** | **Online** status, typing indicator, **Offline message**, **Require email before chat**, and quick replies visitors can tap. |
+| **Where it appears** | Which pages (all, only some, or all except some), which devices, a delay before it shows, and whether to show it on exit intent. |
+
+## Classic or Home?
+
+| Version | What visitors see | Best for |
+|---|---|---|
+| **Classic** | Opens straight into the conversation. | Sites where you only want website chat. |
+| **Home** | A landing screen listing your channels first, then the chat. | Customers who would rather message you on WhatsApp, Messenger or Instagram. |
+
+## Install it on your website
+
+Under **Install**, click **Copy snippet** and paste it just before `</body>` on every page where you want the chat. If your site uses a shared footer or theme, adding it there once covers every page. On WordPress, a header and footer plugin does the job.
+
+{/* SHOT: inbox/live-chat-install.webp | /mixpost/<ws>/salesbot (Salesbot → More → Live chat widget) | The Install section with the snippet and the Copy snippet button */}
+
+Then open your site in a private browser window and send a test message. It should appear in your Inbox under the widget's name.
+
+## Answer visitors
+
+Website chats arrive like any other conversation, and your flows and AI agent can answer them. Live chat has no reply window: you can always reply. With **Require email before chat** on, visitors leave their email first, so you can follow up if they close the page.
+
+<Accordion title="The chat button does not show on my site">
+  Check that the snippet is on the page, then check **Where it appears**: the page rules, the device setting and the delay. New page rules can take up to 5 minutes to reach visitors who are already browsing.
+</Accordion>

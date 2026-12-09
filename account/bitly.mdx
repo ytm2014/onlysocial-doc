@@ -1,0 +1,42 @@
+---
+title: "Shorten links with Bitly"
+description: "Connect a Bitly account to the workspace and choose it in the post editor, so the links in your posts are shortened when they go out."
+icon: "link"
+---
+
+Connect your Bitly account to a workspace, and the links in your posts can be shortened with your Bitly account when they are published. Short links look tidier, take fewer characters on X and Bluesky, and their clicks show in your Bitly dashboard.
+
+## Connect a Bitly account
+
+<Steps>
+  <Step title="Open Services">
+    Open the workspace **Settings** and choose **Services** (under **Workspace**). You need to be a workspace admin.
+  </Step>
+  <Step title="Connect Bitly">
+    In the **Link shortener** panel, click **Connect Bitly Account**. Sign in to Bitly and allow OnlySocial access.
+  </Step>
+</Steps>
+
+You are brought back to the Services page, where the account is listed with the date it was added.
+
+{/* SHOT: account/bitly.webp | workspace Settings → Services | The Link shortener panel with one connected Bitly account and its menu open (Update, Edit suffix, Delete), and the Connect Bitly Account button */}
+
+## Use it in a post
+
+1. In the post editor, click the short-link button beside the editor's tools (its tooltip says **Choose a short-link account**).
+2. Under **Short-link account**, pick your Bitly account.
+
+The links in the post are shortened when it is published. To stop shortening a post's links, choose **Do not use a short-link account**. If no account is connected yet, **Add a short-link account** takes you to the Services page.
+
+## Manage the account
+
+Open the account's menu in the **Link shortener** panel:
+
+- **Update** refreshes the account's details from Bitly.
+- **Reconnect** appears when the connection has ended (the account shows as unauthorized). Sign in to Bitly again.
+- **Edit suffix** changes the label shown after the account's name, handy when you connect more than one Bitly account.
+- **Delete** removes the account from the workspace. Posts that already went out keep their short links.
+
+<Note>
+  Each workspace connects its own Bitly accounts. Connect the account again in every workspace that should use it.
+</Note>

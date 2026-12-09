@@ -1,0 +1,61 @@
+---
+title: "Triggers"
+description: "Choose the event that starts a flow: a message, a comment, or something that happens to a contact or an order."
+icon: "bolt"
+---
+
+A trigger is the event that starts a flow. Every flow has exactly one, and it decides who enters the flow and when. Picking the right trigger is the first decision in any flow.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/HfIKFBZ_2VY?start=20"
+  title="Triggers"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+To see every trigger at once, go to **Salesbot → Flows** and click **What can I automate?**. The list shows what can start a flow on each platform, and marks the ones that are **Not connected** or **Not available here** for your workspace.
+
+{/* SHOT: flows/what-can-i-automate.webp | Salesbot → Flows → What can I automate? | The What can I automate? dialog with Instagram expanded, showing its triggers, and the Contact events group below */}
+
+## Three kinds of trigger
+
+- **Message triggers** start when someone writes to you. Use them for greetings, menus and answers to common questions.
+- **Comment triggers** start when someone comments on a post, Reel, video or ad. Use them to reply in public, follow up privately, or tidy up spam.
+- **Contact, store and payment triggers** start from something in your records: a new contact, a tag, a changed field, a paid order. Use them for follow-ups and reminders.
+
+## Triggers by platform
+
+| Where | Triggers |
+|---|---|
+| Instagram | **Instagram message**, **Post or Reel comments**, **Live comments**, **Story reply**, **Story mentions** |
+| Facebook | **Messenger message**, **Facebook comments** (posts and ads), **Facebook lead form** |
+| WhatsApp | **WhatsApp message** |
+| TikTok | **TikTok message**, **Video comments**, **High-intent comments**. See [TikTok messages and comments](/flows/tiktok). |
+| Telegram and Live Chat | A message from the customer |
+| Bluesky and Mastodon | Direct messages, and replies or mentions |
+| Comments only | **Threads replies**, **YouTube comments**, **LinkedIn comments**, **Google review** |
+
+| Records | Triggers |
+|---|---|
+| Contact events | **New contact**, **Tag applied**, **Tag removed**, **Field changed**, **Pipeline stage changed**, **Message classified** (the AI sorted a message by sentiment or label) |
+| Store events | Orders, abandoned checkouts and back-in-stock events from a connected store |
+| Payment events | Payments that succeed or fail |
+
+{/* TODO(verify): exact names of the store and payment events and of the WhatsApp ad, link and cart triggers in the trigger picker */}
+
+<Note>A flow started by a comment or a review cannot ask a question. The answer could only come back as a direct message, so the builder does not allow it.</Note>
+
+## Narrow a trigger with words
+
+Message and comment triggers can check the text before they start. Click the trigger box and choose how to match:
+
+- **Any message (no keyword filter)**: every message or comment starts the flow. Good for a welcome flow, risky for a specific answer.
+- **Message contains a keyword**: the flow starts only when the text contains one of your words, for example HOURS or OPEN. See [Keyword replies](/flows/keywords).
+- **Message is an exact match**: the whole message must be your word.
+- **Only questions**: on comment triggers for AI replies, the flow answers comments that ask something.
+
+Comment triggers also have **Which posts?**: **All posts** (including posts you publish later) or **Specific posts** that you pick.
+
+<Tip>If a trigger you expect is missing, check the profile at the top of the builder. Each network allows different triggers, and store triggers need a connected store.</Tip>

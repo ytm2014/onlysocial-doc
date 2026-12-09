@@ -1,0 +1,39 @@
+---
+title: "Error messages explained"
+description: "What the most common errors from Facebook, Instagram, X and the other networks mean, and how to fix them."
+icon: "circle-exclamation"
+---
+
+When a network refuses a post, OnlySocial shows the reason the network gave. These messages come straight from Facebook, Instagram, X and the others, so the wording can be technical. Here is what the most common ones mean and what to do.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/NbMZ4fzElQQ?start=17"
+  title="Error messages explained"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Find the error
+
+Open the failed post. Each profile shows its own result and, for a failed one, the network's message. See [Why did my post fail?](/troubleshooting/post-failed).
+
+{/* SHOT: troubleshooting/error-message.webp | /mixpost/<ws>/posts (Failed tab) | A failed post open with the error from X about duplicate content shown under the X profile */}
+
+## Common errors
+
+| The error mentions | What it means | What to do |
+|---|---|---|
+| Duplicate, or already posted | The network thinks you already published the same text. X in particular refuses it. | Change the text a little and post again. |
+| Token expired, re-authenticate, session, or permission | The network ended OnlySocial's access to the profile, or a permission was removed. | Reconnect the profile from **Accounts** and allow every permission. See [Reconnect a profile](/profiles/reconnect). |
+| Aspect ratio, resolution, size, duration, or frame rate | The image or video is the wrong shape, too large, too long or too short for that network. | Resize or trim the media to fit, or tailor the post for that network: see [Tailor a post per network](/posts/versions). |
+| Rate limit, too many requests, or try again later | Too many posts or requests reached the network in a short time. | Wait a while and schedule the post again. |
+| Media missing, or could not be downloaded | The network could not fetch the file when it was time to post. | Upload the file again in the [Media library](/media/library) and add it to a copy of the post. |
+| Invalid image format | The network could not read the image or video cover. | Save the image again as JPG or PNG and upload it. See [Video cover and thumbnail](/posts/video-cover). |
+
+If the message is not here, read it for a clue: a profile, a file, a limit. When it mentions permissions or access, reconnecting the profile fixes it in most cases.
+
+<Tip>
+  Once you have fixed the cause, see [Why did my post fail?](/troubleshooting/post-failed#4-send-it-again) for how to send the post again.
+</Tip>

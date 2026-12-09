@@ -1,0 +1,54 @@
+---
+title: "Collect email, phone and birthday"
+description: "Ask a question in a flow, wait for the answer and save it to the contact's profile."
+icon: "address-card"
+---
+
+A chat is a natural place to ask for details: people are already talking to you, and an answer takes one message. The **Ask a question** step asks something, waits for the reply, checks it, and saves it to the contact. Use it to grow your email list, collect phone numbers or learn birthdays for a yearly offer.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/5iwLkEhVw6U?start=59"
+  title="Collect email, phone and birthday"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Add the question
+
+<Steps>
+  <Step title="Create the field first">
+    If you want to save the answer somewhere new, such as Birthday, create a custom field first. See [Custom fields](/contacts/custom-fields).
+  </Step>
+  <Step title="Add the step">
+    Open a flow in the builder. In **Add a step**, open **Ask a question** and pick the kind of question, then write it.
+  </Step>
+  <Step title="Choose the answer type">
+    Tell the flow what answer to expect (see the table below). The flow checks the reply, so an email question only accepts an email address.
+  </Step>
+  <Step title="Save the answer">
+    Under **Save answer to**, pick a field such as **First name**, a **Custom field…**, or **Don't save**. Connect the step and click **Publish**.
+  </Step>
+</Steps>
+
+{/* SHOT: flows/ask-question.webp | the flow builder | The Ask a question step open in the inspector: question text, answer type set to Email, Save answer to set to a custom field */}
+
+| Answer type | Use it for |
+|---|---|
+| Text | Open answers, such as a name or a short description of what someone needs |
+| Email | An address for your mailing list or for receipts |
+| Phone | A number to call or message later |
+| Number | Quantities, party size, budget |
+| URL | A website or a link to a profile |
+| Date | Birthdays, anniversaries or a preferred appointment day |
+| Multiple choice | A choice between set options, such as sizes or services. People tap instead of typing. |
+| File, Image or Location | A document, a photo, or where the customer is |
+
+## Use what you collected
+
+Answers appear on the contact's profile. Use them in later messages as variables, for example "Happy birthday, `{{first_name}}`!", and filter by them when you build a [segment](/contacts/segments) or send a broadcast.
+
+<Tip>Say why you are asking: "What's your email? We'll send your receipt there." People share details more readily when they know what they get back.</Tip>
+
+<Note>Questions cannot be asked in a flow started by a comment or a review, because the answer could only come back as a direct message. Start a new flow from the DM instead, for example with [Comment to DM](/flows/comment-to-dm).</Note>

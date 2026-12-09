@@ -1,0 +1,78 @@
+---
+title: "Import contacts"
+description: "Bring a customer list from a spreadsheet, another CRM or your online shop into OnlySocial as a CSV file."
+icon: "file-import"
+---
+
+If you already keep a customer list in a spreadsheet, another CRM or your online shop, import it as a CSV file instead of adding people one by one. Imported contacts get the same profile as anyone who has messaged you, with their tags, stage and notes.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/IK1uKmPa7fg?start=31"
+  title="Import contacts"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Import a file
+
+<Steps>
+  <Step title="Open the import page">
+    Go to **Salesbot → Contacts**, open **More contact actions** (**...**) and choose **Import**.
+  </Step>
+  <Step title="Choose the channel">
+    Leave **Channel** on **No channel** if you only want to keep the details. Admins can pick a WhatsApp number instead, to message these people there later (see below).
+  </Step>
+  <Step title="Start from the sample">
+    Click **Download sample** for a file with the right columns, and fill it in.
+  </Step>
+  <Step title="Upload and check">
+    Drop your CSV on the upload area or click to choose it. The preview shows the first ten rows: check that numbers and names are in the right columns.
+  </Step>
+  <Step title="Import">
+    Click **Import**. A summary says how many contacts were added, how many existing ones were updated and how many rows were skipped.
+  </Step>
+</Steps>
+
+{/* SHOT: contacts/import.webp | /mixpost/<ws>/salesbot/contacts/import | The Import contacts page with the Channel panel on No channel, Download sample, and a preview of a few uploaded rows */}
+
+## The columns
+
+The first row must be a header. Only `name` is required; the other columns can come in any order, and columns the import does not know are ignored.
+
+| Column | Example | Notes |
+|---|---|---|
+| `name` | Priya Nair | Required on every row. |
+| `country_code` | `44` | The dialling code with no `+`, when `phone` is a local number. |
+| `phone` | `7700900000` | No leading zero when you use `country_code`. |
+| `email` | `priya@example.com` | |
+| `tags` | `VIP` | For several tags, put a vertical bar between them, with no spaces. New tags are created. |
+| `stage` | `Lead` | Must match the name of an existing stage exactly, or it is ignored. |
+| `notes` | `Met at expo` | Saved as an internal note. |
+| `custom_fields` | `{"company":"Acme"}` | Field names and values in quotes, as in the example. |
+
+Each row needs a name and a way to reach the person: a phone number with its country code, or an email address. Rows without them are skipped.
+
+## Existing contacts are updated, not duplicated
+
+If a row has the same phone or email as a contact you already have, that contact is updated. The file only fills in what is missing and adds its tags and note; nothing the contact already has is overwritten. Importing does not start your flows, so nobody gets messaged as the file is read.
+
+## Link the contacts to a WhatsApp number
+
+Admins can link the imported numbers to one of the workspace's WhatsApp numbers, as long as the people agreed to hear from you there:
+
+1. Under **Channel**, choose the WhatsApp number.
+2. Tick **These contacts agreed to receive WhatsApp messages from us**. Without it, no number is linked.
+
+The confirmation is recorded in the workspace's audit log.
+
+## Limits
+
+- Up to 10 MB and 5,000 rows per file. Split bigger files and import each part.
+- Every row counts towards your plan's contact limit, including rows that update an existing contact. If the file would go over, nothing is imported.
+- The file is read as UTF-8.
+
+<Warning>
+Only message imported contacts who agreed to hear from you. Messaging people who never opted in can get your WhatsApp number restricted.
+</Warning>

@@ -1,0 +1,53 @@
+---
+title: "RSS block"
+description: "Show your newest blog posts, news or podcast episodes on your bio page, updated on its own."
+icon: "rss"
+---
+
+An **RSS feed** block lists the newest posts from your blog, news site or podcast as buttons on your bio page. It refreshes by itself, so visitors always see your latest content and you never add a link by hand when you publish.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/qpoqXtz1wf4?start=115"
+  title="RSS block"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Add the block
+
+<Steps>
+  <Step title="Open the picker">
+    Open your page from **Bio Links → Pages** and click **Add block**.
+  </Step>
+  <Step title="Pick RSS feed">
+    Type `rss` in the search box and click **RSS feed**. It also sits under **Embeds**.
+  </Step>
+  <Step title="Add your feed">
+    Paste the address into **RSS feed URL** and set **Number of posts to show** (1 to 20).
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+{/* SHOT: bio/rss-block.webp | /mixpost/<workspace>/biolink/pages/<page>/edit | An RSS feed block open with a feed URL filled in and Number of posts to show set to 5, the preview showing the post buttons */}
+
+The newest posts show as buttons and refresh every 30 minutes.
+
+<Note>A feed OnlySocial has not read yet is left out of the editor preview at first. Give it a moment, then check your public page.</Note>
+
+## Find your feed address
+
+A feed is a separate address your site publishes, listing your newest posts. It is not your blog's normal web address.
+
+- **WordPress**: add `/feed/` to the end of your site address, for example `marlowandco.com/feed/`.
+- **Podcasts**: your podcast host shows the RSS feed in your show settings.
+- **Other sites**: look for an RSS icon or a "Subscribe" link, or search your platform's help for "RSS feed".
+
+## How many posts to show
+
+Three to five is usually enough: the page stays short and your other links stay in view. Show more on a page that is mainly about your content, such as a news or podcast page.
+
+<Tip>Already posting from the same feed with [Automations](/automations/feeds)? Use the same feed address here, so your bio page and your social posts stay in step.</Tip>

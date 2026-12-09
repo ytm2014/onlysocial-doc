@@ -1,0 +1,57 @@
+---
+title: "Messages not arriving"
+description: "Customers say they messaged you but nothing shows in the Inbox: work through these checks in order."
+icon: "inbox"
+---
+
+If customers say they messaged you but nothing shows in the Inbox, the cause is almost always a setting on the profile or on the network, not lost messages. Work through these checks in order; most problems are solved by the first two.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/NbMZ4fzElQQ?start=104"
+  title="Messages not arriving"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## 1. Check the profile in OnlySocial
+
+Open **Accounts** and look at the profile's label:
+
+| Label | What it means |
+|---|---|
+| **Salesbot on** | Messages arrive in the Inbox, and your flows, broadcasts and AI agent can answer them. |
+| **Inbox only** | Messages arrive in the Inbox and you can reply, but automations do not send on this profile. |
+| **Salesbot off** | Messages are not handled on this profile. Choose **Turn Salesbot on** from the profile's menu. |
+
+If the profile was connected a while ago, or it shows that it needs re-authentication, choose **Re-authenticate** from the same menu and allow every permission the network asks for. Networks end access from time to time, and messages stop until you reconnect. See [Reconnect a profile](/profiles/reconnect).
+
+{/* SHOT: troubleshooting/inbox-profile.webp | /mixpost/<ws>/accounts | The Accounts page with a Facebook Page showing Salesbot on and an Instagram profile's menu open with Turn Salesbot on and Re-authenticate */}
+
+## 2. Check the network
+
+- **Facebook Pages**: check you are still an admin of the Page. If your role on the Page changed, reconnect with an account that is an admin.
+- **Instagram**: in the Instagram app, turn on **Allow access to messages** (**Settings → Messages and story replies → Message controls**). Instagram passes no messages to outside tools without it.
+- **WhatsApp**: check the number shows as connected. See [Connect WhatsApp Business](/inbox/whatsapp).
+
+During sign-in, if you untick the messaging permissions, the profile can post but messages do not arrive. Reconnect and allow them. See [Connect DMs to the Inbox](/inbox/connect).
+
+## 3. Check the Inbox itself
+
+The message may have arrived and be hidden:
+
+- Clear the Inbox filters and look in the **Open**, **Done** and **Spam** folders.
+- Clear any quick chip such as **Mine**, which hides conversations assigned to teammates.
+- Check the right workspace is open: each workspace has its own Inbox.
+
+See [Inbox tour](/inbox/overview).
+
+## Good to know
+
+- **Messages sent while a profile was disconnected** are usually not brought in afterwards. Once the problem is fixed, new messages arrive as normal.
+- **Your plan decides how many profiles per channel Salesbot can be on.** If **Turn Salesbot on** is refused because the plan's limit is reached, switch another profile off or add more with an add-on: see [Add-ons](/billing/add-ons).
+
+<Tip>
+  Still stuck? Contact support with the profile's name and the time of a missing message, and we will look it up.
+</Tip>

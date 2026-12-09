@@ -1,0 +1,64 @@
+---
+title: "Merge duplicates"
+description: "Combine two contacts that are the same person into one profile with one history."
+icon: "code-merge"
+---
+
+Duplicates happen when the same person reaches you in two ways, for example on WhatsApp and then on Instagram, or when you added or imported someone before they messaged you. You end up with two half-complete records and the history split between them. Merging combines them into one contact, so your team sees the whole picture in one place.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/NAHRUOufskU?start=129"
+  title="Merge duplicates"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+<Warning>
+A merge cannot be undone. The history cannot be split apart again, so open both contacts first and make sure they really are the same person. Two people can share a name.
+</Warning>
+
+## Merge from the contact list
+
+Use this for any two contacts, for example an Instagram contact and a WhatsApp contact you know are the same person.
+
+<Steps>
+  <Step title="Find both">
+    Go to **Salesbot → Contacts** and search or filter so both contacts are on the same page of the **List** tab.
+  </Step>
+  <Step title="Tick exactly two">
+    Tick the two rows. **Merge selected** appears in the selection bar only when exactly two contacts are ticked.
+  </Step>
+  <Step title="Confirm">
+    The dialog names the contact that is kept and the one that moves into it. Check it, then confirm.
+  </Step>
+</Steps>
+
+{/* SHOT: contacts/merge-selected.webp | /mixpost/<ws>/salesbot/contacts | The List tab with two rows for the same person ticked and Merge selected in the selection bar */}
+
+The contact listed first on the page is the one kept. To keep the other one, merge from its profile instead (below).
+
+## Merge from a profile
+
+When other contacts share a phone number or email with the one you are viewing, the profile shows a **Possible duplicates** panel.
+
+1. Open the profile of the contact you want to keep.
+2. In **Possible duplicates**, click **Merge** next to the other contact.
+3. Check the dialog and click **Merge into this profile**.
+
+## What happens to each record
+
+| | Kept contact | Duplicate |
+|---|---|---|
+| Channels | Gets the duplicate's channels as well as its own. | Moved to the kept contact. |
+| Conversations | Shows the conversations from both. | Moved to the kept contact. |
+| Notes and tags | Has the notes and tags from both. | Moved to the kept contact. |
+| Running flows | Carry on. | Stopped. |
+| The record | Stays, under its own name. | Deleted. |
+
+The deleted duplicate appears under **More contact actions → Recently deleted** for 30 days, marked as merged. Restoring it brings back only the bare contact record, not the conversations that moved.
+
+<Tip>
+To merge three records of one person, merge two, then merge the result with the third.
+</Tip>

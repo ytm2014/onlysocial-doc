@@ -1,0 +1,55 @@
+---
+title: "Connect DMs to the Inbox"
+description: "Bring your Facebook Page and Instagram messages and comments into the Inbox."
+icon: "plug"
+---
+
+Once your Facebook Page and Instagram account are connected to OnlySocial, their private messages and comments can arrive in the Inbox. Your team answers customers from one place, and the same messages can be handled by your flows and the AI agent.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/HoK0MxFdtZI?start=111"
+  title="Connect DMs to the Inbox"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+<Steps>
+  <Step title="Connect the profiles">
+    Connect the Facebook Page and the Instagram account you want messages from. See [Connect Facebook Pages](/profiles/facebook) and [Connect Instagram](/profiles/instagram).
+
+    During sign-in, allow every permission the network asks for. Posting and messaging use different permissions: if you untick the messaging ones, the profile can post but its messages never arrive.
+  </Step>
+  <Step title="Let Instagram share your messages">
+    In the Instagram app, open **Settings → Messages and story replies → Message controls** and turn on **Allow access to messages** under connected tools. Without it, Instagram does not pass DMs to any outside tool.
+  </Step>
+  <Step title="Send a test message">
+    From another account, send your Page or Instagram account a DM. It should appear in **Inbox** on the **DMs** tab within moments. Comments on your posts appear on the **Engagements** tab.
+  </Step>
+</Steps>
+
+## Salesbot on, or Inbox only
+
+Every connected Facebook Page and Instagram account can use the Inbox: you can read and answer its messages and comments by hand.
+
+If your plan limits how many profiles Salesbot runs on, the **Accounts** page shows a line per channel with how many profiles are active, and each profile shows **Salesbot on** or **Inbox only**:
+
+| Label | What works |
+|---|---|
+| **Salesbot on** | The Inbox, plus flows, the AI agent, broadcasts and sequences. |
+| **Inbox only** | You can reply in the Inbox, but automations, broadcasts and sequences do not send from this profile. It still posts as normal. |
+
+To change it, open the profile's **...** menu on **Accounts** and choose **Turn Salesbot on** or **Turn Salesbot off**. If the plan's limit for that channel is reached, switch another profile off first or add more with an add-on (see [Add-ons](/billing/add-ons)).
+
+{/* SHOT: inbox/salesbot-switch.webp | /mixpost/<ws>/accounts | The Accounts page with the per-channel Salesbot count at the top and one profile's ... menu open showing Turn Salesbot on */}
+
+## What to expect
+
+- New messages and comments arrive from the moment the profile is connected. Older conversations may not be brought in.
+- Messenger and Instagram give you 24 hours after the customer's last message to reply freely. The timer in each conversation shows the time left. See [Reply windows and WhatsApp templates](/inbox/reply-windows).
+- Replies you send from the Instagram or Messenger app also show in the thread. See [Inbox tour](/inbox/overview#replies-sent-from-the-instagram-or-messenger-app).
+
+<Accordion title="Messages do not arrive, but posting works">
+  The profile was connected without the messaging permissions. Reconnect it on **Accounts** and allow every permission (see [Reconnect a profile](/profiles/reconnect)). For Instagram, also check **Allow access to messages** in the Instagram app. More fixes are in [Messages not arriving](/troubleshooting/inbox).
+</Accordion>

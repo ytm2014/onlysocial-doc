@@ -1,0 +1,117 @@
+---
+title: "Create an automation"
+description: "Pick a source, choose what to post, write the caption, pick the profiles and the timing, then turn it on."
+icon: "wand-magic-sparkles"
+---
+
+Every automation is built in the same six steps: **Source**, **What to post**, **Caption**, **Destinations**, **When** and **Review**. A live preview on the right shows the post your settings make from the source's newest item, so you can see the result before anything goes out.
+
+## Start a new automation
+
+<Steps>
+  <Step title="Open Automations">
+    In the sidebar, open **Automations** and click **New automation**.
+  </Step>
+  <Step title="Choose a source">
+    The **Choose a source** page groups the sources: **Social profiles**, **Blogs and RSS**, **Podcasts** and **Ecommerce**. Click a group chip, or type in **Search sources** (the search also matches group names, so "rss" finds every blog card). Click the card you want.
+  </Step>
+</Steps>
+
+<Tip>
+  In a hurry? Open the **Templates** tab instead. Templates such as **Share your Instagram posts**, **Share every new blog post** or **Announce new podcast episodes** open the builder with the caption and timing filled in for that kind of source.
+</Tip>
+
+{/* SHOT: automations/choose-source.webp | /mixpost/<ws>/automations/new | The Choose a source page with the category chips (All, Social profiles, Blogs and RSS, Podcasts, Ecommerce) and the source cards */}
+
+## Step 1: Source
+
+Give the automation a **Name** your team will recognise, such as "Instagram to Facebook and LinkedIn".
+
+- **A social card** asks for the **Profile to read from**. Pick one of the workspace's connected profiles on that network. If you have many, type in **Search profiles**. A profile marked "Reconnect this profile so its posts can be read" must be reconnected first: see [Reconnect a profile](/profiles/reconnect).
+- **A blog, podcast or store card** asks for the **Address**. For blogs, the site's own address works: its feed is found for you.
+
+Click **Check**. OnlySocial reads the source without saving anything and shows its newest items, and the preview fills in. If the check fails, the message says why, for example "The address could not be read. Check it and try again."
+
+## Step 2: What to post
+
+- **Post these kinds of items**: tick the kinds you want. A social profile offers kinds such as **Text posts**, **Photo posts**, **Posts with several photos**, **Videos** and **Articles** (link posts); a feed offers **Articles** or **Podcast episodes**.
+- **Only items with one of these words**: leave it empty to post everything, or enter words separated by commas.
+- **Skip items with any of these words**: for example "giveaway, sponsored".
+- **Add the item's picture**: attaches the article's first picture, the video's thumbnail, or the picture of a link a social post shares. Photos and videos inside a social post are always attached.
+
+## Step 3: Caption
+
+The **Caption** box is a template. Click the pills to insert parts of the item:
+
+| Pill | Inserts |
+|---|---|
+| **Title** | `{{title}}`: the article, episode, video or pin title |
+| **Text** | `{{text}}`: the post's words, or the article's summary |
+| **Link** | `{{link}}`: the address of the original item |
+| **Author** | `{{author}}`: the author's name, when the source gives one |
+| **Its hashtags** | `{{hashtags}}`: the hashtags the item already has |
+
+Long text is shortened to fit each network, and the title and link are kept whole. If the text already contains the link, the link is not added twice.
+
+Below the caption:
+
+- **The item's own hashtags**: **Keep them** or **Remove them**.
+- **Add these hashtags**: hashtags added to every post, for example `#marlowandco`.
+- **First comment**: optional. It is posted as the first comment on Facebook Pages, Instagram, LinkedIn and YouTube; other networks get the post without it. The line under the box says which of your chosen profiles take it. See [First comment](/posts/first-comment).
+- **Write captions with AI**: shown when your plan includes AI. Turn it on, write an **AI prompt** (for example "Write a friendly two-line caption with one emoji"), and each item gets its own caption, using your workspace's AI credits. The template you wrote is used as the **Fallback caption** when a caption cannot be generated. See [AI credits](/ai/credits).
+
+## Step 4: Destinations
+
+Tick every profile the post should go to. Each new item becomes one post on every profile you choose.
+
+- **Search profiles** filters by name, handle or network.
+- If you use [account groups](/profiles/groups), click a group chip to add all its profiles at once; click it again to remove them. The group is copied when you click, so editing the group later does not change the automation.
+- **Select all** (or **Select the N shown** while searching) and **Clear** sit on the same row.
+- For a Pinterest profile, choose a **Board**.
+
+The profile you read from is never offered as a destination.
+
+## Step 5: When
+
+Under **When a new item appears**, choose:
+
+| Option | What happens |
+|---|---|
+| **Publish straight away** | The post is scheduled about two minutes after the item is found. |
+| **Publish after a delay** | Enter the minutes, from 2 up to 10,080 (seven days). |
+| **Add to the queue** | The post takes the next free slot in your [posting queue](/posts/queue). |
+| **Save as a draft** | The post waits in Posts as a draft for you to finish and schedule. |
+
+Then:
+
+- **Send for approval first**: each post waits until someone who can approve posts approves it. Members whose posts always need approval send them for approval anyway, as they do from the composer. See [Send posts for approval](/posts/approvals).
+- **At most this many posts a day**: 1 to 50 (10 to start with). Items over the limit wait and go out once there is room.
+- **Minutes between posts**: the smallest gap between two posts from this automation (10 to start with).
+- **When it is first turned on, also post the latest**: up to 10 items already on the source. Choose **Add them to the queue** or **Save them as drafts**; they never go out straight away. Leave it at 0 to share only what appears from now on.
+
+## Step 6: Review
+
+Review lists the source, what is posted, every destination with its network (and its board, and "with the first comment" where it applies) and the timing. Then choose:
+
+- **Turn on**: the automation starts. Its first check runs within a minute. Nothing already on the source is posted, apart from the latest items you asked for in step 5.
+- **Save as draft**: nothing runs until you turn it on from the list.
+
+{/* SHOT: automations/builder-review.webp | /mixpost/<ws>/automations/new/instagram | The builder on the Review step for an Instagram source with three destinations listed with their network icons, and the preview panel on the right */}
+
+## Change, pause or remove an automation
+
+On the **My automations** tab, the **On** switch pauses or turns on a row. The row's menu has **Open**, **Edit**, **Check now**, **Duplicate** and **Delete**.
+
+- **Edit** reopens the builder. Changes apply to items found from then on.
+- **Check now** checks the source within the next minute instead of waiting for the next round.
+- **Duplicate** saves a copy as a draft, handy for the same source with other profiles.
+- **Delete** stops the automation and removes it. Posts it already made stay in Posts.
+
+When you turn a paused automation back on, OnlySocial asks what to do with the posts that appeared while it was paused:
+
+- **Skip them**: only posts that appear from now on are shared.
+- **Catch up**: the newest 10 of them are shared too, spaced out by the gap you set between posts.
+
+<Note>
+  If OnlySocial cannot read the source several times in a row, or a destination needs reconnecting, the automation shows **Needs attention**. Its admins get a notification and an email (at most once a day). Fix the cause, and the next good check sets it back to **Active**. See [History and retries](/automations/history#when-an-automation-needs-attention).
+</Note>

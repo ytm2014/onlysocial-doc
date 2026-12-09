@@ -1,0 +1,97 @@
+---
+title: "Connect Instagram"
+description: "Connect an Instagram Business or Creator account through Facebook or with Instagram login, and turn on message access."
+icon: "instagram"
+---
+
+A connected Instagram account lets you schedule posts, Reels and Stories from OnlySocial and answer
+your Instagram DMs and comments in the [Inbox](/inbox/overview). There are two ways to connect,
+depending on whether the account is linked to a Facebook Page.
+
+Watch it: the Instagram part starts at 1:18.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/KgHWqSbnJHw?start=78"
+  title="Connect Instagram"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Before you start
+
+The account must be a **Business** or **Creator** account. Instagram does not let apps post to
+personal accounts. You can switch for free in the Instagram app under your account settings
+(look for **Account type and tools**); your followers and posts stay the same.
+
+## Choose how to connect
+
+The **Connect account** dialog has two Instagram tiles:
+
+| Tile | Pick it when | You sign in with |
+|---|---|---|
+| **Instagram**, marked **via Facebook** | The account is linked to a Facebook Page you manage. | Facebook |
+| **Instagram**, marked **Direct login** | There is no Facebook Page, or you would rather not use one. | Instagram |
+
+Both let you post and both bring your DMs into the Inbox.
+
+{/* SHOT: profiles/instagram-tiles.webp | /os/<workspace>/accounts | the Connect account dialog with both Instagram tiles (via Facebook and Direct login) highlighted */}
+
+## Connect the account
+
+<Steps>
+  <Step title="Open the Connect account dialog">
+    Go to **Accounts** and click **Connect account**.
+  </Step>
+  <Step title="Pick an Instagram tile">
+    Click **Instagram** (**via Facebook**) or **Instagram** (**Direct login**).
+  </Step>
+  <Step title="Sign in and approve">
+    Sign in to Facebook or Instagram and allow every permission it asks for.
+  </Step>
+  <Step title="Choose the account">
+    Tick the Instagram account to add and click **Finish Connection** if OnlySocial asks.
+  </Step>
+</Steps>
+
+The account then shows on the **Accounts** page and in **Select accounts** in the post editor.
+
+## Allow access to messages
+
+For DMs to reach your Inbox and for [flows](/flows/basics) to reply, Instagram must allow connected
+apps to read your messages. If it does not, replies fail with an error such as
+`(#200) The account owner has disabled access to Instagram direct messages`.
+
+<Steps>
+  <Step title="Open your Instagram settings">
+    In the Instagram app, go to your profile, tap the menu at the top right and open
+    **Settings and activity**.
+  </Step>
+  <Step title="Find the message controls">
+    Open **Messages and story replies**, then **Message controls**.
+  </Step>
+  <Step title="Turn on access">
+    Under connected tools, switch on **Allow access to messages**.
+  </Step>
+</Steps>
+
+{/* TODO(verify): Instagram's current menu labels for "Allow access to messages"; Instagram renames these screens from time to time. */}
+
+<Accordion title="The account does not appear in the list">
+  - Using **via Facebook**? Check the Instagram account is linked to the Page in your Facebook Page
+    settings or Meta Business Suite, and that you are an admin of that Page. Then connect again.
+  - Check the account is a Business or Creator account.
+  - Signed in with the wrong account? Sign out of Facebook or Instagram in your browser and try again.
+</Accordion>
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Connect Threads" icon="at" href="/profiles/threads">
+    Threads signs in with your Instagram login.
+  </Card>
+  <Card title="Comment-to-DM" icon="comment-dots" href="/flows/comment-to-dm">
+    Reply to comments with a private message automatically.
+  </Card>
+</Columns>

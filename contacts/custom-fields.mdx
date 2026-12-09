@@ -1,0 +1,66 @@
+---
+title: "Custom fields"
+description: "Store extra details on contacts, such as a city, a birthday or an order number."
+icon: "list-check"
+---
+
+Every contact comes with basic details such as name and phone number. Custom fields store anything else that matters to your business, such as a city, a birthday, a customer number or a preferred branch. Once saved, you can use the value to personalize messages and to group contacts.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/NAHRUOufskU?start=90"
+  title="Custom fields"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Create a field
+
+Workspace admins define the fields once for the whole workspace.
+
+<Steps>
+  <Step title="Open workspace settings">
+    Go to **Settings → Workspace** and scroll to **Custom fields**.
+  </Step>
+  <Step title="Name the field">
+    Type a name, for example *City* or *Order number* (up to 60 characters).
+  </Step>
+  <Step title="Pick a type">
+    Choose **Text**, **Number**, **Email**, **Phone** or **Date**.
+  </Step>
+  <Step title="Add it">
+    Click **Add**.
+  </Step>
+</Steps>
+
+{/* SHOT: contacts/custom-fields.webp | /mixpost/<ws>/settings (Settings → Workspace) | The Custom fields section of workspace settings with a few fields (City: Text, Birthday: Date) and the name, type and Add controls */}
+
+| Type | Use it for |
+|---|---|
+| **Text** | Words, such as a city, a product or a short answer. |
+| **Number** | Amounts and counts, such as party size or loyalty points. |
+| **Email** | An extra email address, such as a work email. |
+| **Phone** | A second phone number. |
+| **Date** | Dates, such as a birthday or a renewal date. |
+
+<Tip>
+Pick the type carefully. A date saved as **Text** cannot be compared as a date later, and segment rules such as "is greater than" read the value as a number.
+</Tip>
+
+To delete a field, click the bin next to it. Flows stop filling it in, but values already stored on contacts are kept. **Export** and **Import CSV** under the list copy your fields to another workspace.
+
+## Fill in a value
+
+| Source | How |
+|---|---|
+| By hand | Edit the contact, click **Add field**, and enter the field name and value. Use exactly the same name as the workspace field: *company* and *Company* are stored as two different fields. |
+| Flows | A question step in a flow can save the customer's answer into a custom field. See [Collect details](/flows/collect-details). |
+| CSV import | The `custom_fields` column. See [Import contacts](/contacts/import). |
+
+## Where values show up
+
+- On the contact's profile and in the Inbox contact panel, for every field with a value.
+- In [segments](/contacts/segments), with a **Custom field** condition such as "is", "contains" or "is empty".
+- In messages and flows, as a personalized value that changes for each contact.
+- In the contact export.

@@ -1,0 +1,82 @@
+---
+title: "Bulk posting from a spreadsheet"
+description: "Plan weeks of posts in a spreadsheet (Excel, Google Sheets or any CSV) and schedule them all in one upload."
+icon: "table"
+---
+
+Bulk Posts lets you plan many posts in a spreadsheet and schedule them in one go, instead of building each one in the editor. It suits regular content such as daily tips or a month of product posts, and teams who already plan in Excel or Google Sheets.
+
+Open it from the sidebar: **Posts** → **Bulk Posts**.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/2tiUnEdskZQ?start=22"
+  title="Bulk posting from a spreadsheet"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## 1. Copy the template
+
+On the **Bulk Posts** page, click **Click to open CSV template**. It opens a Google Sheets template: make a copy in your own Google Drive, or download it to fill in with Excel or Numbers.
+
+## 2. Fill in one post per row
+
+Keep the first row as the column names. The columns are read by their position, so keep them in this order and leave an optional column empty rather than deleting it.
+
+| # | Column | What to put |
+|---|---|---|
+| 1 | Text | The post text. |
+| 2 to 6 | Year, Month, Day, Hour, Minute | When to publish, as numbers in your own timezone. `2027`, `3`, `15`, `9`, `30` means 15 March 2027 at 9:30. |
+| 7 | Post type | `post`, `reel`, `story` or `livestream`. Leave it empty to use the type you pick on the page. |
+| 8 | Media URL | Optional. A public link to one image or video. |
+| 9 | Repeat count | Optional. How many more times the post repeats. |
+| 10 | Repeat every | Optional. `daily`, `weekly` or `yearly`. |
+| 11 | Pinterest title | Only for Pinterest. |
+| 12 | Pinterest link | Only for Pinterest. |
+| 13 | YouTube title | Only for YouTube. |
+| 14 | First comment | Optional. Posted as the first comment where the network has one. See [First comment](/posts/first-comment). |
+
+{/* TODO(verify): "monthly" in Repeat every is read as 365 days on the Bulk Posts page; confirm before documenting it. */}
+
+<Warning>
+  Every date must be in the future, and the media link must open in a browser without signing in. A private Google Drive or Dropbox link does not work: use a link anyone can open, or upload the file somewhere public first.
+</Warning>
+
+## 3. Pick the profiles and options
+
+1. Pick the profiles to post to. Search by name, or pick an [account group](/profiles/groups) to add all its profiles at once.
+2. Set the network options you need, such as a Pinterest board or the TikTok settings. They apply to every row. A column in your file (post type, Pinterest title and link, YouTube title) wins for its own row.
+3. Add labels if you use them.
+
+{/* SHOT: automations/bulk-posts.webp | /mixpost/<ws>/posts/create_multiple_posts | The Bulk Posts page with three profiles ticked, the upload box with a CSV file selected, the "Click to open CSV template" link and the Schedule Posts button */}
+
+## 4. Upload and schedule
+
+1. Save your sheet as **CSV**. In Google Sheets: **File → Download → Comma Separated Values (.csv)**. In Excel: **File → Save As → CSV (Comma delimited)**.
+2. Drop the file in the upload box, or click **Browse**.
+3. Click **Schedule Posts**.
+
+Each row becomes one post on every profile you picked. Images and videos are copied into your media library first, so the posts appear in [Calendar](/calendar/overview) and on the **Scheduled** tab of Posts over the next few minutes. You get a notification when the whole batch is in. Open any of them to change it like a normal post.
+
+## If the upload is refused
+
+<AccordionGroup>
+  <Accordion title="The page says a date is in the past">
+    One row has a date and time that has already passed in your timezone. Your timezone is set under your profile's preferences: see [Language, timezone and week start](/account/preferences). Fix the row and upload the file again.
+  </Accordion>
+  <Accordion title="Invalid post type">
+    Column 7 holds something other than `post`, `reel`, `story` or `livestream`. Leave it empty to use the page's choice.
+  </Accordion>
+  <Accordion title="A post went out without its picture">
+    The media link could not be downloaded, or it does not end in a known image or video file type (such as `.jpg`, `.png` or `.mp4`). Open the link in a private browser window to check it.
+  </Accordion>
+  <Accordion title="The columns are shifted">
+    A column was deleted or moved, so the text is read as a date or the other way round. Start from a fresh copy of the template and paste your rows into it.
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Want new posts to go out by themselves whenever you publish somewhere else, instead of planning them in a sheet? Use an automation: see [What Automations do](/automations/overview).
+</Tip>

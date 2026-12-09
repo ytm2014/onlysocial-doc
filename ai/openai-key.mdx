@@ -1,0 +1,54 @@
+---
+title: "Use your own OpenAI key"
+description: "Connect your own OpenAI, Claude, Gemini or DeepSeek key so AI replies run on your account instead of your AI credits."
+icon: "key"
+---
+
+Your plan includes AI credits for OnlySocial's shared AI. If you send a lot of AI replies, or want the usage billed to your own account, connect your own OpenAI API key instead. AI replies then run on your OpenAI account, OpenAI bills you directly, and they no longer use your AI credits.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/TbSXTW5ekQU?start=54"
+  title="Use your own OpenAI key"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Connect your key
+
+<Steps>
+  <Step title="Create a key at OpenAI">
+    Sign in to your OpenAI account and create a new API key. Copy it straight away: OpenAI shows the full key only once.
+  </Step>
+  <Step title="Open the OpenAI integration">
+    In OnlySocial, open **Integrations**, go to the **AI** tab and find **OpenAI**. Click **Connect**.
+  </Step>
+  <Step title="Paste and save">
+    Paste your key and save. The card shows **Connected**; click **Manage** later to change or remove the key.
+  </Step>
+</Steps>
+
+{/* SHOT: ai/openai-integration.webp | Integrations → AI tab | The Integrations page on the AI tab with the OpenAI card showing Connected and the Manage link; key value hidden */}
+
+**Claude**, **Google Gemini** and **DeepSeek** can be connected the same way, from the same **AI** tab.
+
+{/* TODO(verify): exact card names for Claude, Gemini and DeepSeek on the Integrations AI tab */}
+
+## What changes
+
+- **AI Reply** steps run on your key. On the step's **Configuration** tab you can pick the provider and model. Without a key, the tab says the step runs on the platform's shared AI.
+- AI that runs on your own key is free in OnlySocial: it does not use your [AI credits](/ai/credits), and the shared AI's limits (such as on voice-note length) do not apply.
+- With your own OpenAI or Gemini key, your [AI Knowledge](/ai/knowledge) can be stored on your account, so the shared AI's knowledge storage limit no longer applies.
+
+{/* TODO(verify): whether AI Assist in the post editor also runs on the workspace's own key, or always on the shared AI and credits */}
+
+<Note>Most plans let you use your own key. If yours does not, AI steps keep running on the shared AI and your credits.</Note>
+
+## Keep it working
+
+- If you delete or replace the key at OpenAI, open the card with **Manage** and paste the new one.
+- Keep funds on your OpenAI account. OpenAI stops answering requests from a key whose account has run out of credit.
+- If you remove the key, AI goes back to the shared AI and uses your AI credits again.
+
+<Warning>Keep your key private: anyone with it can spend on your OpenAI account. Set a monthly spending limit in your OpenAI account settings.</Warning>

@@ -1,0 +1,54 @@
+---
+title: "n8n"
+description: "Use the OnlySocial node in n8n to create posts, contacts and more from your workflows, without code."
+icon: "diagram-project"
+---
+
+n8n is a workflow tool that connects hundreds of apps. The OnlySocial node lets your n8n workflows work with OnlySocial without writing code: for example, create a post when a new product is added to your shop, or add a contact when someone fills in a form on your website.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/G6QQKiddmEg?start=94"
+  title="n8n"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## 1. Create an API key
+
+In OnlySocial, go to **Configuration → Integrations → REST API** and click **Create API key**. Choose **This workspace only**, tick the permissions the workflow needs (for example reading accounts and creating posts), and copy the key. It is shown only once.
+
+Keep the key somewhere safe: anyone who has it can act in your workspace with the permissions you ticked. Create it from an admin account that will stay in the workspace, because the key stops working if its creator leaves. See [Authentication](/authentication) for the details.
+
+## 2. Install the node
+
+In n8n, open the nodes panel and search for **OnlySocial**. If it is not there, install it once:
+
+1. Go to **Settings → Community Nodes** and click **Install**.
+2. Enter `n8n-nodes-onlysocial` as the package name.
+3. Confirm. The OnlySocial node is added to your n8n.
+
+## 3. Use it in a workflow
+
+<Steps>
+  <Step title="Add the node">
+    Add the OnlySocial node to a workflow.
+  </Step>
+  <Step title="Add your key">
+    Create a new credential and paste your API key. Every OnlySocial node in your workflows can reuse it.
+  </Step>
+  <Step title="Pick an action and test">
+    Choose an action, such as creating a post or a contact, and run the workflow once by hand. Check the result in OnlySocial before you switch the workflow on.
+  </Step>
+</Steps>
+
+{/* SHOT: integrations/n8n-key.webp | Configuration → Integrations → REST API | The Create API key dialog with This workspace only selected and a few publishing permissions ticked */}
+
+## What the node can do
+
+The node's actions follow the OnlySocial API. For every action and its fields, see the [API introduction](/api/introduction).
+
+<Tip>
+  Want n8n to react when something happens in OnlySocial, such as a post being published or a new message? Point an OnlySocial webhook at an n8n **Webhook** node. See [Webhooks](/webhooks/overview).
+</Tip>

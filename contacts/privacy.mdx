@@ -1,0 +1,61 @@
+---
+title: "Export or delete a contact's data"
+description: "Answer privacy requests: download everything held about a person, or erase them for good."
+icon: "user-shield"
+---
+
+Privacy laws such as the GDPR give people the right to ask for a copy of the data a business holds about them, and to ask for it to be deleted. You can answer both kinds of request from the contact's profile in a few clicks.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/IK1uKmPa7fg?start=113"
+  title="Export or delete a contact's data"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+<Tip>
+Before you send or erase anything, make sure the request really comes from that person, for example by replying on the channel they normally use with you.
+</Tip>
+
+## Download a person's data
+
+<Steps>
+  <Step title="Open the profile">
+    Go to **Salesbot → Contacts** and click the person's name.
+  </Step>
+  <Step title="Download">
+    In the **Privacy** panel, click **Download all data**. A ZIP file downloads.
+  </Step>
+  <Step title="Send it securely">
+    Check the files and send them to the person by a secure method. The ZIP contains personal data, so do not post it anywhere public or leave it in a shared folder.
+  </Step>
+</Steps>
+
+{/* SHOT: contacts/privacy.webp | /mixpost/<ws>/salesbot/contacts/<id> | The Privacy panel on Priya Nair's profile with the Download all data button and the Consent history list */}
+
+The ZIP has one file per kind of record (profile, channels, messages and more) and a README that explains each one. Media files are listed with their links rather than included. Each download is recorded on the contact's **Activity** tab.
+
+Below the button, **Consent history** lists each time the person agreed to or withdrew from messages, and where it came from.
+
+## Delete or erase a contact
+
+Open **More contact actions** (**...**) at the top of the profile.
+
+| Option | What it does | Use it when |
+|---|---|---|
+| **Delete contact** | Removes the contact and their conversations from your workspace. An admin can restore them from **Recently deleted** for 30 days. | You are tidying your list, for example removing a test contact. |
+| **Erase permanently** | Removes the contact and every recovery copy for good. Admins only. | The person has asked you to delete their data. |
+
+{/* SHOT: contacts/erase.webp | /mixpost/<ws>/salesbot/contacts/<id> | The More contact actions menu on a profile with Delete contact and Erase permanently */}
+
+<Warning>
+**Erase permanently** cannot be undone. Download the person's data first if you need to give them a copy.
+</Warning>
+
+To erase a contact you already deleted, open **More contact actions → Recently deleted** on the contact list and click **Erase permanently** on their row.
+
+## Good to know
+
+Erasing a contact in OnlySocial does not delete messages stored by the networks themselves. WhatsApp, Instagram and the others keep their own copy of the conversation, which you cannot remove from here.

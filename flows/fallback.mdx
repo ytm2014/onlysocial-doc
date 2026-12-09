@@ -1,0 +1,52 @@
+---
+title: "Fallback reply"
+description: "Answer every message that no flow handles, so nobody is left without a response."
+icon: "life-ring"
+---
+
+Your flows answer messages that match their triggers. But customers write all sorts of things. A fallback reply (called **Default reply** in the app) answers any message that no flow handles, so nobody is left waiting in silence. It is a good place to say when your team will get back to them.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/4rHjMKN3R3I?start=119"
+  title="Fallback reply"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Turn on the default reply
+
+<Steps>
+  <Step title="Open Channel settings">
+    Go to **Salesbot → More → Channel settings** and pick the profile at the top.
+  </Step>
+  <Step title="Open Advanced">
+    Open **Advanced** and turn on the **Default reply**.
+  </Step>
+  <Step title="Write the message and save">
+    Write the message, for example your opening hours and when a person will reply. Click **Save changes**.
+  </Step>
+</Steps>
+
+{/* SHOT: flows/default-reply.webp | Salesbot → More → Channel settings | The Advanced section of Channel settings for a Facebook Page with Default reply turned on and a sample message */}
+
+The default reply is set per profile. If you use several channels, such as WhatsApp and Instagram, set it on each one.
+
+## Write a helpful fallback
+
+- Confirm the message arrived.
+- Say when a person will reply, for example "We reply within two hours, Monday to Friday, 9:00 to 17:00".
+- Point to the keywords your flows answer, such as "Reply MENU to see our options", so people can help themselves.
+
+## Who answers a message?
+
+| Situation | What happens |
+|---|---|
+| A flow's trigger matches the message | The flow runs. |
+| No flow matches and the AI is set to reply | The AI answers. |
+| No flow matches and no AI reply is set up | The default reply is sent. |
+
+{/* TODO(verify): whether an AI step on an all-messages flow is what takes precedence over the Default reply, or a separate workspace AI auto-reply setting */}
+
+<Tip>Want a smarter fallback? Use the [AI agent](/ai/agent) to answer from your business knowledge, and keep the default reply as the safety net.</Tip>

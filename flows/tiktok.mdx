@@ -1,0 +1,77 @@
+---
+title: "TikTok messages and comments"
+description: "Set TikTok's automatic messages, and send one direct message to people TikTok marks as high-intent commenters."
+icon: "tiktok"
+---
+
+A TikTok Business account connected to OnlySocial can answer messages with flows like any other channel. On top of that, TikTok offers two things of its own: automatic messages that TikTok sends for you (a new-follower message, a welcome message and suggested questions), and Comment-to-Message, which lets a flow send one direct message to someone whose comment TikTok marks as high intent.
+
+<Note>Both need a TikTok **Business** account connected to OnlySocial. A personal account cannot use them; switch it to a Business account in the TikTok app, then reconnect it. See [Connect TikTok](/profiles/tiktok).</Note>
+
+## Automatic messages
+
+These messages live in TikTok's own settings; OnlySocial reads them from TikTok each time you open the page and saves your changes straight to TikTok.
+
+<Steps>
+  <Step title="Open the TikTok settings">
+    Go to **Salesbot → More → Channel settings** and pick your TikTok account at the top. The **TikTok automatic messages** section appears.
+  </Step>
+  <Step title="Set the parts you want">
+    Each panel has its own switch and its own **Save** button (see the table below).
+  </Step>
+  <Step title="Wait for TikTok's review">
+    TikTok reviews each message before it is used, usually within a few seconds to a few hours. Each panel shows **In review**, **Approved** or **Rejected**. While a message is in review you cannot change it.
+  </Step>
+</Steps>
+
+{/* SHOT: flows/tiktok-auto-messages.webp | Salesbot → More → Channel settings, TikTok account | The TikTok automatic messages section: New follower message with a Quick reply button, Welcome message, and Suggested questions with two questions; status badges visible */}
+
+| Panel | What TikTok does | Limits |
+|---|---|---|
+| **New follower message** | Sends a greeting to people who start following you. It goes out to new followers once a day, so it may arrive a little later. | Up to 500 characters. Click **Insert follower's name** to add their name (it appears as `{s_nickname}`). Optional **Button**: a **Quick reply** they tap to send you a text, or a **Quick action** such as **Shop** or **Join group**, as your account allows. |
+| **Welcome message** | Sends a message when someone opens a chat with you for the first time. | Up to 250 characters. Leave it empty to use TikTok's default welcome text. |
+| **Suggested questions** | Shows up to three questions when someone opens a chat. When they tap one, TikTok sends your answer. | Question up to 80 characters, answer up to 200. |
+
+<Note>TikTok does not tell OnlySocial when someone follows you, so the new-follower message cannot start a flow. When a follower replies, the reply arrives in your Inbox like any other TikTok message, and your TikTok message flows can answer it.</Note>
+
+TikTok decides which accounts may use automatic messages: a Verified Business Account, or an account with Advanced Access (for the new-follower message, one that has also run TikTok Messaging Ads in the last 7 days). If your account is not eligible, the page says so instead of showing an error.
+
+## Comment-to-Message for high-intent comments
+
+TikTok marks some comments on your videos as high intent, for example someone asking about price or how to buy. For those comments, TikTok allows **one** direct message to the commenter, even if they have never messaged you. A flow on the **High-intent comments** trigger sends it.
+
+<Steps>
+  <Step title="Start the flow">
+    Go to **Salesbot → Flows**, click **New flow** and pick your TikTok account. The **Comment-to-DM flow** template comes first under **Recommended for** TikTok; use it, or click **Start blank** and choose the **High-intent comments** trigger.
+  </Step>
+  <Step title="Filter by words (optional)">
+    Click the trigger to add keywords if you only want to answer some high-intent comments. There is no post picker: the trigger covers all your videos.
+  </Step>
+  <Step title="Write the one message">
+    Add a single **Send message** step with your text, for example a link to the product. Use `{{post_url}}` to point back to the video (see [Comment to DM](/flows/comment-to-dm)).
+  </Step>
+  <Step title="Publish">
+    Click **Publish**. OnlySocial then asks TikTok to turn on Comment-to-Message for that account.
+  </Step>
+</Steps>
+
+{/* SHOT: flows/tiktok-high-intent.webp | the flow builder, TikTok profile | A High-intent comments trigger with its hint text visible, connected to one Send Message step with a product link */}
+
+TikTok's rules for this message:
+
+- **One text message per comment, within 48 hours** of the comment. TikTok messages have no buttons.
+- Only comments on the video itself count, not replies to other comments.
+- **Use one message step.** A second message step fails unless the customer has already written back.
+- There is no public reply step on this trigger.
+- If the commenter already has an open conversation with you, the message goes into that conversation as a normal message.
+
+Comment-to-Message is available to TikTok accounts registered in the US, Vietnam, Indonesia or Thailand that are a Verified Business Account (or have Advanced Access), with message requests allowed in the TikTok app. If TikTok refuses, the account's card on the Accounts page tells you why, or asks you to reconnect the account and allow every permission.
+
+In the Inbox, high-intent comments carry a **High intent** badge, so your team can spot them too.
+
+## Other TikTok flows
+
+- **TikTok message** starts a flow when someone sends you a direct message. Messages are text and images only.
+- **Video comments** starts a flow on comments under your videos, for example to post a public reply with the **Reply to comments with AI** template.
+
+<Tip>If a TikTok flow fails, open its **Analytics** tab: failed runs say in plain words why TikTok refused, for example a personal account or a missing permission. See [Runs and errors](/flows/runs).</Tip>

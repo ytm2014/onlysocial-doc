@@ -1,0 +1,71 @@
+---
+title: "Share the calendar with clients"
+description: "Send a client a link to your planned posts. They see the calendar without an account, leave comments, and can approve or reject posts."
+icon: "share-nodes"
+---
+
+A shared calendar is a link to your planned posts. Send it to a client or a manager so they can see what is going out and when, without an OnlySocial account. If you allow it, they can also approve or reject posts from the link, and every decision shows in the post's Activity with their name.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/u31F3bg-rIc?start=55"
+  title="Share the calendar with clients"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Set up a shared calendar
+
+<Steps>
+  <Step title="Start a new setup">
+    Open **Calendar**, click **Shared Calendar**, then **Create Shared Calendar Setup**.
+  </Step>
+  <Step title="Name it">
+    Fill in **Shared calendar name**. Only your team sees it, so something like "Marlow & Co. December" works well.
+  </Step>
+  <Step title="Pick the dates">
+    Set the **Start Date** and **End Date**: the first and last days the client will see.
+  </Step>
+  <Step title="Pick the profiles and labels">
+    Under **Filter by Profile**, choose the profiles whose posts to show. A client should only see their own profiles. Optionally, use **Filter Posts by Tags** to show only posts with certain [labels](/posts/labels), such as one campaign.
+  </Step>
+  <Step title="Decide whether they can approve">
+    Under **Enable/Disable Post Approval**, choose **Allowed** if the client must sign off on posts, or **Not allowed** if they only need to see the plan.
+  </Step>
+  <Step title="Set an expiry date">
+    Pick a **Shared calendar expiration date**, for example the end of the campaign. After that date the link stops working.
+  </Step>
+</Steps>
+
+{/* SHOT: calendar/shared-setup.webp | Calendar → Shared Calendar → Create Shared Calendar Setup | The setup form with a name, start and end dates, two profiles under Filter by Profile, Post Approval set to Allowed and an expiration date */}
+
+## Share the link
+
+In the list of shared calendars, click **Enable Link Sharing**, then **Copy link** and send it to your client by email or chat.
+
+From the same list you can switch approval on or off later (**Enable Post Approval** / **Disable Post Approval**), turn the link off with **Disable Link Sharing**, or delete the setup.
+
+<Warning>
+  Anyone with the link can see the posts in it until it expires or you turn link sharing off. Send it only to the people who should see the plan.
+</Warning>
+
+## What your client can do
+
+The link opens a read-only calendar with the posts that match your setup. Your client cannot change any post. For each post they can:
+
+- **Leave a comment:** type their name under **Your name**, write a note, and click **Send comment**. It appears in the post's **Activity**, and your team is notified.
+- **Approve Post** or **Reject Post**, when you allowed approval and the post is waiting for approval. A post scheduled in the past cannot be approved or rejected.
+
+To ask a client for approval, schedule the post with **Post must be approved before it can be published** ticked. See [Send posts for approval](/posts/approvals).
+
+{/* SHOT: calendar/shared-client-view.webp | the shared calendar link, a post opened | A post waiting for approval with the Leave a comment box (Your name, note) and the Reject Post and Approve Post buttons */}
+
+## See the client's decision
+
+Every decision from the link is recorded in the post's **Activity** with the name the client typed, for example "Priya Nair rejected this post". A client who left the name empty shows as "A client".
+
+If the client typed a note and then clicked **Approve Post** or **Reject Post** without sending it first, the note is not lost: it is saved as their comment, just before the decision. The reject dialog also has fields for their name and a note, so they can say why.
+
+- **Approved:** the post is scheduled and goes out at its time.
+- **Rejected:** the post does not publish. Read the client's note in **Activity**, edit the post, and schedule it again. Tick the approval box again if the client should check the new version.

@@ -1,0 +1,92 @@
+---
+title: "Connect Facebook Pages"
+description: "Connect the Facebook Pages you manage to schedule posts and answer Messenger in your Inbox."
+icon: "facebook"
+---
+
+A connected Facebook Page lets you schedule posts to it from OnlySocial and answer its Messenger
+conversations and comments in your [Inbox](/inbox/overview). You can connect several Pages in one
+go, up to the number your plan allows.
+
+Watch it: the Facebook part starts at 0:42.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/KgHWqSbnJHw?start=42"
+  title="Connect Facebook Pages"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Before you start
+
+- You must be an **admin** of the Page in Facebook.
+- Know which Facebook account manages the Page: that is the one you sign in with.
+- Only **Pages** can be connected. Personal Facebook profiles cannot.
+
+## Connect your Pages
+
+<Steps>
+  <Step title="Open the Connect account dialog">
+    Go to **Accounts** and click **Connect account**.
+  </Step>
+  <Step title="Choose Facebook">
+    Click the **Facebook** tile (the one marked **Page**).
+  </Step>
+  <Step title="Pick your Pages on Facebook">
+    Sign in to Facebook if asked, then tick every Page you want OnlySocial to manage.
+  </Step>
+  <Step title="Approve the permissions">
+    Leave every permission switched on and continue.
+  </Step>
+  <Step title="Choose which Pages to add">
+    Back in OnlySocial, tick the Pages to connect and click **Finish Connection**.
+  </Step>
+</Steps>
+
+{/* SHOT: profiles/facebook-tile.webp | /os/<workspace>/accounts | the Connect account dialog with the Facebook (Page) tile highlighted */}
+
+{/* SHOT: profiles/facebook-choose-pages.webp | the Account Entities page after the Facebook sign-in | two sample Pages ticked and the Finish Connection button */}
+
+The Pages now show on the **Accounts** page and in **Select accounts** in the post editor.
+
+<Warning>
+  Facebook asks you to approve a list of permissions, such as publishing posts and reading messages.
+  Each one lets OnlySocial do one job. If you switch some off, posts to that Page can fail or its
+  messages may never reach your Inbox.
+</Warning>
+
+## Add a Page later
+
+Made a new Page, or skipped one the first time? Go through the steps again and tick the new Page
+on Facebook. Facebook only shares the Pages you tick, so keep your existing Pages ticked as well.
+
+## Pages managed by another Facebook account
+
+OnlySocial only sees the Pages of the Facebook account you sign in with. If some of your Pages are
+managed by a different Facebook account (a client's, for example):
+
+1. Sign out of Facebook in your browser, or open facebook.com and switch to the other account.
+2. In OnlySocial, connect again with **Facebook** and sign in as that account.
+3. Tick its Pages and finish the connection.
+
+Pages from both accounts then sit side by side in the same workspace. To have a client connect their
+own Pages without sharing a login, send them a [client invite](/profiles/client-connect).
+
+<Accordion title="A Page is missing from the list">
+  - Check in Facebook that you are an admin of the Page, not an editor or moderator.
+  - Make sure you ticked the Page on Facebook's own screen during sign-in.
+  - Check you signed in with the Facebook account that manages it.
+</Accordion>
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Connect Instagram" icon="instagram" href="/profiles/instagram">
+    Instagram accounts linked to your Pages connect next.
+  </Card>
+  <Card title="Create and schedule a post" icon="pen-to-square" href="/posts/create">
+    Post to your new Page.
+  </Card>
+</Columns>

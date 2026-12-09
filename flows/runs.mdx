@@ -1,0 +1,50 @@
+---
+title: "Runs and errors"
+description: "See how your flows perform, find failed runs, and fix the usual reasons a flow did not answer."
+icon: "chart-line"
+---
+
+Once a flow is live, you want to know it works: how many people went through it, whether messages were sent, and why a customer says they never got a reply. OnlySocial shows this in two places: the **Analytics** tab of each flow, and the **Activity** log for everything.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/i-42pduIwbs?start=20"
+  title="Runs and errors"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## One flow
+
+Open the flow and click the **Analytics** tab. You see its runs, **Completion rate**, **Messages sent**, who is **Active now**, failed runs and **Recent activity**.
+
+{/* SHOT: flows/flow-analytics.webp | the flow builder, Analytics tab | A flow's Analytics tab with runs, completion rate, messages sent, active now, and a failed run in recent activity */}
+
+- **A low completion rate** means people stop part way. Look at the step where they drop off: a question may be unclear, or a wait too long. Each step on the canvas also shows how many times it ran.
+- **Failed runs** hit a problem. Each one says which step failed and why, in plain words, for example that the reply window had closed.
+- **Active now** shows people still part way through, for example waiting for an answer or a timer.
+
+When a run fails, you also get a notification in the app, so you do not have to keep checking.
+
+## Everything at once
+
+Go to **Salesbot → More → Activity**. Every message, run and event is listed. Filter by **Warnings** or **Errors** to see what went wrong.
+
+{/* SHOT: flows/activity-log.webp | Salesbot → More → Activity | The Activity log filtered to Errors, with one failed flow step expanded */}
+
+Use the Activity log when a customer reports a problem: find the time they messaged, and see what happened to that message, which flow it started and whether a step failed.
+
+## Why a flow did not run
+
+| Reason | What to do |
+|---|---|
+| The flow is a draft, or its **Live** switch is off. | Publish it and switch **Live** on. |
+| The contact shows **Bot paused**, or a teammate took over the chat. | Resume the bot when the conversation is finished. See [Pause the bot and take over](/flows/take-over). |
+| The words did not match the keywords. | Add the words people actually use, including misspellings. See [Keyword replies](/flows/keywords). |
+| Another live flow answered first. | Only one flow answers a message. Give each flow its own keywords. |
+| The comment was on a post the trigger does not watch. | Check **Which posts?** on the comment trigger. |
+| The reply window had closed. | On WhatsApp, send an approved template; on Messenger and Instagram, wait for the customer to write again. See [Reply windows and WhatsApp templates](/inbox/reply-windows). |
+| The AI step had no credits left. | See [AI credits](/ai/credits). |
+
+<Tip>Test every new flow from your own personal account before you share it, then check the **Analytics** tab to confirm the run was recorded.</Tip>

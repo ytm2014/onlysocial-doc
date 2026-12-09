@@ -1,0 +1,82 @@
+---
+title: "Your first WhatsApp broadcast"
+description: "Send one approved WhatsApp template to a segment of your contacts, now or at a set time."
+icon: "bullhorn"
+---
+
+A broadcast sends one WhatsApp message to many contacts at once, for example a new product, an event or a seasonal offer. Each person receives it as a private chat from your business, and any replies arrive in your Inbox like a normal conversation.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/jF9Lledk6jQ"
+  title="Your first WhatsApp broadcast"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Before you start
+
+- **A connected WhatsApp number.** See [Connect WhatsApp Business](/inbox/whatsapp).
+- **An approved WhatsApp template.** On WhatsApp you cannot type a broadcast freely: Meta only allows templates it has approved. See [WhatsApp templates](/broadcasts/templates).
+- **Contacts to send to**, ideally grouped in a [segment](/contacts/segments) such as VIPs or newsletter subscribers.
+
+## Open Broadcasts
+
+Go to **Salesbot → Broadcasts** and select your WhatsApp number in the channel picker at the top. The page lists your past broadcasts with their totals (sent, delivered, read, replies and failed), so you can see which messages people answer.
+
+{/* SHOT: broadcasts/list.webp | /mixpost/<ws>/salesbot/broadcasts | The Broadcasts page for a WhatsApp number with the totals at the top, a few past broadcasts, and the New broadcast and WhatsApp templates buttons */}
+
+## Create the broadcast
+
+Click **New broadcast**. The composer has four steps, with a live preview and a **Checks** list beside them.
+
+<Steps>
+  <Step title="Choose your audience">
+    Pick **Contact segment** and choose all contacts or one of your segments; each shows how many people it reaches. Or pick **Retarget a past broadcast** to follow up on an earlier one (see below). Click **Continue**.
+  </Step>
+  <Step title="Choose your message">
+    Enter a **Campaign name** (only your team sees it) and pick an approved template. If it has variables, fill in each one with a fixed value, or use the variables button to insert a value per contact, such as their first name.
+  </Step>
+  <Step title="When should it send?">
+    Choose **Send immediately** or **Schedule for later** with a date and time. See [Send at local time](/broadcasts/local-time).
+  </Step>
+  <Step title="Review & send">
+    Check the summary, the audience count and the **Checks**, then click **Create broadcast**.
+  </Step>
+</Steps>
+
+{/* SHOT: broadcasts/composer.webp | /mixpost/<ws>/salesbot/broadcasts/create | The broadcast composer on the Choose your message step with a template selected, a variable filled with the first name, the WhatsApp preview and the Checks panel */}
+
+<Tip>
+With a template selected, **Send test message** sends it to the WhatsApp number on your own profile first, so you see exactly what customers get. Your number must have messaged the business number at least once.
+</Tip>
+
+## Choose the audience
+
+| Option | What it does | Use it when |
+|---|---|---|
+| **Contact segment** | Sends to everyone in the segment you pick. | Announcing something to a group, such as all contacts or your VIPs. |
+| **Retarget a past broadcast** | Re-messages people who got an earlier broadcast, chosen by how they engaged, such as everyone who read it but never replied. | Following up on a broadcast you already sent. |
+
+Beside the steps, the audience panel shows how many contacts are eligible and, under **Without opt-in**, how many have no recorded WhatsApp opt-in. Eligibility is checked again when the broadcast sends.
+
+## Marketing or utility template?
+
+The template's category decides who receives it:
+
+- **Marketing** templates, such as offers and news, only go to contacts with a recorded WhatsApp opt-in, and never to people who opted out of promotions or asked WhatsApp to stop marketing messages from you.
+- **Utility** templates, such as order or account updates, also reach contacts without a recorded opt-in.
+
+Opted-out and blocked contacts are always left out, whatever the template.
+
+## If a teammate must approve it
+
+If your role can create broadcasts but not schedule them, the last button reads **Submit for approval** and the broadcast waits for an admin. Admins can also tick **Require team approval before sending** in the schedule step. An admin approves it with **Approve & schedule** on the broadcast.
+
+Large audiences go out in batches, so a big broadcast can show **Sending** for a while. On WhatsApp, an audience bigger than your number's daily messaging limit is spread over several days automatically.
+
+## Next steps
+
+- [Results and opt-outs](/broadcasts/results): see who received, read and replied.
+- [Pause, resume or cancel](/broadcasts/pause): stop a broadcast that is going out.

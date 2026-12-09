@@ -1,0 +1,82 @@
+---
+title: "Let clients connect their profiles"
+description: "Send a client an invite link so they connect their own social profiles to your workspace, without a login or their passwords."
+icon: "user-group"
+---
+
+When a client's profiles need to be in your workspace, you don't need their social passwords. Send
+them an invite link: they open it, sign in to their own social accounts, and the profiles appear on
+your **Accounts** page. Clients get no access to your OnlySocial workspace.
+
+Watch it: this part starts at 1:54.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/pvZZGK3Lxhc?start=114"
+  title="Let clients connect their profiles"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Create an invite link
+
+<Steps>
+  <Step title="Open Client Invites">
+    Go to **Accounts** and click **Invite Client to Add Profile**. The **Client Invites** page lists
+    every link you have made.
+  </Step>
+  <Step title="Generate a link">
+    Click **Generate Invite**.
+  </Step>
+  <Step title="Set how long it works">
+    Under **Link expiration**, choose how many days the link stays active: anything from 1 to 180
+    days. The default is 14.
+  </Step>
+  <Step title="Add a password (optional)">
+    Under **Set a password (optional)**, type a password of at least four characters that the client
+    must enter before the link opens.
+  </Step>
+  <Step title="Copy and save">
+    Click **Copy Link**, then **Save**. Send the link to your client.
+  </Step>
+</Steps>
+
+{/* SHOT: profiles/client-invite-generate.webp | /os/<workspace>/accounts → Invite Client to Add Profile → Generate Invite | the invite dialog with Link expiration, the optional password, Link to share and Copy Link */}
+
+<Tip>
+  Sending the link by email or chat, where it could be forwarded? Use a short expiry and a password,
+  and send the password separately from the link.
+</Tip>
+
+## What your client sees
+
+The client opens the link (and enters the password, if you set one), picks a network and signs in to
+their own account. Their profile then shows on your **Accounts** page, ready to post to. The page
+tells them which workspace they are connecting to.
+
+{/* SHOT: profiles/client-invite-page.webp | the invite link opened in a private window | the client's page "You're connecting an account to Marlow & Co." with the network tiles */}
+
+Most networks work through an invite link. Mastodon, Pixelfed and the messaging channels (WhatsApp,
+Telegram bot, SMS and Live Chat) are not offered there; connect those from your own **Accounts**
+page.
+
+## Turn off or delete a link
+
+On the **Client Invites** page:
+
+- Switch off **Activate Link** in a link's settings to pause it. You can switch it back on later.
+- Click the bin icon (**Delete Link**) to remove it for good.
+
+Once the client has connected everything, turn the link off so no one else can use it.
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Group profiles" icon="layer-group" href="/profiles/groups">
+    Keep each client's profiles together.
+  </Card>
+  <Card title="Share the calendar" icon="calendar-days" href="/calendar/share">
+    Show a client what is planned.
+  </Card>
+</Columns>

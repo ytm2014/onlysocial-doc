@@ -1,0 +1,45 @@
+---
+title: "Two-factor authentication"
+description: "Add a code from your phone to your sign-in, so a stolen password is not enough to get into your account."
+icon: "shield-halved"
+---
+
+Two-factor authentication (2FA) adds a second check when you sign in: as well as your password, you enter a short code from an app on your phone. Even if someone learns your password, they cannot get in without your phone. Because OnlySocial can post to all your social profiles, it is worth turning on.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/pvZZGK3Lxhc?start=139"
+  title="Two-factor authentication"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Turn it on
+
+<Steps>
+  <Step title="Install an authenticator app">
+    On your phone, install an authenticator app such as Google Authenticator or Microsoft Authenticator. They are free and show a new six-digit code every 30 seconds.
+  </Step>
+  <Step title="Open My Settings">
+    In OnlySocial, click your picture, choose **My Settings**, and find **Two Factor Authentication**. Click to enable it.
+  </Step>
+  <Step title="Scan the QR code">
+    Scan the QR code with the authenticator app, type the code it shows, and confirm. If you cannot scan, type **Your secret key** into the app instead.
+  </Step>
+  <Step title="Save your recovery codes">
+    OnlySocial shows a set of recovery codes. Each one signs you in once if you lose or replace your phone. Store them in a password manager or another safe place, not only on the same phone.
+  </Step>
+</Steps>
+
+{/* SHOT: account/two-factor.webp | My Settings (user menu) | The Two Factor Authentication panel showing the QR code, the secret key and the code field */}
+
+## Signing in from now on
+
+After your password, OnlySocial asks for a code. Open the authenticator app, find OnlySocial and type the current code. If a code is refused, wait for the next one and check that your phone sets its time automatically.
+
+Lost your recovery codes? While you are signed in, use **Show recovery codes** to see them again, or **Regenerate recovery codes** to replace them (the old ones stop working).
+
+<Tip>
+  Getting a new phone? Move your authenticator app to it, or sign in with a recovery code and set up 2FA again, before you reset the old phone.
+</Tip>

@@ -1,0 +1,51 @@
+---
+title: "Pipeline stages"
+description: "Track each contact from first message to loyal customer on the Board."
+icon: "table-columns"
+---
+
+A pipeline shows where each contact is in their journey with your business, from the first message to becoming a loyal customer. Each step is a stage. Seeing everyone laid out by stage tells you who to follow up with and how many people are close to buying.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/NAHRUOufskU?start=105"
+  title="Pipeline stages"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Open the Board
+
+Go to **Salesbot → Contacts** and open the **Board** tab. Each column is a stage, for example New lead, Interested, Ordered and Repeat customer. **No stage** is always the first column. Each card shows the contact's name, last message, channel, tags and when they were last active.
+
+{/* SHOT: contacts/board.webp | /mixpost/<ws>/salesbot/contacts/pipeline | The Board tab with stage columns (No stage, New lead, Interested, Ordered) and sample contact cards */}
+
+<Note>
+The board shows the 300 most recently active contacts. To find everyone in a stage, use the **List** tab with the **Stage** filter.
+</Note>
+
+## Change a contact's stage
+
+- **Drag** the card to another column.
+- Or open the card's menu and choose a stage under **Move to stage**.
+- Or change **Stage** on the contact's profile or in the Inbox contact panel.
+- For many at once, tick them on the **List** tab and choose **Move to stage**.
+- Flows can move contacts too, with an update-contact step.
+
+## Set up your stages
+
+- **Add a stage**: click **Add stage** after the last column, name it, pick a color and click **Add**.
+- **Edit, move or delete**: open a column's menu (**...**) and choose **Edit stage**, **Move left**, **Move right** or **Delete**. Deleting a stage moves its contacts to **No stage**; nobody is deleted.
+
+The order of the columns is the order of your pipeline everywhere stages are listed.
+
+## Make the most of stages
+
+- Check the **Interested** column often. These people have shown interest but have not bought yet, so a quick follow-up often makes the sale.
+- Use stages in [segments](/contacts/segments) to message people at one point in the journey, for example a thank-you offer for everyone in Ordered.
+- Let flows make the routine moves, such as moving someone to Ordered after a purchase, so the board stays current without manual work.
+
+<Tip>
+A contact is in one stage at a time. Use [tags](/contacts/tags) for anything else you want to record, such as which product they asked about.
+</Tip>

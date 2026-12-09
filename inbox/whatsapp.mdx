@@ -1,0 +1,74 @@
+---
+title: "Connect WhatsApp Business"
+description: "Connect a WhatsApp Business number through Meta's signup so your team can answer WhatsApp chats in the Inbox."
+icon: "whatsapp"
+---
+
+Connecting a WhatsApp Business number brings your WhatsApp chats into the Inbox, where your team answers them together. It also lets you run flows and send broadcasts on WhatsApp. The connection uses Meta's official signup window (Embedded Signup), where you pick your WhatsApp Business Account and verify the number.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/HoK0MxFdtZI?start=40"
+  title="Connect WhatsApp Business"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Before you start
+
+- **A phone number** that is not on WhatsApp yet, or one already on a WhatsApp Business Account. It must be yours and able to receive a code by text or voice call.
+- **Access to Meta Business Manager** for your company.
+- **Your business documents**, if your business is not yet verified with Meta.
+
+Check that your business is allowed under the WhatsApp Commerce Policy. Meta does not allow some kinds of business on WhatsApp and can block the number.
+
+<Note>
+Moving the number from another WhatsApp provider? Turn off two-step verification for it in WhatsApp Business Manager first.
+</Note>
+
+## Connect a number
+
+<Steps>
+  <Step title="Open the WhatsApp setup page">
+    Go to **Accounts**, click **Connect account** and choose **WhatsApp**. You can also open **Salesbot → More → Numbers**.
+  </Step>
+  <Step title="Start Embedded Signup">
+    Under **Configure WhatsApp via Embedded Signup**, click **Configure** (or **Connect WhatsApp**, depending on what the page shows), then **Login with Facebook**. Setup takes about 10 minutes.
+  </Step>
+  <Step title="Finish in Meta's window">
+    Sign in, choose or create your WhatsApp Business Account, add the phone number and enter the code Meta sends. Keep the window open until it finishes, and keep the phone to hand.
+  </Step>
+  <Step title="Check the number">
+    Back in OnlySocial, the number appears with its status, usually within a few seconds. If it does not, reload the page.
+  </Step>
+</Steps>
+
+{/* SHOT: inbox/whatsapp-setup.webp | /mixpost/<ws>/salesbot/whatsapp/connect | The WhatsApp setup page with the Configure WhatsApp via Embedded Signup section and its Configure button */}
+
+## More than one number
+
+Under **Default WhatsApp number**, pick the number used for new conversations and notifications, then click **Save default**. Replies always go out from the number the customer wrote to.
+
+{/* SHOT: inbox/whatsapp-numbers.webp | /mixpost/<ws>/salesbot/whatsapp/connect | Two connected numbers with their status and the Default WhatsApp number picker with Save default */}
+
+## WhatsApp rules to know
+
+WhatsApp is stricter than other channels. These rules come from Meta, not from OnlySocial:
+
+| Rule | What it means for you |
+|---|---|
+| **24-hour window** | You can reply freely for 24 hours after the customer's last message. Each new message from them restarts the window. |
+| **Templates after 24 hours** | Once the window closes, you can only send a template Meta has approved. See [Reply windows and WhatsApp templates](/inbox/reply-windows). |
+| **The customer writes first** | You cannot send a normal message to someone who has never written to that number. Start with an approved template, from the Inbox or in a [broadcast](/broadcasts/whatsapp). |
+| **Opt-in for marketing** | Marketing templates only go to contacts with a recorded WhatsApp opt-in. See [WhatsApp templates](/broadcasts/templates). |
+
+Meta charges for some template messages, depending on the template category and the customer's country.
+
+## Already on the WhatsApp Business app?
+
+Some features may not work on a number that also runs on the WhatsApp Business app on a phone, because of Meta's limits. For the smoothest setup, use a number that is dedicated to OnlySocial.
+
+<Accordion title="The number does not appear after signup">
+  Wait a few seconds and reload the page. If you closed Meta's window before it finished, start again. If the number shows **Retry**, incoming messages are not set up yet: click **Retry**.
+</Accordion>

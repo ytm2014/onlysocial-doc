@@ -1,0 +1,58 @@
+---
+title: "Lead forms"
+description: "Collect email addresses, phone numbers and enquiries from your bio page, then export them."
+icon: "envelope-open-text"
+---
+
+People who open your bio page are already interested. A form block lets them leave an email address or phone number, or send you a message, right there, so you can stay in touch even if they do not buy straight away. Use it to grow a mailing list, take enquiries or collect sign-ups for a launch.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/qpoqXtz1wf4?start=123"
+  title="Lead forms"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Pick a form
+
+| Block | Visitors fill in | Use it for |
+|---|---|---|
+| **Email collector** | Their email address | A newsletter or offers list. |
+| **Phone collector** | Their phone number | Numbers to call back or message later. |
+| **Contact form** | Name, email, and optionally a phone number and a message | Enquiries that need more detail, such as a booking request or a question. |
+
+All three sit under **Engage** in the block picker.
+
+## Add a form
+
+<Steps>
+  <Step title="Add the block">
+    Open your page from **Bio Links → Pages**, click **Add block** and pick **Email collector**, **Phone collector** or **Contact form**.
+  </Step>
+  <Step title="Write the text">
+    Fill in the **Heading** (for example "Get first dibs on new drops"), the **Button text** and the **Success message** visitors see after they send the form.
+  </Step>
+  <Step title="Save">
+    Click **Save**.
+  </Step>
+</Steps>
+
+{/* SHOT: bio/email-collector.webp | /mixpost/<workspace>/biolink/pages/<page>/edit | An Email collector block open with Heading, Button text and Success message filled in, the form visible in the preview */}
+
+Tell visitors what they get for signing up: early access, a discount or a free guide. A clear reason gets far more sign-ups than a plain "Subscribe".
+
+## See your leads
+
+Every submission lands in **Bio Links → More → Leads**. The list shows what each person sent and which block they used. Search it, remove an entry, or click **Export CSV** to download everything.
+
+{/* SHOT: bio/leads.webp | /mixpost/<workspace>/biolink/settings/data | The Leads page with a few sample entries and the Export CSV button */}
+
+<Note>Workspace admins and members can open **Leads**. Viewers cannot.</Note>
+
+<Tip>Export the CSV regularly and load it into your email tool, or into OnlySocial with [Import contacts](/contacts/import), so new leads hear from you while they still remember signing up.</Tip>
+
+## Send leads to other apps
+
+Each new submission also fires the `biolinks.lead.submitted` webhook event, so a developer can pass leads straight to your CRM or email tool. See [Webhook events](/webhooks/events).

@@ -1,0 +1,60 @@
+---
+title: "Teach the AI your business"
+description: "Add your prices, hours, policies and FAQs to AI Knowledge so the AI answers with facts, not guesses."
+icon: "book-open"
+---
+
+AI Knowledge is where you give the AI the facts about your business: prices, opening hours, delivery rules, policies and common questions. The AI looks up the answer here before it replies, so customers get accurate answers. The better your knowledge, the less often the AI needs to hand a chat to your team.
+
+<iframe
+  className="w-full aspect-video rounded-xl"
+  src="https://www.youtube.com/embed/XW2xyIRVYkM?start=106"
+  title="Teach the AI your business"
+  frameBorder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowFullScreen
+></iframe>
+
+## Create a collection
+
+A collection is a group of sources on one topic. Start with one, and add more later, for example one for products and one for shipping and returns.
+
+<Steps>
+  <Step title="Open AI Knowledge">
+    Go to **Settings → AI → AI Knowledge**. Team members who are not admins find it under **Salesbot → More**.
+  </Step>
+  <Step title="Add a collection">
+    Under **New collection**, enter a name such as "Shop FAQ" and click **Add collection**.
+  </Step>
+  <Step title="Add sources">
+    Click **Add source** to add content to the collection, or **Import pages** to add several pages from your website at once.
+  </Step>
+  <Step title="Wait until it is ready">
+    OnlySocial reads and indexes each source. Wait until it shows **Ready** before you test the AI.
+  </Step>
+</Steps>
+
+{/* SHOT: ai/knowledge-collections.webp | Settings → AI → AI Knowledge | AI Knowledge with two collections for Marlow & Co. (Shop FAQ and Shipping), their sources and Ready status */}
+
+| Source | Best for |
+|---|---|
+| Web page | Information already on your website, such as a pricing or delivery page. The AI can link back to the page when it answers from it. |
+| Text | Details that are not on your website, such as booking rules or a list of services. Paste them in. |
+| **FAQ (question & answer)** | Questions customers ask again and again, each with the exact answer you want them to get |
+| **File** | Documents such as a menu, price list or brochure |
+
+**Import pages** takes a list of page addresses (one per line), or a **Sitemap** address, which imports every page it lists. Most websites publish one at `/sitemap.xml`. Pages already in the collection are skipped.
+
+{/* TODO(verify): exact label of the single web page source type in Add source */}
+
+## Choose what each AI step uses
+
+Each **AI Reply** step chooses its knowledge on its **Built-in Tools** tab: **All workspace knowledge**, **Selected collections**, **Selected sources**, or **No knowledge**. Use separate collections when different flows should know different things, for example a support flow and a sales flow.
+
+## Keep it up to date
+
+Each collection shows how many flows use it. Edit or remove a source at any time; the AI uses the change from the next message. Update your knowledge whenever prices, hours or policies change, or the AI keeps giving the old answer.
+
+<Tip>Short, clear answers work best. Put one question in each FAQ source.</Tip>
+
+<Note>Adding and indexing knowledge does not use AI credits. On OnlySocial's shared AI there is a storage limit for knowledge; if you reach it, remove a source, or connect your own OpenAI or Gemini key. See [Use your own OpenAI key](/ai/openai-key).</Note>
