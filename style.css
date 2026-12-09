@@ -1,0 +1,64 @@
+/* Sidebar: each section's links sit on a thin vertical line; the active page
+   is marked by a coloured segment on that line instead of a filled pill. */
+
+#sidebar-content .sidebar-group-header {
+  padding-left: 0;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+#sidebar-content .sidebar-group-icon {
+  display: none;
+}
+
+#sidebar-content ul.sidebar-group {
+  margin-left: 0.25rem;
+  border-left: 1px solid rgb(var(--gray-200));
+}
+
+.dark #sidebar-content ul.sidebar-group {
+  border-left-color: rgb(var(--gray-800));
+}
+
+#sidebar-content ul.sidebar-group > li > a {
+  border-radius: 0;
+  background: transparent !important;
+  padding-left: 1rem !important;
+  color: rgb(var(--gray-600, 75 85 99));
+}
+
+.dark #sidebar-content ul.sidebar-group > li > a {
+  color: rgb(var(--gray-400, 156 163 175));
+}
+
+#sidebar-content ul.sidebar-group > li > a:hover {
+  color: rgb(var(--gray-900, 17 24 39));
+}
+
+.dark #sidebar-content ul.sidebar-group > li > a:hover {
+  color: rgb(var(--gray-200));
+}
+
+#sidebar-content ul.sidebar-group > li[data-active="true"] > a,
+.dark #sidebar-content ul.sidebar-group > li[data-active="true"] > a {
+  color: rgb(var(--primary));
+}
+
+.dark #sidebar-content ul.sidebar-group > li[data-active="true"] > a {
+  color: rgb(var(--primary-light));
+}
+
+#sidebar-content ul.sidebar-group > li[data-active="true"]::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: rgb(var(--primary));
+}
+
+.dark #sidebar-content ul.sidebar-group > li[data-active="true"]::before {
+  background: rgb(var(--primary-light));
+}
