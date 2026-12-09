@@ -20,35 +20,59 @@
   border-left-color: rgb(var(--gray-800));
 }
 
-#sidebar-content ul.sidebar-group > li > a {
+/* Page links at any depth: no pill, grey text, coloured when current. */
+#sidebar-content ul.sidebar-group li > a,
+#sidebar-content ul.sidebar-group li > button {
   border-radius: 0;
   background: transparent !important;
   padding-left: 1rem !important;
   color: rgb(var(--gray-600, 75 85 99));
 }
 
-.dark #sidebar-content ul.sidebar-group > li > a {
+.dark #sidebar-content ul.sidebar-group li > a,
+.dark #sidebar-content ul.sidebar-group li > button {
   color: rgb(var(--gray-400, 156 163 175));
 }
 
-#sidebar-content ul.sidebar-group > li > a:hover {
+#sidebar-content ul.sidebar-group li > a:hover,
+#sidebar-content ul.sidebar-group li > button:hover {
   color: rgb(var(--gray-900, 17 24 39));
 }
 
-.dark #sidebar-content ul.sidebar-group > li > a:hover {
+.dark #sidebar-content ul.sidebar-group li > a:hover,
+.dark #sidebar-content ul.sidebar-group li > button:hover {
   color: rgb(var(--gray-200));
 }
 
-#sidebar-content ul.sidebar-group > li[data-active="true"] > a,
-.dark #sidebar-content ul.sidebar-group > li[data-active="true"] > a {
+/* A sub-section (Content > Create posts): its pages sit on their own line. */
+#sidebar-content ul.sidebar-group li > ul {
+  margin-left: 1.45rem;
+  border-left: 1px solid rgb(var(--gray-200));
+}
+
+.dark #sidebar-content ul.sidebar-group li > ul {
+  border-left-color: rgb(var(--gray-800));
+}
+
+/* The current page: coloured text and a segment on its line. Only page items
+   carry data-active-nav-item; sub-sections holding the page do not. */
+#sidebar-content ul.sidebar-group li[data-active-nav-item="true"] > a {
   color: rgb(var(--primary));
 }
 
-.dark #sidebar-content ul.sidebar-group > li[data-active="true"] > a {
+.dark #sidebar-content ul.sidebar-group li[data-active-nav-item="true"] > a {
   color: rgb(var(--primary-light));
 }
 
-#sidebar-content ul.sidebar-group > li[data-active="true"]::before {
+#sidebar-content ul.sidebar-group li[data-active="true"]:not([data-active-nav-item]) > button {
+  color: rgb(var(--gray-900, 17 24 39));
+}
+
+.dark #sidebar-content ul.sidebar-group li[data-active="true"]:not([data-active-nav-item]) > button {
+  color: rgb(var(--gray-200));
+}
+
+#sidebar-content ul.sidebar-group li[data-active-nav-item="true"]::before {
   content: "";
   position: absolute;
   left: -1px;
@@ -59,7 +83,7 @@
   background: rgb(var(--primary));
 }
 
-.dark #sidebar-content ul.sidebar-group > li[data-active="true"]::before {
+.dark #sidebar-content ul.sidebar-group li[data-active-nav-item="true"]::before {
   background: rgb(var(--primary-light));
 }
 
