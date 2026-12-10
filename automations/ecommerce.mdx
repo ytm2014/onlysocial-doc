@@ -1,0 +1,81 @@
+---
+title: "Ecommerce and store products"
+description: "Turn each new product in your Shopify or WooCommerce store, or any product feed, into a social post automatically."
+icon: "store"
+---
+
+Add a product to your store as usual, and an automation turns it into a post on the profiles you choose, with the product's picture, name and link. You do not have to write a post for every new item, and new stock is announced the moment it goes live.
+
+Store automations are built like every other automation. This page covers what is different for stores: the sources, what is shared and how stores are checked. For the builder itself, see [Create an automation](/automations/create).
+
+## Choose your store
+
+Open **Automations**, click **New automation** and pick a card under **Ecommerce**.
+
+<Tabs>
+  <Tab title="Shopify">
+    Choose how OnlySocial reads the store:
+
+    - **Paste a store link**: paste your store's homepage, such as `https://your-store.myshopify.com`, to share every new product, or a public collection link such as `https://your-store.com/collections/new-arrivals` to share only that collection. Nothing needs to be connected first.
+    - **Pick a connected store**: choose a Shopify store you have connected in this workspace under **Integrations**, in the **Commerce** group. Use this when the store's public catalogue is not available.
+  </Tab>
+  <Tab title="WooCommerce">
+    Paste your store's address, such as `https://your-store.com`, to share every new product, or a product category link such as `https://your-store.com/product-category/bags` to share only that category.
+
+    OnlySocial reads the store's public product catalogue, so nothing needs to be connected. Products hidden from the catalogue are not shared.
+  </Tab>
+  <Tab title="Product RSS feed">
+    Paste an RSS or Atom feed that lists your products, for example one made by your shop platform or a feed plugin. Each new entry becomes a post with its title, link and picture.
+
+    Use this for shops on other platforms, or to share a hand-picked list.
+  </Tab>
+</Tabs>
+
+Click **Check**. The newest products appear with a preview of the post the automation would make, so you can see the result before anything goes out.
+
+## What is shared
+
+- **New products only.** A product is shared once, when it first appears as published and active. Drafts, archived products and products you only edit are not posted again.
+- **The product's picture, name and link.** The link goes to the product page in your store. Shopify products can bring several pictures, so a destination that takes several pictures, such as an Instagram carousel, gets them all; WooCommerce products bring their main picture.
+- **Your caption.** Write it in the **Caption** step: the product name, its description and its link are available to place where you want, next to your own words and hashtags. See [Create an automation](/automations/create).
+
+<Tip>
+  A collection or category link is the easiest way to share only some products, such as new arrivals or one product line, without filters.
+</Tip>
+
+## How stores are checked
+
+- Stores are checked about every hour.
+- The first check after you turn the automation on only notes the products already in the store. Nothing old is posted, unless you asked for the latest few items in the **When** step.
+- At most five new products are taken from one check. If you add twenty products at once, the newest five are shared and the rest are skipped, with the reason in **History**. Add big batches in smaller groups, an hour or so apart, if you want them all posted.
+- A post waits until a few minutes after the product goes live, so last-minute edits to its name or picture are included.
+- If the store refuses the address or needs reconnecting, the automation shows **Needs attention** at once; other errors do so after several failed checks in a row. Its admins are told either way. See [History and retries](/automations/history#when-an-automation-needs-attention).
+
+## If something goes wrong
+
+<AccordionGroup>
+  <Accordion title="The catalogue is too large to check in one run">
+    Very large stores cannot be read in one check. Use a collection link (Shopify) or a product category link (WooCommerce) for the products you want to share, and make one automation per collection if you need several.
+  </Accordion>
+  <Accordion title="The address is not a public catalogue">
+    For Shopify, use the store's homepage or a `/collections/name` link starting with `https://`, or switch to **Pick a connected store**. For WooCommerce, use the store's homepage or one `/product-category/` link, and check that the store's products are visible to visitors who are not signed in.
+  </Accordion>
+  <Accordion title="Reconnect your store">
+    A connected Shopify store has lost its connection or a permission. Open **Integrations**, reconnect the store in the **Commerce** group with the same store address, then click **Check now** on the automation.
+  </Accordion>
+  <Accordion title="A new product was not posted">
+    Check that the automation is **Active**, that the product is published and active in your store, and that it is in the collection or category you linked. Then open **History**: every product the automation found is listed with what happened to it.
+  </Accordion>
+</AccordionGroup>
+
+## Next steps
+
+<Columns cols={2}>
+  <Card title="Create an automation" icon="wand-magic-sparkles" href="/automations/create">
+    Every option in the builder.
+  </Card>
+
+  <Card title="History and retries" icon="clock-rotate-left" href="/automations/history">
+    See what happened to each product.
+  </Card>
+</Columns>

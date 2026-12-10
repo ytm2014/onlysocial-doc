@@ -143,6 +143,7 @@
                   "automations/create",
                   "automations/social-sources",
                   "automations/feeds",
+                  "automations/ecommerce",
                   "automations/bulk-posting",
                   "automations/history"
                 ]
