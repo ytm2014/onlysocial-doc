@@ -750,5 +750,10 @@
     "socials": {
       "website": "https://onlysocial.io"
     }
+  },
+  "integrations": {
+    "intercom": {
+      "appId": "illtsxft"
+    }
   }
 }
