@@ -1,0 +1,87 @@
+---
+title: "Export your data"
+sidebarTitle: "Data export"
+description: "Download your posts and Inbox conversations as CSV files for reporting, backups or another tool."
+icon: "file-export"
+keywords:
+  - "export"
+  - "csv"
+  - "download"
+  - "backup"
+  - "posts export"
+  - "conversations export"
+---
+
+Data export turns your workspace's posts and Inbox conversations into CSV files that open in Excel, Google Sheets or any reporting tool. Use it for a monthly client report, a backup before you clean up, or to move your history into another system.
+
+## Before you start
+
+- Only **workspace admins** see data export. Ask an admin if you cannot find it.
+- The **Conversations** export appears only when Salesbot (the Inbox) is turned on for the workspace and your role has the **Export contacts** permission. See [Roles and permissions](/account/roles).
+
+## Open data export
+
+Open the workspace **Settings**, choose **Data**, and open **Export**. You see one card for posts and, if you have access, one for conversations.
+
+## Export posts
+
+<Steps>
+  <Step title="Choose the posts">
+    Narrow the export with the filters. Leave a filter empty to include everything.
+
+    | Filter | What it does |
+    | --- | --- |
+    | **Date range** | Only posts in these dates. |
+    | **Accounts** | Only posts for the profiles you pick. |
+    | **Status** | Any of **Draft**, **Scheduled**, **Published**, **Failed** and **Needs approval**. |
+    | **Tags** | Only posts with these tags. |
+  </Step>
+  <Step title="Choose one row per">
+    - **Post**: one row for each post, however many profiles it went to. Best for a content list.
+    - **Post per account**: one row for each profile a post went to. Best for checking what went out where, and which profiles failed.
+  </Step>
+  <Step title="Export">
+    Start the export and save the CSV file.
+  </Step>
+</Steps>
+
+The file includes the post text, links to its media, links to the live post on each network, and the error message for any post that failed.
+
+<Tip>
+  To find every failed post in a month, choose that month, set **Status** to **Failed** and pick **Post per account**. The error column tells you what to fix. See [troubleshooting failed posts](/troubleshooting/post-failed).
+</Tip>
+
+## Export conversations
+
+<Steps>
+  <Step title="Choose the conversations">
+    | Filter | What it does |
+    | --- | --- |
+    | **Date range** | Only messages in these dates. |
+    | **Channels** | Only the channels you pick, such as WhatsApp or Instagram. |
+    | **Tags** | Only contacts with these tags. |
+    | **Type** | **DMs**, **comments**, or both. |
+    | **Folder** | Any of **Open**, **Done**, **Archived** and **Spam**. |
+  </Step>
+  <Step title="Choose one row per">
+    - **Message**: one row for each message, for a full transcript.
+    - **Conversation**: one row for each conversation, for a summary list.
+  </Step>
+  <Step title="Export">
+    Start the export and save the CSV file.
+  </Step>
+</Steps>
+
+## What the conversations export includes
+
+The export follows the same rules as the Inbox, so it never shows more than you could see there:
+
+- **Visibility**: you get only the conversations your role lets you see. If your role is limited to some channels, the export is too.
+- **Masking**: if your role hides full phone numbers and email addresses, they are masked in the file as well.
+- **Audit log**: every export is recorded with who ran it and when.
+
+<Warning>
+  Exported files hold customer messages and personal data. Store them somewhere safe, share them only with people who need them, and delete them when you are done.
+</Warning>
+
+To give one person a copy of everything you hold about them, use [Export or delete a contact's data](/contacts/privacy) instead.

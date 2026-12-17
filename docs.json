@@ -277,6 +277,7 @@
               "account/workspaces",
               "account/team",
               "account/roles",
+              "account/data-export",
               "account/preferences",
               "account/two-factor",
               "account/bitly"
