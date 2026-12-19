@@ -362,6 +362,7 @@
             "pages": [
               "publishing/first-comments",
               "publishing/post-options",
+              "publishing/approvals",
               "publishing/common-errors"
             ]
           },

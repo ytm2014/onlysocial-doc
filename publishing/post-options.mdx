@@ -10,8 +10,8 @@ Each version can carry `options`: settings for one network, keyed by the account
 
 | Provider | Key | Values | Default |
 | --- | --- | --- | --- |
-| `instagram` | `type` | `post`, `reel`, `story` | `post` |
-| `facebook_page` | `type` | `post`, `reel`, `story`, `livestream` | `post` |
+| `instagram`, `instagram_direct` | `type` | `post`, `reel`, `story`, or a list of them | `post` |
+| `facebook_page` | `type` | `post`, `reel`, `story`, `livestream`, or a list of `post`, `reel` and `story` | `post` |
 
 What each type takes:
 
@@ -25,6 +25,40 @@ What each type takes:
 <Note>
   **Instagram: a post with one video is published as a Reel.** Instagram no longer accepts a single video as a feed video, so OnlySocial sends it as a Reel, which Instagram also shows in the feed. A cover frame chosen in the dashboard is kept. You don't need to set `"type": "reel"` for it, though you can.
 </Note>
+
+## Several types in one post
+
+Send `type` as a list to publish the same content in more than one way, for example a Reel and a Story:
+
+```json
+"options": {
+  "instagram": { "type": ["reel", "story"] },
+  "facebook_page": { "type": ["post", "story"] }
+}
+```
+
+- Each of `post`, `reel` and `story` may appear once. `livestream` only works on its own.
+- The types are published in the order post, reel, story, whatever order you send.
+- The first one in that order is the **main publication**. It alone gets the first comment (also a delayed one) and the post's link, and the post's statistics belong to it.
+- Each type keeps its own media rules: a Reel needs exactly one video, and a Story takes photos and videos (no GIFs), at most 10. A Story sent next to another type goes out once per media item, so `["post", "story"]` with three photos publishes a carousel and then three Stories.
+- `share_to_story` is ignored when `story` is one of the types, so you never get two Stories.
+- Collaborators, paid partnership and Reel audio go on the post or Reel, never on the Story.
+- A single type is still stored and returned as a string, exactly as before.
+
+A value that isn't allowed is refused with `422`, and the error names `versions.N.options.<provider>.type`.
+
+### See each publication
+
+When a post has several types, each account in [Get a post](/publishing/posts/get-a-post) lists them under `publications`, main publication first. With one type the list is empty and `external_url` covers it.
+
+```json
+"publications": [
+  { "type": "post", "external_url": "https://www.instagram.com/p/…/" },
+  { "type": "story", "external_url": "https://www.instagram.com/stories/yourbrand/" }
+]
+```
+
+If a later publication fails, the account shows `"publish_status": "failed"`, `external_url` points to the main publication that is live, and `errors` says which part is missing, for example "1 of 2 publications of this post are live. The Story did not go out; retrying sends only the ones that are not live yet." Retrying the post for that account sends only the missing ones, so nothing is posted twice.
 
 ## Example
 
@@ -100,7 +134,7 @@ Where each network takes the label:
 
 | Provider | Labelled | Not labelled |
 | --- | --- | --- |
-| `instagram`, `instagram_direct` | Every type: `post`, `reel` and `story`, and the copy shared to your Story. A carousel is labelled as a whole, not image by image. | — |
+| `instagram`, `instagram_direct` | Every type: `post`, `reel` and `story`, each one when you send several, and the copy shared to your Story. A carousel is labelled as a whole, not image by image. | — |
 | `facebook_page` | `reel` | `post`, `story` and `livestream` |
 | `youtube` | Videos, as YouTube's altered or synthetic content declaration (`containsSyntheticMedia`) | Livestreams (`"type": "livestream"`) |
 

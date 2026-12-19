@@ -1,0 +1,95 @@
+---
+title: "Post approvals"
+description: "Send a post for approval, decide on it, and read its approval state with the Publishing API."
+icon: "circle-check"
+---
+
+A post that needs approval waits until someone who can approve decides on it. With the API you can send a post for approval, take it back, approve it, ask for changes or decline it. The paths below follow your workspace address, as in `https://app.onlysocial.io/os/api/{workspace-uuid}/posts`.
+
+Unless another answer is shown, each call answers `{"success": true}`. A call that is refused answers `422` with one of the error keys listed for it.
+
+## List approvers
+
+`GET /approvers` needs `publishing:posts:read`. It lists everyone who can approve, except you.
+
+```json
+{ "data": [ { "id": 12, "name": "Ana", "is_manager": true } ] }
+```
+
+`is_manager` marks your approval manager, who gets your posts when you don't name an approver.
+
+## Send a post for approval
+
+`POST /posts/send-for-approval/{post}` needs `publishing:posts:publish`. The post is sent as it is, with its time if it has one.
+
+```json
+{ "approver_id": 12 }
+```
+
+`approver_id` is optional. Without it, the post goes to your manager, or to every approver when you have none.
+
+| Error key | Why |
+| --- | --- |
+| `in_history` | The post is already published or failed. |
+| `publishing` | The post is being published right now. |
+| `no_approver` | Nobody else in the workspace can approve. |
+| `cannot_scheduled` | The post has no accounts. |
+
+You can also ask for approval while you create or schedule a post: [Create a post](/publishing/posts/create-a-post), [Schedule a post](/publishing/posts/schedule-a-post) and [Add a post to the queue](/publishing/posts/add-a-post-to-the-queue) take `send_for_approval` (boolean) and `approver_id`. With `send_for_approval`, `accounts` must not be empty.
+
+## Withdraw a request
+
+`POST /posts/withdraw/{post}` needs `publishing:posts:publish` and takes no body. The post becomes a draft again. Only the person who sent it, or a workspace admin, can withdraw it: anyone else gets `403`. A post that isn't waiting answers `needs_approval`.
+
+## Decide on a post
+
+These four calls need `publishing:posts:approve`.
+
+| Call | Body | What happens to the post |
+| --- | --- | --- |
+| `POST /posts/approve/{post}` | Optional `date` (`Y-m-d`), `time` (`H:i`) and `accounts_schedule[]` with `account_id`, `date` and `time` | It is scheduled. |
+| `POST /posts/request-changes/{post}` | `note`, required, up to 5000 characters | It goes back to draft and keeps its time. |
+| `POST /posts/decline/{post}` | `note`, optional | It is marked Approval denied and does not go out. |
+| `POST /posts/move-to-draft/{post}` | `note`, optional, and `notify_author` (boolean), required | It goes back to draft without a verdict. |
+
+Approve answers with the time the post is scheduled for:
+
+```json
+{ "success": true, "scheduled_at": "2026-12-20 09:00:00" }
+```
+
+`scheduled_at` is `null` when the post has no time. Then only the content is approved: the post stays a draft, and its author can schedule it later without asking again, as long as the content is unchanged.
+
+| Error key | Why |
+| --- | --- |
+| `user_can_not_approve` | You are not allowed to approve. |
+| `needs_approval` | The post isn't waiting for approval. |
+| `own_request` | You sent this post for approval yourself, so someone else has to decide. This does not apply when you are the workspace's only approver. |
+| `in_history`, `publishing` | The post is already published, failed, or being published. |
+| `cannot_scheduled` | The time is in the past. |
+
+## Read a post's approval state
+
+Each post carries an `approval` object. It is `null` when the post was never sent for approval.
+
+```json
+"approval": {
+  "status": "pending",
+  "note": null,
+  "requested_by_me": false,
+  "changed_after_approval": false,
+  "time_approved": true,
+  "decided_by": "Ana",
+  "decided_by_guest": false,
+  "guest_name": null,
+  "decided_at": "2026-12-19 10:00:00"
+}
+```
+
+`status` is `pending`, `approved`, `changes_requested` or `declined`. `decided_by_guest` is `true` when a client decided from a shared calendar link, and `guest_name` holds the name they typed.
+
+To find posts by approval state, pass `approval[]` to [List posts](/publishing/posts/list-posts) with one or more of `pending_approval`, `changes_requested`, `declined` and `assigned_to_me`.
+
+## Editing after approval
+
+When someone who needs approval edits a scheduled or approved post, it goes back to waiting for approval. Edits by admins and by people who can approve leave the post scheduled.

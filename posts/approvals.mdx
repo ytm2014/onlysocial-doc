@@ -49,15 +49,52 @@ Send it in good time: the approver needs a chance to look before the scheduled d
   </Step>
 </Steps>
 
-Not happy with it? Use **Activity** on the right of the post to leave a comment for the writer. Comments stay with the post, so the writer sees exactly what to change, and the history shows who scheduled and who approved it.
+## Ask for changes or decline
+
+Not happy with it? Open the menu next to **Approve** and choose what should happen. Each choice lets you add a note for the writer.
+
+| Choice | What happens to the post |
+|---|---|
+| **Request changes** | It goes back to the writer's **Drafts** with your note. A note is required. |
+| **Move to draft** | It goes back to **Drafts** without a verdict. |
+| **Decline** | It is marked **Approval denied** and does not go out. |
+
+The post shows a chip with the decision. The writer clicks it to read your note. The history in **Activity** shows who asked, who decided and when.
+
+{/* TODO(verify): confirm the menu and chip labels on WL102 and retake approvals-approve.webp before publishing. */}
 
 <Frame>
   <img src="/images/guides/posts/approvals-approve.webp" alt="The Approve button and the Activity panel with a comment from a teammate" width="605" />
 </Frame>
 
+## Take a request back
+
+Sent a post for approval too early? The person who sent it can withdraw it. The post becomes a draft again.
+
+## Editing an approved post
+
+If you need approval and you edit a post after it was approved, it goes back to **Needs approval**, so the approver sees the new version before it goes out. The editor warns you before you change it. Teammates who can approve keep their posts scheduled when they edit.
+
+## Find posts by approval
+
+On **Posts → All Posts**, the filter has a **Post approval** group: pending, assigned to me, changes requested and declined.
+
 ## Who can approve
 
 Only teammates allowed to approve see the **Approve** button. A workspace admin sets this with **Can Approve** when inviting or editing a teammate. See [Invite teammates](/account/team) and [Roles and permissions](/account/roles).
+
+When inviting or editing a teammate, an admin can also set:
+
+- **Publishing mode**: whether that teammate's posts go out directly or always need approval. Left empty, it follows **Can Approve** as before.
+- **Approval manager**: the approver who receives that teammate's posts. Without one, every approver is asked.
+
+{/* TODO(verify): confirm the exact field labels for publishing mode and approval manager in the invite and edit dialogs. */}
+
+You cannot approve a post you sent for approval yourself, unless you are the workspace's only approver.
+
+## Emails and reminders
+
+Approvers get an email when a post is sent to them, when a waiting post is due soon, and when its time has passed while it was still waiting. They also get the bell notifications and reminders as before. A post sent to one approver notifies only that person.
 
 ## Approval by clients
 
