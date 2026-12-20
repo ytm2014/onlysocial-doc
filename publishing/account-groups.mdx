@@ -1,0 +1,52 @@
+---
+title: "Account groups and account actions"
+description: "Manage account groups and run an account's own actions, such as creating a Pinterest board, with the Publishing API."
+icon: "users-rectangle"
+---
+
+An account group is a named set of social accounts, such as one client's profiles. An account action is something only one network does with an account, such as creating a Pinterest board. The paths below follow your workspace address, as in `https://app.onlysocial.io/os/api/{workspace-uuid}/account-groups`.
+
+Reading needs `publishing:accounts:read`. Creating, changing, deleting and running an action need `publishing:accounts:write` and an **Admin** or **Member** role. Keys created before `publishing:accounts:write` existed do not have it: create a new key.
+
+## Account groups
+
+| Call | What it does |
+| --- | --- |
+| `GET /account-groups` | List the groups. |
+| `GET /account-groups/{uuid}` | Get one group. |
+| `POST /account-groups` | Create a group. |
+| `PUT /account-groups/{uuid}` | Rename a group or change its accounts. |
+| `DELETE /account-groups/{uuid}` | Delete a group. Its accounts and posts stay. |
+
+Create and update take a `name` (up to 255 characters) and `accounts`, a list of account `id`s from this workspace. On update, `accounts` replaces the whole set.
+
+```json
+{ "name": "Clients", "accounts": [12, 15] }
+```
+
+A group looks like this:
+
+```json
+{ "id": 4, "uuid": "9d2f…", "name": "Clients", "account_ids": [12, 15], "accounts_count": 2 }
+```
+
+## Account actions
+
+`GET /accounts/{account-uuid}/actions` lists what an account can do, with each action's `name`, `description`, `read_only` and `input`.
+
+`POST /accounts/{account-uuid}/actions/{action}` runs one. The body is the action's input, and the answer comes back under `data`.
+
+Pinterest accounts have two actions:
+
+| Action | Input | What it does |
+| --- | --- | --- |
+| `list-boards` | None | Reads the account's boards from Pinterest and keeps them as the boards a post can use. |
+| `create-board` | `name` (required, up to 100 characters), `description` (up to 500), `privacy` (`PUBLIC` or `SECRET`, default `PUBLIC`) | Creates a board. |
+
+```json
+{ "name": "Recipes", "privacy": "PUBLIC" }
+```
+
+- An unknown action answers `404`.
+- When the network refuses the action, the answer is `422` with its reason in `message`.
+- You can run 30 actions a minute per user and 120 a minute per workspace. After that the answer is `429`.

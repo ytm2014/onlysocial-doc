@@ -362,6 +362,8 @@
             "pages": [
               "publishing/first-comments",
               "publishing/post-options",
+              "publishing/approvals",
+              "publishing/account-groups",
               "publishing/common-errors"
             ]
           },
@@ -604,7 +606,7 @@
     },
     {
       "source": "/api-18901943",
-      "destination": "/publishing/posts/approve-a-post"
+      "destination": "/publishing/approvals/approve-a-post"
     },
     {
       "source": "/api-19303563",

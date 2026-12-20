@@ -29,7 +29,7 @@ Keep the first row as the column names. The columns are read by their position, 
 |---|---|---|
 | 1 | Text | The post text. |
 | 2 to 6 | Year, Month, Day, Hour, Minute | When to publish, as numbers in your own timezone. `2027`, `3`, `15`, `9`, `30` means 15 March 2027 at 9:30. |
-| 7 | Post type | `post`, `reel`, `story` or `livestream`. Leave it empty to use the type you pick on the page. |
+| 7 | Post type | `post`, `reel`, `story` or `livestream`. For several types at once on Facebook and Instagram, join them with `+`, such as `reel+story`. `livestream` only works on its own. Leave it empty to use the type you pick on the page. |
 | 8 | Media URL | Optional. A public link to one image or video. |
 | 9 | Repeat count | Optional. How many more times the post repeats. |
 | 10 | Repeat every | Optional. `daily`, `weekly` or `yearly`. |
@@ -69,7 +69,7 @@ Each row becomes one post on every profile you picked. Images and videos are cop
     One row has a date and time that has already passed in your timezone. Your timezone is set under your profile's preferences: see [Language, timezone and week start](/account/preferences). Fix the row and upload the file again.
   </Accordion>
   <Accordion title="Invalid post type">
-    Column 7 holds something other than `post`, `reel`, `story` or `livestream`. Leave it empty to use the page's choice.
+    Column 7 must be `post`, `reel`, `story` or `livestream`, or several of `post`, `reel` and `story` joined with `+` (for example `reel+story`). Leave it empty to use the page's choice.
   </Accordion>
   <Accordion title="A post went out without its picture">
     The media link could not be downloaded, or it does not end in a known image or video file type (such as `.jpg`, `.png` or `.mp4`). Open the link in a private browser window to check it.
