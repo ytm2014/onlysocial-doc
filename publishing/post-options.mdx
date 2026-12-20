@@ -19,7 +19,7 @@ What each type takes:
 | --- | --- |
 | `post` | One image or video, or a carousel of two or more images and videos. |
 | `reel` | Exactly one video. |
-| `story` | Exactly one image or video. The text is not shown. |
+| `story` | 1 to 10 images or videos, published as one Story each. No GIFs. The text is not shown. |
 | `livestream` (Facebook Pages) | One pre-recorded video, broadcast as a live video on the Page. |
 
 <Note>
@@ -112,6 +112,15 @@ A Facebook Page post can carry a button such as **Learn more** or **Shop now** t
 - With a button, a missing or invalid link, or media in the post, is refused with `422` when you schedule the post. Use one of the values above for `call_to_action`.
 - Facebook keeps some buttons for ads and may refuse one on a Page post. The post is then published without the button rather than failing.
 
+## Instagram: paid partnership label
+
+| Provider | Key | Values | Default |
+| --- | --- | --- | --- |
+| `instagram` | `paid_partnership` | `true`, `false` | `false` |
+
+- It goes on a post, a carousel or a Reel, never on a Story.
+- It works for Instagram accounts connected through Facebook, with Instagram's branded content tools turned on. Accounts connected with Instagram Login (`instagram_direct`) refuse it.
+
 ## AI label
 
 Mark a post as made or changed with AI, and Instagram, Facebook and YouTube show their own AI label on it.
@@ -142,6 +151,31 @@ Where each network takes the label:
 - On a type that isn't labelled, the value is saved with the post but not sent, and the post is published without a label.
 - Send `true` or `false` (`1`, `0`, `"1"` and `"0"` also work). Any other value, including the string `"true"`, is refused with `422`, and the error names `versions.N.options.<provider>.is_ai_generated`, where `N` is the version's position in `versions`, starting at 0.
 - TikTok has its own AI label, `is_aigc`, and doesn't use `is_ai_generated`.
+- On Instagram, `ai_generated` is accepted as another name for `is_ai_generated`.
+
+## Video covers
+
+Give a video its own cover with `video_thumbs` on the content item that holds the video:
+
+```json
+"content": [
+  {
+    "body": "Chewie loves her ball!",
+    "media": [431],
+    "video_thumbs": [ { "media_id": 431, "thumb_id": 502 } ]
+  }
+]
+```
+
+| Field | What it takes |
+| --- | --- |
+| `media_id` | Required. A video from your media library that is in the same content item's `media`. |
+| `thumb_id` | A JPG or PNG image from your media library. Upload it first with [Upload a file](/publishing/media/upload-a-file). |
+
+- A `media_id` that is not in the same content item is refused with `422`: "The video_thumbs media_id must be one of the media of the same content item."
+- The cover is published on YouTube, LinkedIn, Pinterest, Telegram, Mastodon, Facebook Page Reels and Instagram Reels.
+- TikTok does not take a cover image through the API. Pick the cover frame in the dashboard instead.
+- `timestamp_ms` (a moment of the video, before its end) is accepted and saved, but a cover set only by `timestamp_ms` is not published yet. Send a `thumb_id` image.
 
 ## One account, different options
 

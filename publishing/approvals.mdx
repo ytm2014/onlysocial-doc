@@ -50,7 +50,7 @@ These four calls need `publishing:posts:approve`.
 | `POST /posts/approve/{post}` | Optional `date` (`Y-m-d`), `time` (`H:i`) and `accounts_schedule[]` with `account_id`, `date` and `time` | It is scheduled. |
 | `POST /posts/request-changes/{post}` | `note`, required, up to 5000 characters | It goes back to draft and keeps its time. |
 | `POST /posts/decline/{post}` | `note`, optional | It is marked Approval denied and does not go out. |
-| `POST /posts/move-to-draft/{post}` | `note`, optional, and `notify_author` (boolean), required | It goes back to draft without a verdict. |
+| `POST /posts/move-to-draft/{post}` | `note`, optional, and `notify_author` (boolean, default `false`) | It goes back to draft without a verdict. |
 
 Approve answers with the time the post is scheduled for:
 
