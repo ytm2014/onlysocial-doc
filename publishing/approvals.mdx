@@ -49,7 +49,7 @@ These four calls need `publishing:posts:approve`.
 | --- | --- | --- |
 | `POST /posts/approve/{post}` | Optional `date` (`Y-m-d`), `time` (`H:i`) and `accounts_schedule[]` with `account_id`, `date` and `time` | It is scheduled. |
 | `POST /posts/request-changes/{post}` | `note`, required, up to 5000 characters | It goes back to draft and keeps its time. |
-| `POST /posts/decline/{post}` | `note`, optional | It is marked Approval denied and does not go out. |
+| `POST /posts/decline/{post}` | `note`, optional | Its status becomes `approval_denied` (**Rejected** in the app) and it does not go out. |
 | `POST /posts/move-to-draft/{post}` | `note`, optional, and `notify_author` (boolean, default `false`) | It goes back to draft without a verdict. |
 
 Approve answers with the time the post is scheduled for:
@@ -74,19 +74,22 @@ Each post carries an `approval` object. It is `null` when the post was never sen
 
 ```json
 "approval": {
-  "status": "pending",
-  "note": null,
-  "requested_by_me": false,
-  "changed_after_approval": false,
-  "time_approved": true,
-  "decided_by": "Ana",
-  "decided_by_guest": false,
-  "guest_name": null,
-  "decided_at": "2026-12-19 10:00:00"
+  "status": "changes_requested",
+  "note": "Please use the new logo.",
+  "requested_by": { "id": 12, "name": "Sam" },
+  "requested_at": "2026-12-19 09:15:00",
+  "assigned_to": { "id": 7, "name": "Ana" },
+  "decided_by": { "id": 7, "name": "Ana" },
+  "decided_at": "2026-12-19 10:00:00",
+  "decided_by_guest": null,
+  "changed_after_approval": false
 }
 ```
 
-`status` is `pending`, `approved`, `changes_requested` or `declined`. `decided_by_guest` is `true` when a client decided from a shared calendar link, and `guest_name` holds the name they typed.
+- `status` is `pending`, `approved`, `changes_requested` or `declined`.
+- `assigned_to` is the approver the post was sent to, or `null` when every approver was asked.
+- `decided_by_guest` is set when a client decided from a shared calendar link: `{ "name": "…" }`, with the name they typed. `decided_by` is then `null`.
+- `changed_after_approval` is `true` when the post was edited after it was approved.
 
 To find posts by approval state, pass `approval[]` to [List posts](/publishing/posts/list-posts) with one or more of `pending_approval`, `changes_requested`, `declined` and `assigned_to_me`.
 

@@ -68,7 +68,7 @@ Thread replies can carry their own `media` and `url`. On Pixelfed every post of 
 
 ## Checks when you schedule
 
-When you create a post with `schedule`, `schedule_now` or `queue`, update a scheduled post, or call [Schedule a post](/publishing/posts/schedule-a-post), [Add a post to the queue](/publishing/posts/add-a-post-to-the-queue) or [Approve a post](/publishing/posts/approve-a-post), the post is checked against each network's rules first. A first comment that breaks them gets `422`, and nothing is saved or scheduled:
+When you create a post with `schedule`, `schedule_now` or `queue`, update a scheduled post, or call [Schedule a post](/publishing/posts/schedule-a-post), [Add a post to the queue](/publishing/posts/add-a-post-to-the-queue) or [Approve a post](/publishing/approvals/approve-a-post), the post is checked against each network's rules first. A first comment that breaks them gets `422`, and nothing is saved or scheduled:
 
 ```json
 {

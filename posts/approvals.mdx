@@ -25,7 +25,7 @@ Approval adds a check before a post goes live. The post waits until a teammate o
     Tick **Post must be approved before it can be published**.
   </Step>
   <Step title="Schedule it">
-    The post is marked **Needs approval** and does not publish until someone approves it.
+    The post is marked **Needs approval** and does not publish until someone approves it. It goes to your **Manager** if you have one, otherwise to everyone who can approve.
   </Step>
 </Steps>
 
@@ -45,23 +45,23 @@ Send it in good time: the approver needs a chance to look before the scheduled d
     Open the post and check the text, the media and the preview for each network.
   </Step>
   <Step title="Click Approve">
-    The post is scheduled and goes out at its time.
+    The post is scheduled and goes out at its time. If it has no time yet, approving it leaves it ready for its author to schedule, without asking again.
   </Step>
 </Steps>
 
 ## Ask for changes or decline
 
-Not happy with it? Open the menu next to **Approve** and choose what should happen. Each choice lets you add a note for the writer.
+Not happy with it? Open the arrow next to **Approve** (**More approval actions**) and choose what should happen.
 
-| Choice | What happens to the post |
-|---|---|
-| **Request changes** | It goes back to the writer's **Drafts** with your note. A note is required. |
-| **Move to draft** | It goes back to **Drafts** without a verdict. |
-| **Decline** | It is marked **Approval denied** and does not go out. |
+| Choice | What you write | What happens to the post |
+|---|---|---|
+| **Request changes** | **What should change?** (required), then **Send to author** | It goes back to its author as a draft with your note. |
+| **Move to draft** | **Comment (optional)**, and **Notify the author** if you want them told | It goes back to draft, keeps its time and leaves the approval queue, without a verdict. |
+| **Decline** | **Reason (optional)** | It is marked **Rejected**, as when a client rejects it from a shared calendar link, and does not go out. |
 
-The post shows a chip with the decision. The writer clicks it to read your note. The history in **Activity** shows who asked, who decided and when.
+The author sees your decision and note on the post, and the history in **Activity** shows who asked, who decided and when.
 
-{/* TODO(verify): confirm the menu and chip labels on WL102 and retake approvals-approve.webp before publishing. */}
+{/* TODO(verify): retake approvals-approve.webp with the arrow menu open. */}
 
 <Frame>
   <img src="/images/guides/posts/approvals-approve.webp" alt="The Approve button and the Activity panel with a comment from a teammate" width="605" />
@@ -69,32 +69,30 @@ The post shows a chip with the decision. The writer clicks it to read your note.
 
 ## Take a request back
 
-Sent a post for approval too early? The person who sent it can withdraw it. The post becomes a draft again.
+Sent a post for approval too early? Click **Withdraw** in the post editor. The post returns to draft with its time kept, and its approvers are no longer asked. Only the person who sent it, or a workspace admin, can withdraw it.
 
 ## Editing an approved post
 
-If you need approval and you edit a post after it was approved, it goes back to **Needs approval**, so the approver sees the new version before it goes out. The editor warns you before you change it. Teammates who can approve keep their posts scheduled when they edit.
+If you need approval and you edit a post after it was approved, it goes back to **Needs approval**, so the approver sees the new version before it goes out. The editor warns you: "This post is approved. If you change it or the time it goes out, it needs approval again." Teammates who can approve keep their posts scheduled when they edit.
 
 ## Find posts by approval
 
-On **Posts → All Posts**, the filter has a **Post approval** group: pending, assigned to me, changes requested and declined.
+On **Posts → All Posts**, the filter has a **Post approval** group: **Pending approval**, **Assigned to me**, **Changes requested** and **Declined**.
 
 ## Who can approve
 
-Only teammates allowed to approve see the **Approve** button. A workspace admin sets this with **Can Approve** when inviting or editing a teammate. See [Invite teammates](/account/team) and [Roles and permissions](/account/roles).
+Only teammates allowed to approve see the **Approve** button. Admins can always approve. Anyone else approves when their team role has the **Approve posts** permission; the **Can approve** column on the Team page shows who does. See [Invite teammates](/account/team#approvals) and [Roles and permissions](/account/roles).
 
-When inviting or editing a teammate, an admin can also set:
+When inviting or editing a teammate, an admin also sets:
 
-- **Publishing mode**: whether that teammate's posts go out directly or always need approval. Left empty, it follows **Can Approve** as before.
-- **Approval manager**: the approver who receives that teammate's posts. Without one, every approver is asked.
+- **Publishing**: **Publishes directly** (their posts go out without approval, and can still be sent for approval when wanted) or **Needs approval** (their posts go to an approver before they are published).
+- **Manager**: the approver who gets that teammate's posts. With **No manager**, every approver is asked.
 
-{/* TODO(verify): confirm the exact field labels for publishing mode and approval manager in the invite and edit dialogs. */}
-
-You cannot approve a post you sent for approval yourself, unless you are the workspace's only approver.
+You cannot approve a post you sent for approval yourself, unless you are the workspace's only approver. If nobody in the workspace can approve yet, posts that need approval wait until someone is given approval rights.
 
 ## Emails and reminders
 
-Approvers get an email when a post is sent to them, when a waiting post is due soon, and when its time has passed while it was still waiting. They also get the bell notifications and reminders as before. A post sent to one approver notifies only that person.
+Approvers get an email when a post is sent to them (**Waiting for your approval**), when a waiting post goes out soon (**Approval needed soon**), and when its time passed while it was still waiting (**Missed while waiting for approval**). The author is told about a missed post too, so they can pick a new time. They also get the bell notifications and reminders as before. A post sent to one approver notifies only that person.
 
 ## Approval by clients
 

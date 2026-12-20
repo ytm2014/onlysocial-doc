@@ -121,6 +121,29 @@ A Facebook Page post can carry a button such as **Learn more** or **Shop now** t
 - It goes on a post, a carousel or a Reel, never on a Story.
 - It works for Instagram accounts connected through Facebook, with Instagram's branded content tools turned on. Accounts connected with Instagram Login (`instagram_direct`) refuse it.
 
+## LinkedIn documents
+
+A LinkedIn post can carry one PDF, which LinkedIn shows as a document carousel that readers swipe through page by page. It works on personal profiles and on Pages.
+
+1. Upload the PDF with [Upload a file](/publishing/media/upload-a-file) (up to 100 MB) or a chunked upload.
+2. Put its media `id` in the content item's `media`, like an image.
+3. Optionally set a title:
+
+| Provider | Key | Values | Default |
+| --- | --- | --- | --- |
+| `linkedin`, `linkedin_page` | `document_title` | Up to 255 characters | The file name |
+
+```json
+"content": [ { "body": "Our 2027 price list", "media": [610] } ],
+"options": { "linkedin": { "document_title": "Price list 2027" } }
+```
+
+- One PDF per post, with at most 300 pages.
+- `document_title` is shown over the first page. It is ignored when the post has no PDF.
+- A livestream cannot carry a document.
+
+{/* TODO(verify): whether LinkedIn publishes a PDF that sits beside photos in the same post, or refuses it. */}
+
 ## AI label
 
 Mark a post as made or changed with AI, and Instagram, Facebook and YouTube show their own AI label on it.
