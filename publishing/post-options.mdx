@@ -170,12 +170,14 @@ Give a video its own cover with `video_thumbs` on the content item that holds th
 | Field | What it takes |
 | --- | --- |
 | `media_id` | Required. A video from your media library that is in the same content item's `media`. |
-| `thumb_id` | A JPG or PNG image from your media library. Upload it first with [Upload a file](/publishing/media/upload-a-file). |
+| `thumb_id` | A JPG or PNG image from your media library. Upload it first with [Upload a file](/publishing/media/upload-a-file). Required unless you send `timestamp_ms`. |
+| `timestamp_ms` | A moment of the video, in milliseconds, before its end. The frame at that moment becomes the cover. |
 
 - A `media_id` that is not in the same content item is refused with `422`: "The video_thumbs media_id must be one of the media of the same content item."
-- The cover is published on YouTube, LinkedIn, Pinterest, Telegram, Mastodon, Facebook Page Reels and Instagram Reels.
-- TikTok does not take a cover image through the API. Pick the cover frame in the dashboard instead.
-- `timestamp_ms` (a moment of the video, before its end) is accepted and saved, but a cover set only by `timestamp_ms` is not published yet. Send a `thumb_id` image.
+- A cover is published on TikTok, Instagram, Facebook Pages, YouTube, LinkedIn, Pinterest, Mastodon and Telegram.
+- With `timestamp_ms`, the frame at that moment is saved as an image, and the post comes back with its `thumb_id` next to `timestamp_ms`. The moment is used in whole seconds, so 12.5 seconds becomes 12.
+- TikTok shows a frame of the video only, so send `timestamp_ms` for it, not an image.
+- A `timestamp_ms` past the end of the video is refused with `422`.
 
 ## One account, different options
 
