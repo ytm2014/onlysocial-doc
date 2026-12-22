@@ -1,0 +1,60 @@
+---
+title: "Import recent comments"
+description: "Bring in Facebook and Instagram comments from the last 7 days, then send a flow to the people who left them."
+icon: "clock-rotate-left"
+---
+
+New Facebook and Instagram comments reach your Inbox from the moment you connect the account. To answer people who commented before that, import the last 7 days of comments. You can then send a comment flow to the ones that match, for example everyone who commented your keyword on a Reel last week.
+
+These are two separate steps. Importing sends nothing to anyone and starts no flow.
+
+## Import the comments
+
+<Steps>
+  <Step title="Open the comment settings">
+    Go to **Salesbot → More → Channel settings**, pick your Facebook Page or Instagram account at the top and open the **Comments** tab.
+  </Step>
+  <Step title="Start the import">
+    Under **Import recent comments**, click **Import last 7 days**. It can take a few minutes, and you can leave the page while it runs.
+  </Step>
+  <Step title="Check the result">
+    The panel shows how many comments were imported and how many were already in your Inbox. Open **Inbox → Engagements** to read them. They keep their original dates and carry an **Imported** badge.
+  </Step>
+</Steps>
+
+If an account has never been imported, **Engagements** may also show **Import recent comments from** that account at the top of the list. Click **Import last 7 days** there, or **Not now** to hide the offer for your whole workspace. The import stays available in Channel settings.
+
+## Send a flow to them
+
+You need a published comment flow for the same account, switched on and without a question step. See [Comment to DM](/flows/comment-to-dm).
+
+<Steps>
+  <Step title="Choose the flow">
+    On the same **Comments** tab, find **Send a flow to imported comments** and pick your flow under **Flow**.
+  </Step>
+  <Step title="Check who will get it">
+    The flow's own keywords and post choice decide which comments match. **People who will get the flow** shows how many people that is, after leaving out anyone who already got this flow or a private reply.
+  </Step>
+  <Step title="Send it">
+    Click **Send flow** and confirm. Messages go out gradually, up to 10 a minute. **Stop sending** stops the ones still waiting.
+  </Step>
+</Steps>
+
+<Warning>
+  A message that has gone out cannot be taken back. Check the flow and the number of people before you confirm.
+</Warning>
+
+## Limits
+
+- Imports cover the last 7 days, up to 50 posts and 1,000 comments at a time. After an import finishes, wait 10 minutes before starting another. Comments already in your Inbox are not added twice.
+- Meta allows a private reply for 7 days after the comment. Comments that pass that limit while waiting are skipped, so send the flow soon after importing.
+- Each person gets a flow once, even if they left several matching comments.
+- If your plan runs out of active contacts, the remaining people are skipped.
+- Sending stops by itself after 5 failures in a row.
+
+<Accordion title="Some comments are missing">
+  - Comments older than 7 days cannot be imported.
+  - Meta does not always say who wrote a comment. Those comments are not imported.
+  - Facebook does not always list a Page's Reels. The panel tells you when that happens.
+  - If the panel says Meta did not let us read the account, [reconnect it](/profiles/reconnect), allow every permission and start the import again.
+</Accordion>
