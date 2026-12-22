@@ -1,6 +1,6 @@
 ---
 title: "TikTok messages and comments"
-description: "Set TikTok's automatic messages, and send one direct message to people TikTok marks as high-intent commenters."
+description: "Reply to TikTok comments automatically, set TikTok's automatic messages, and message high-intent commenters."
 icon: "tiktok"
 ---
 
@@ -71,9 +71,24 @@ Comment-to-Message is available to TikTok accounts registered in the US, Vietnam
 
 In the Inbox, high-intent comments carry a **High intent** badge, so your team can spot them too.
 
-## Other TikTok flows
+## Reply to video comments
 
-- **TikTok message** starts a flow when someone sends you a direct message. Messages are text and images only.
-- **Video comments** starts a flow on comments under your videos, for example to post a public reply with the **Reply to comments with AI** template.
+A flow on the **Video comments** trigger can post a public reply under comments on your videos, for example with the **Reply to comments with AI** template.
+
+TikTok does not notify OnlySocial about ordinary comments the way it does about direct messages, so OnlySocial collects them on a schedule:
+
+- **Comments do not arrive instantly.** It can take several hours for a new comment to appear under **Inbox → Engagements**. Your flow runs when the comment arrives.
+- **Flows answer comments up to 48 hours old.** A comment that arrives later than that still appears in your Inbox, but gets no automatic reply. You can answer it yourself.
+- **When you first connect an account**, OnlySocial collects comments from the last 48 hours, not older ones.
+
+You can like a TikTok comment yourself from the Inbox. See [Comments in the Inbox](/inbox/comments).
+
+<Tip>
+  To test the flow, comment from a different TikTok account and leave the flow published while you wait.
+</Tip>
+
+## Direct message flows
+
+The **TikTok message** trigger starts a flow when someone sends you a direct message. Messages are text and images only.
 
 <Tip>If a TikTok flow fails, open its **Analytics** tab: failed runs say in plain words why TikTok refused, for example a personal account or a missing permission. See [Runs and errors](/flows/runs).</Tip>

@@ -177,6 +177,7 @@
                   "inbox/live-chat",
                   "inbox/conversations",
                   "inbox/comments",
+                  "inbox/import-comments",
                   "inbox/attachments",
                   "inbox/notes",
                   "inbox/notifications",
