@@ -22,7 +22,7 @@ Watch it: testing with a real post, Check now and History start at 5:37.
 - **The History tab** on the Automations page lists items from every automation, newest first, with the **Automation**, the **Item**, the **Result** and **When**.
 - **An automation's own page** (click its name) shows its status, the last check, a flow strip from source to destinations, and its figures for the **Last 30 days**: **Found**, **Posted**, **Skipped** and **Failed**, plus how many are waiting. **Recent activity** lists its latest items.
 
-Click any item to open its details on the side: the original item, the words a filter matched, the caption that was built, the result on each profile with a link to **Open the post**, the profiles that were left off and why, and when it will be tried next.
+Click any item to open its details on the side: the original item, the words a filter matched, the caption that was built, the result on each profile with a link to **Open the post**, the profiles that were left off and why, and when it will be tried next. If you set a [photo and video shape](/automations/create#step-2-what-to-post) and a file could not be resized for a profile, the reason is shown under that profile, and it got the original file.
 
 <Frame>
   <img src="/images/guides/automations/history-item.webp" alt="The History tab with the side panel of one item open, showing its result per profile, the caption and the Open the post link" />
@@ -55,6 +55,7 @@ Click any item to open its details on the side: the original item, the words a f
 | It was posted from this app. | Turn on **Also share posts made in this app** in the automation if you want these shared. |
 | An automation posted it there, so it is not shared again. | Nothing: this is the loop guard. |
 | The network did not give us this post's photo or video, so it is not shared. | Nothing to fix in OnlySocial. It happens with Instagram Reels that use licensed music and with most Pinterest video pins. |
+| Its video is being changed to suit some networks. It goes out by itself when that is done. | Nothing. This happens when you set a [photo and video shape](/automations/create#step-2-what-to-post). It normally takes no more than 30 minutes; after that, the original video is posted. |
 | Its photos or video could not be copied. | It is tried three times. If it keeps failing, the file may be too large (videos up to 200 MB are copied) or in a format other than MP4, MOV or WebM. |
 | None of its profiles could take this post. | Every destination was left off. Open the item to see each profile's reason, for example a profile that needs reconnecting or a video that breaks that network's rules. |
 | Nobody in the workspace can post for it. | The automation posts as the person who created it, or as the workspace owner once that person has left. Check the owner still has access. |
